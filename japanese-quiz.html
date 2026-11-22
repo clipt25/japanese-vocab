@@ -2086,8 +2086,13 @@ function speakJa(text, rate, btn) {
     speechSynthesis.cancel();
     speechSynthesis.speak(u);
   };
-  if (speechSynthesis.getVoices().length) go();
-  else speechSynthesis.onvoiceschanged = () => { speechSynthesis.onvoiceschanged = null; go(); };
+  if (speechSynthesis.getVoices().length) { go(); return; }
+  // Some iOS versions never fire voiceschanged: speak anyway after a beat,
+  // with lang ja-JP and the default voice.
+  let spoken = false;
+  const once = () => { if (spoken) return; spoken = true; speechSynthesis.onvoiceschanged = null; go(); };
+  speechSynthesis.onvoiceschanged = once;
+  setTimeout(once, 300);
 }
 function autoSpeak(text, btn) { if (progress.sound) speakJa(text, 0.85, btn); }
 function canListen() { return 'speechSynthesis' in window; }
