@@ -1,4 +1,4 @@
-const CACHE = 'jp-vocab-v5';
+const CACHE = 'jp-vocab-v6';
 const ASSETS = [
   './index.html',
   './japanese-vocab.html',

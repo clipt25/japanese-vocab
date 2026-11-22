@@ -974,7 +974,7 @@ body.light button:focus-visible, body.light input:focus-visible, body.light text
       <div class="ham-wrap"><button class="btn-ham" onclick="openDrawer()" aria-label="Open word list">☰</button></div>
       <div class="mode-switcher" role="navigation" aria-label="Switch mode">
         <span class="mode-btn active" aria-current="page">Flashcards</span>
-        <a class="mode-btn inactive" href="./japanese-quiz.html">Quiz</a>
+        <a class="mode-btn inactive" href="./japanese-quiz.html">Play</a>
       </div>
       <div class="right">
         <span class="sync-status" id="syncStatusM" onclick="syncNow()" title="Sync status"></span>
@@ -987,7 +987,7 @@ body.light button:focus-visible, body.light input:focus-visible, body.light text
       <span class="site-label">Vocabulary</span>
       <div class="mode-switcher" role="navigation" aria-label="Switch mode">
         <span class="mode-btn active" aria-current="page">Flashcards</span>
-        <a class="mode-btn inactive" href="./japanese-quiz.html">Quiz</a>
+        <a class="mode-btn inactive" href="./japanese-quiz.html">Play</a>
       </div>
       <div class="top-bar-right">
         <span class="sync-status" id="syncStatus" onclick="syncNow()" title="Click to sync now"></span>
@@ -1073,6 +1073,9 @@ body.light button:focus-visible, body.light input:focus-visible, body.light text
   </div>
 </div>
 
+<!-- Curated word packs (songs etc.), merged into the deck on load.
+     Bump ?v= when vocab-packs.js changes: the service worker caches it by URL. -->
+<script src="./vocab-packs.js?v=20261123a"></script>
 <script>
 // ═══════════════════════════════════════════════════════════════
 //  STORAGE KEYS + safe helpers
@@ -1172,6 +1175,7 @@ function loadDeck() {
       const parsed = JSON.parse(raw);
       if (parsed && Array.isArray(parsed.words)) {
         migrateDeck(parsed);
+        addPacksOnLoad(parsed);
         return parsed;
       }
     } catch (e) { /* malformed — fall through */ }
@@ -1179,8 +1183,18 @@ function loadDeck() {
   const now = Date.now();
   const seeds = SEED.map(w => ({ ...w, updatedAt: w.createdAt || now }));
   const fresh = { version: 3, words: seeds, tombstones: [], settings: {} };
+  addPacksOnLoad(fresh);
   lsSet(LS_DECK, JSON.stringify(fresh));
   return fresh;
+}
+
+// Merge the curated word packs (vocab-packs.js) into the deck. Runs on every
+// load and is idempotent: words already present, duplicates of a word you
+// already have, and words you deleted (tombstoned) are skipped.
+function addPacksOnLoad(d) {
+  if (typeof applyVocabPacks !== 'function') return;
+  const n = applyVocabPacks(d);
+  if (n) { lsSet(LS_DECK, JSON.stringify(d)); window.__packsAdded = n; }
 }
 
 function migrateDeck(d) {
@@ -2126,6 +2140,8 @@ function init() {
 
   updateAddHint();
   render();
+  // Pack words were merged on load: push them so other devices get them too.
+  if (window.__packsAdded && lsGet(LS_GH_TOKEN)) scheduleSync();
 
   // Wire add-word input
   const inp = document.getElementById('addWordInput');

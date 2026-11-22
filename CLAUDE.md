@@ -33,6 +33,15 @@ Each restaurant is one profile in `RESTAURANTS` in `call/restaurants.js`. The pi
 6. **Commit and push to `main`.** If the session is on a `claude/...` branch, merge it into `main` and push, unless Geoffrey asked to keep it on a branch. Nothing is live until it is on `main`.
 7. **Verify live** after about 10 minutes: open `https://clipt25.github.io/japanese-vocab/call-assistant.html?r=<id>` and check that the header shows the new restaurant, date and time. Report the link back.
 
+## Play mode and word packs
+
+- `japanese-quiz.html` is the **Play** hub: a spaced-repetition daily session, quests (one per word pack), arcade modes (speed match, listening, type the reading, grammar traps), a garden of word growth, XP/levels, daily goal, streak freezes and a daily chest. The three classic drills are still at the bottom.
+- Pure logic lives in `play-core.js` (SRS, romaji → kana, cloze, streak, levels). Data is in `vocab-packs.js` (curated words) and `grammar-traps.js` (fill-in-the-blank items + proverbs). `node --test test/*.test.js` covers both.
+- **Adding words:** append a pack or words to `VOCAB_PACKS` with stable ids (`pk_<pack>_NN`) and a fixed `createdAt` in the past. `applyVocabPacks` merges them on every load of all three pages and skips tombstoned ids and words whose `w` already exists. Example sentences must be original. Never put lyric lines in this public repo.
+- **Cache busting:** the service worker serves non-HTML files cache-first by URL. After editing any of the three `.js` files, bump the `?v=` in every `<script src>` that loads it (`japanese-quiz.html`, and `index.html` + `japanese-vocab.html` for `vocab-packs.js`). After adding a new shared file, also bump `CACHE` in `service-worker.js`.
+- Play progress (SRS stages, XP, goal, freezes) is device-local in localStorage `jp-play-progress`. It is not in the Gist: the vocab app merges `deck.settings` local-wins. The streak itself still lives in `deck.settings.streak` and syncs.
+- Commit messages: `feat(play): ...` / `fix(play): ...`.
+
 ## Things to know
 
 - The repo is **public**. `BOOKER` in `call/restaurants.js` holds his name, phone and email on purpose (staff ask for them). Do not add anything more private.

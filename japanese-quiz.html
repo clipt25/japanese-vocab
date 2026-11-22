@@ -7,7 +7,7 @@
 <meta name="theme-color" content="#0e0d0b">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<title>日本語 — Quiz</title>
+<title>日本語 — Play</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@300;400;600&family=Crimson+Pro:ital,wght@0,300;0,400;1,300&display=swap" rel="stylesheet">
@@ -665,6 +665,303 @@ body.light .results-streak strong { color: #6a3010; }
   text-align: center;
 }
 body.light .results-sync-hint { color: #9a8060; }
+
+/* ═════════════════════════════════════════════════════════════
+   PLAY: hub, sessions, arcade, garden
+   ═════════════════════════════════════════════════════════════ */
+body {
+  --ink: #e8e2d9; --ink-strong: #f0ebe0; --muted: #6b5e45; --soft: #a89880;
+  --accent: #c8b99a; --line: rgba(255,255,255,0.06); --panel: rgba(255,255,255,0.02);
+  --panel-2: rgba(255,255,255,0.045); --good: #86c286; --bad: #dc7f76;
+  --gold: #e3c55a; --sakura: #f2b8c6; --ice: #9fd3e6;
+}
+body.light {
+  --ink: #2a1e0a; --ink-strong: #1a0e00; --muted: #8a6040; --soft: #8a6040;
+  --accent: #5a3010; --line: rgba(0,0,0,0.1); --panel: rgba(0,0,0,0.02);
+  --panel-2: rgba(0,0,0,0.045); --good: #2f7d32; --bad: #b0392f;
+  --gold: #a07a10; --sakura: #c25a76; --ice: #2f7fa0;
+}
+.hub { width: 100%; max-width: 520px; display: flex; flex-direction: column; gap: 14px; }
+.hub-h {
+  font-size: 11px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--muted);
+  font-weight: 400; margin: 14px 0 0;
+}
+.hub-head {
+  border: 1px solid var(--line); background: var(--panel); border-radius: 2px;
+  padding: 16px 18px 14px;
+}
+.belt-row { display: flex; align-items: center; gap: 10px; font-size: 15px; color: var(--accent); }
+.belt-swatch { width: 26px; height: 8px; border-radius: 2px; border: 1px solid var(--line); flex-shrink: 0; }
+.belt-name { font-family: 'Noto Serif JP', serif; font-size: 14px; }
+.belt-row .xp-text { margin-left: auto; font-size: 13px; color: var(--muted); font-variant-numeric: tabular-nums; }
+.xp-bar { height: 4px; background: var(--panel-2); border-radius: 2px; overflow: hidden; margin: 10px 0 14px; }
+.xp-bar > div { height: 100%; background: var(--accent); transition: width 0.4s ease; }
+.hub-stats { display: flex; align-items: center; gap: 16px; }
+.goal-ring { position: relative; width: 64px; height: 64px; flex-shrink: 0; }
+.goal-ring svg { width: 64px; height: 64px; transform: rotate(-90deg); }
+.goal-ring .ring-bg { stroke: var(--panel-2); }
+.goal-ring .ring-fg { stroke: var(--sakura); transition: stroke-dashoffset 0.6s ease; }
+.goal-ring.done .ring-fg { stroke: var(--good); }
+.goal-ring .ring-label {
+  position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center;
+  justify-content: center; line-height: 1.05; font-variant-numeric: tabular-nums;
+}
+.ring-label b { font-weight: 400; font-size: 15px; color: var(--ink-strong); }
+.ring-label small { font-size: 10px; color: var(--muted); }
+.hub-stat-list { display: flex; flex-direction: column; gap: 4px; font-size: 14px; color: var(--soft); }
+.hub-stat-list b { color: var(--ink-strong); font-weight: 400; font-size: 16px; }
+.hub-stat-list .goal-pick { display: flex; gap: 6px; align-items: center; font-size: 12px; color: var(--muted); }
+.goal-pick button {
+  background: none; border: 1px solid var(--line); color: var(--muted); font-size: 12px;
+  border-radius: 10px; padding: 2px 8px; cursor: pointer; min-height: 24px;
+}
+.goal-pick button.on { border-color: var(--accent); color: var(--accent); }
+
+.cta {
+  width: 100%; border: 1px solid rgba(242,184,198,0.45); border-radius: 2px; cursor: pointer;
+  background: linear-gradient(135deg, rgba(242,184,198,0.14), rgba(200,185,154,0.08));
+  padding: 18px 20px; text-align: left; display: grid; grid-template-columns: 1fr auto;
+  align-items: center; gap: 2px 12px; color: var(--ink); min-height: 84px;
+  transition: transform 0.12s, border-color 0.15s;
+}
+.cta:active { transform: scale(0.985); }
+.cta:hover, .cta:focus-visible { border-color: var(--sakura); outline: none; }
+.cta-jp { font-family: 'Noto Serif JP', serif; font-size: 22px; color: var(--ink-strong); }
+.cta-en { font-size: 13px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--soft); grid-column: 1; }
+.cta-meta { grid-column: 2; grid-row: 1 / span 2; font-size: 14px; color: var(--sakura); text-align: right; line-height: 1.4; }
+.cta-meta b { font-weight: 400; font-size: 20px; display: block; }
+body.light .cta { border-color: rgba(194,90,118,0.4); background: linear-gradient(135deg, rgba(194,90,118,0.09), rgba(100,70,40,0.05)); }
+
+.quest-card {
+  border: 1px solid var(--line); background: var(--panel); border-radius: 2px; padding: 14px 16px;
+  display: flex; flex-direction: column; gap: 8px;
+}
+.quest-top { display: flex; align-items: baseline; gap: 10px; }
+.quest-title { font-family: 'Noto Serif JP', serif; font-size: 18px; color: var(--ink-strong); }
+.quest-artist { font-size: 13px; color: var(--muted); font-style: italic; }
+.quest-pct { margin-left: auto; font-size: 14px; color: var(--accent); font-variant-numeric: tabular-nums; }
+.quest-bar { height: 6px; border-radius: 3px; background: var(--panel-2); overflow: hidden; display: flex; }
+.quest-bar span { height: 100%; }
+.qb-sprout { background: #8fbf6a; } .qb-leaf { background: #5f9e5f; } .qb-bud { background: #d58aa3; }
+.qb-bloom { background: #f2b8c6; } .qb-master { background: var(--gold); }
+.quest-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 12px; font-size: 13px; color: var(--soft); }
+.quest-meta .quest-goal { color: var(--sakura); }
+.quest-actions { display: flex; gap: 8px; align-items: center; }
+.btn-small {
+  background: none; border: 1px solid rgba(200,185,154,0.35); color: var(--accent);
+  font-family: 'Crimson Pro', Georgia, serif; font-size: 14px; letter-spacing: 0.06em;
+  padding: 8px 14px; border-radius: 2px; cursor: pointer; min-height: 40px;
+}
+.btn-small:hover, .btn-small:focus-visible { border-color: var(--accent); outline: none; }
+.btn-small.primary { background: rgba(200,185,154,0.12); }
+.btn-link {
+  background: none; border: none; color: var(--muted); font-family: inherit; font-size: 13px;
+  text-decoration: underline; text-underline-offset: 3px; cursor: pointer; padding: 8px 4px; min-height: 36px;
+}
+.quest-date { background: transparent; color: var(--ink); border: 1px solid var(--line); border-radius: 2px; padding: 6px 8px; font-family: inherit; font-size: 14px; color-scheme: dark; }
+body.light .quest-date { color-scheme: light; }
+
+.arcade-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.arcade-btn {
+  border: 1px solid var(--line); background: var(--panel); border-radius: 2px; cursor: pointer;
+  padding: 14px 14px 12px; text-align: left; display: flex; flex-direction: column; gap: 3px;
+  min-height: 92px; color: var(--ink); transition: border-color 0.15s, transform 0.12s;
+}
+.arcade-btn:active { transform: scale(0.97); }
+.arcade-btn:hover, .arcade-btn:focus-visible { border-color: rgba(200,185,154,0.4); outline: none; }
+.arcade-btn:disabled { opacity: 0.35; pointer-events: none; }
+.arcade-icon { font-size: 22px; line-height: 1; }
+.arcade-name { font-family: 'Noto Serif JP', serif; font-size: 15px; color: var(--accent); }
+.arcade-desc { font-size: 12px; color: var(--muted); font-style: italic; line-height: 1.3; }
+
+.garden-row { display: flex; gap: 6px; flex-wrap: wrap; }
+.garden-chip {
+  flex: 1 1 0; min-width: 52px; border: 1px solid var(--line); background: var(--panel); border-radius: 2px;
+  padding: 8px 4px; text-align: center; display: flex; flex-direction: column; gap: 2px; font-size: 11px; color: var(--muted);
+}
+.garden-chip b { font-size: 17px; font-weight: 400; color: var(--ink-strong); }
+.garden-chip .gi { font-size: 16px; line-height: 1.1; }
+.heat-wrap { display: flex; align-items: center; gap: 18px; border: 1px solid var(--line); background: var(--panel); border-radius: 2px; padding: 12px 14px; }
+.heat { display: grid; grid-template-columns: repeat(7, 18px); gap: 4px; flex-shrink: 0; }
+.heat i { width: 18px; height: 18px; border-radius: 3px; background: var(--panel-2); display: block; }
+.heat i.l1 { background: rgba(242,184,198,0.28); } .heat i.l2 { background: rgba(242,184,198,0.5); }
+.heat i.l3 { background: rgba(242,184,198,0.78); } .heat i.l4 { background: var(--sakura); }
+.heat i.today { outline: 1px solid var(--accent); outline-offset: 1px; }
+.heat i.future { opacity: 0.25; }
+.heat-caption { display: flex; flex-direction: column; gap: 4px; font-size: 13px; color: var(--muted); line-height: 1.35; }
+.heat-caption b { font-weight: 400; color: var(--ink-strong); font-size: 18px; }
+
+/* Session card */
+.play-card { width: 100%; max-width: 520px; position: relative; }
+.combo-chip { font-size: 13px; color: var(--sakura); font-variant-numeric: tabular-nums; min-width: 40px; text-align: center; }
+.combo-chip.fever { color: var(--gold); animation: combo-pop 0.35s ease-out; }
+@keyframes combo-pop { 0% { transform: scale(1.5); } 100% { transform: scale(1); } }
+.boss-banner {
+  margin: 14px 20px 0; padding: 6px 10px; border: 1px dashed rgba(220,127,118,0.6); border-radius: 2px;
+  font-size: 13px; color: var(--bad); text-align: center;
+}
+.q-hint { font-size: 1rem; color: var(--muted); font-style: italic; margin-top: 10px; }
+.q-tag { font-size: 11px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--muted); margin-bottom: 14px; }
+.cloze-line {
+  font-family: 'Noto Serif JP', serif; font-size: 1.35rem; font-weight: 300; color: var(--ink-strong);
+  line-height: 2.1; text-align: center;
+}
+.cloze-line ruby rt { font-size: 0.5em; color: var(--soft); }
+.cloze-blank {
+  display: inline-block; min-width: 3.2em; border-bottom: 2px solid var(--sakura); margin: 0 3px;
+  color: var(--sakura); text-align: center; line-height: 1.3;
+}
+.btn-listen {
+  width: 96px; height: 96px; border-radius: 50%; border: 1px solid rgba(242,184,198,0.5);
+  background: rgba(242,184,198,0.08); font-size: 38px; cursor: pointer; color: var(--ink);
+  display: inline-flex; align-items: center; justify-content: center; transition: transform 0.12s;
+}
+.btn-listen:active { transform: scale(0.94); }
+.btn-listen.speaking { box-shadow: 0 0 0 6px rgba(242,184,198,0.15); }
+.listen-row { display: flex; gap: 10px; justify-content: center; align-items: center; }
+.btn-slow { background: none; border: 1px solid var(--line); color: var(--muted); border-radius: 18px; font-size: 18px; width: 44px; height: 44px; cursor: pointer; }
+
+.feedback {
+  margin: 0 20px 4px; padding: 12px 14px; border-radius: 2px; text-align: center;
+  border: 1px solid var(--line); animation: fb-in 0.2s ease-out;
+}
+@keyframes fb-in { from { opacity: 0; transform: translateY(-4px); } to { opacity: 1; transform: none; } }
+.feedback.ok { border-color: rgba(134,194,134,0.45); background: rgba(134,194,134,0.07); }
+.feedback.no { border-color: rgba(220,127,118,0.45); background: rgba(220,127,118,0.07); }
+.fb-top { display: flex; justify-content: center; align-items: baseline; gap: 10px; font-size: 15px; }
+.feedback.ok .fb-verdict { color: var(--good); }
+.feedback.no .fb-verdict { color: var(--bad); }
+.fb-xp { color: var(--gold); font-variant-numeric: tabular-nums; animation: xp-rise 0.6s ease-out; }
+@keyframes xp-rise { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+.fb-word { font-family: 'Noto Serif JP', serif; font-size: 1.25rem; color: var(--ink-strong); margin-top: 6px; }
+.fb-word small { font-size: 0.85rem; color: var(--soft); margin-left: 6px; }
+.fb-mean { font-size: 0.95rem; color: var(--soft); font-style: italic; }
+.fb-grow { font-size: 13px; color: var(--muted); margin-top: 4px; }
+.fb-why { font-size: 0.95rem; color: var(--ink); margin-top: 6px; line-height: 1.45; }
+.fb-typed { font-family: 'Noto Serif JP', serif; font-size: 0.95rem; color: var(--bad); text-decoration: line-through; }
+.feedback .example-jp { font-size: 1rem; margin-top: 8px; }
+.feedback .example-en { font-size: 0.9rem; }
+
+.type-wrap { padding: 4px 20px 0; display: flex; flex-direction: column; gap: 8px; align-items: stretch; }
+.type-input {
+  width: 100%; font-family: 'Noto Serif JP', serif; font-size: 1.3rem; text-align: center;
+  background: var(--panel-2); color: var(--ink-strong); border: 1px solid rgba(200,185,154,0.35);
+  border-radius: 2px; padding: 12px; outline: none;
+}
+.type-input:focus { border-color: var(--sakura); }
+.type-preview { min-height: 1.6em; text-align: center; font-family: 'Noto Serif JP', serif; font-size: 1.05rem; color: var(--sakura); }
+.type-actions { display: flex; justify-content: space-between; align-items: center; }
+.btn-next.btn-check { margin: 0; width: auto; padding: 10px 28px; }
+
+.intro-card { padding-bottom: 20px; }
+.intro-badge { color: var(--sakura); }
+.intro-word { font-family: 'Noto Serif JP', serif; font-size: min(15vw, 4.4rem); font-weight: 300; color: var(--ink-strong); line-height: 1.2; }
+.intro-reading { font-family: 'Noto Serif JP', serif; font-size: 1.35rem; color: var(--soft); display: flex; gap: 10px; align-items: center; justify-content: center; margin-top: 6px; }
+.intro-meaning { font-size: 1.15rem; color: var(--ink); margin-top: 10px; }
+.intro-pos { font-size: 12px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); margin-top: 4px; }
+.btn-speak-sm {
+  background: none; border: 1px solid var(--line); color: var(--soft); border-radius: 50%;
+  width: 36px; height: 36px; cursor: pointer; font-size: 15px;
+}
+
+/* Results */
+.res-xp { font-family: 'Noto Serif JP', serif; font-size: 3.2rem; font-weight: 300; color: var(--gold); line-height: 1; }
+.res-xp small { font-size: 1rem; color: var(--soft); margin-left: 4px; }
+.res-stats { display: flex; justify-content: center; gap: 22px; margin: 18px 0 8px; font-size: 13px; color: var(--muted); }
+.res-stats div { display: flex; flex-direction: column; gap: 2px; }
+.res-stats b { font-size: 20px; font-weight: 400; color: var(--ink-strong); }
+.res-grow { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; margin: 12px 0 4px; }
+.res-grow span { border: 1px solid var(--line); border-radius: 12px; padding: 3px 10px; font-size: 13px; color: var(--soft); }
+.res-grow span b { font-family: 'Noto Serif JP', serif; font-weight: 400; color: var(--ink); }
+.res-note { font-size: 13px; color: var(--ice); margin-top: 6px; }
+.chest {
+  margin: 18px auto 6px; border: 1px solid rgba(227,197,90,0.5); background: rgba(227,197,90,0.08);
+  color: var(--gold); font-family: inherit; font-size: 16px; padding: 12px 20px; border-radius: 2px;
+  cursor: pointer; animation: chest-wiggle 1.6s ease-in-out infinite;
+}
+@keyframes chest-wiggle { 0%, 80%, 100% { transform: rotate(0); } 85% { transform: rotate(-4deg); } 90% { transform: rotate(4deg); } 95% { transform: rotate(-2deg); } }
+.chest-reward {
+  margin: 16px 0 4px; border: 1px solid rgba(227,197,90,0.4); border-radius: 2px; padding: 14px;
+  animation: fb-in 0.3s ease-out;
+}
+.kw-w { font-family: 'Noto Serif JP', serif; font-size: 1.4rem; color: var(--ink-strong); }
+.kw-r { font-family: 'Noto Serif JP', serif; font-size: 0.9rem; color: var(--soft); }
+.kw-m { font-size: 1rem; color: var(--ink); font-style: italic; margin-top: 4px; }
+.kw-bonus { font-size: 14px; color: var(--gold); margin-top: 8px; }
+
+/* Speed match */
+.speed-top { display: flex; align-items: center; gap: 12px; padding: 14px 20px 10px; }
+.speed-time { font-variant-numeric: tabular-nums; font-size: 22px; color: var(--ink-strong); min-width: 46px; }
+.speed-score { margin-left: auto; font-size: 15px; color: var(--soft); }
+.speed-score b { color: var(--gold); font-weight: 400; font-size: 20px; }
+.time-bar { height: 4px; background: var(--panel-2); margin: 0 20px; border-radius: 2px; overflow: hidden; }
+.time-bar > div { height: 100%; background: var(--sakura); }
+.time-bar.low > div { background: var(--bad); }
+.match-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; padding: 16px 16px 20px; }
+.tile {
+  min-height: 58px; border: 1px solid var(--line); background: var(--panel-2); border-radius: 2px;
+  cursor: pointer; color: var(--ink); padding: 8px 6px; font-size: 14px; line-height: 1.25;
+  transition: transform 0.1s, border-color 0.1s, opacity 0.25s; word-break: break-word;
+}
+.tile.jp { font-family: 'Noto Serif JP', serif; font-size: 18px; color: var(--ink-strong); }
+.tile.sel { border-color: var(--sakura); background: rgba(242,184,198,0.12); transform: scale(1.03); }
+.tile.done { opacity: 0; pointer-events: none; transform: scale(0.85); }
+.tile.shake { animation: shake 0.3s; border-color: var(--bad); }
+@keyframes shake { 25% { transform: translateX(-5px); } 75% { transform: translateX(5px); } }
+.speed-pen { text-align: center; font-size: 13px; color: var(--muted); padding-bottom: 14px; }
+
+/* Garden */
+.garden { width: 100%; max-width: 520px; display: flex; flex-direction: column; gap: 12px; }
+.garden-head { display: flex; align-items: center; justify-content: space-between; }
+.garden-title { font-family: 'Noto Serif JP', serif; font-size: 22px; color: var(--ink-strong); }
+.filter-row { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 2px; scrollbar-width: none; }
+.filter-row::-webkit-scrollbar { display: none; }
+.type-wrap { padding-bottom: 18px; }
+.filter-row button {
+  flex-shrink: 0; background: none; border: 1px solid var(--line); color: var(--muted); border-radius: 14px;
+  padding: 5px 12px; font-family: inherit; font-size: 13px; cursor: pointer; min-height: 32px;
+}
+.filter-row button.on { border-color: var(--accent); color: var(--accent); }
+.g-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(84px, 1fr)); gap: 6px; }
+.g-tile {
+  border: 1px solid var(--line); background: var(--panel); border-radius: 2px; cursor: pointer;
+  padding: 8px 4px 6px; display: flex; flex-direction: column; align-items: center; gap: 2px; color: var(--ink);
+}
+.g-tile .gi { font-size: 18px; line-height: 1.1; }
+.g-tile .gw { font-family: 'Noto Serif JP', serif; font-size: 14px; line-height: 1.3; word-break: break-all; text-align: center; }
+.g-tile.s-seed { opacity: 0.55; }
+.g-tile.s-master { border-color: rgba(227,197,90,0.45); }
+.g-tile.on { border-color: var(--sakura); }
+.g-detail { border: 1px solid var(--line); background: var(--panel); border-radius: 2px; padding: 14px 16px; text-align: center; }
+.g-detail .gd-w { font-family: 'Noto Serif JP', serif; font-size: 1.8rem; color: var(--ink-strong); }
+.g-detail .gd-r { font-family: 'Noto Serif JP', serif; color: var(--soft); }
+.g-detail .gd-m { color: var(--ink); font-style: italic; margin-top: 4px; }
+.g-detail .gd-s { color: var(--muted); font-size: 13px; margin-top: 6px; }
+.kw-list { display: flex; flex-direction: column; gap: 6px; }
+.kw-item { border: 1px solid var(--line); border-radius: 2px; padding: 8px 12px; font-size: 14px; color: var(--soft); }
+.kw-item b { font-family: 'Noto Serif JP', serif; font-weight: 400; color: var(--ink); margin-right: 8px; }
+.kw-item.locked { opacity: 0.4; }
+
+/* Toast + petals */
+.toast {
+  position: fixed; left: 50%; top: max(72px, calc(env(safe-area-inset-top) + 60px)); transform: translateX(-50%);
+  z-index: 400; background: #1d1a15; color: #f0ebe0; border: 1px solid rgba(227,197,90,0.5);
+  padding: 10px 18px; border-radius: 22px; font-size: 15px; white-space: nowrap;
+  box-shadow: 0 8px 24px rgba(0,0,0,0.35); animation: toast-in 0.25s ease-out;
+}
+body.light .toast { background: #fff8ec; color: #2a1e0a; }
+@keyframes toast-in { from { opacity: 0; transform: translate(-50%, -8px); } to { opacity: 1; transform: translate(-50%, 0); } }
+.sakura-canvas { position: fixed; inset: 0; width: 100vw; height: 100vh; pointer-events: none; z-index: 350; }
+
+@media (prefers-reduced-motion: reduce) {
+  .cta, .arcade-btn, .tile, .feedback, .fb-xp, .chest, .toast, .combo-chip.fever { animation: none !important; transition: none !important; }
+}
+@media (max-width: 400px) {
+  .cta-jp { font-size: 20px; }
+  .arcade-btn { min-height: 84px; padding: 12px; }
+  .tile.jp { font-size: 16px; }
+  .cloze-line { font-size: 1.2rem; }
+}
 </style>
 <link rel="manifest" href="./manifest.json">
 <link rel="apple-touch-icon" href="./icon.svg">
@@ -673,7 +970,7 @@ body.light .results-sync-hint { color: #9a8060; }
 <header class="top-bar">
   <div class="mode-switcher" role="navigation" aria-label="Switch mode">
     <a class="mode-btn inactive" href="./japanese-vocab.html">Flashcards</a>
-    <span class="mode-btn active" aria-current="page">Quiz</span>
+    <span class="mode-btn active" aria-current="page">Play</span>
   </div>
   <div class="top-bar-left">
     <div class="streak-chip zero" id="streakChip" title="Current streak">
@@ -683,6 +980,7 @@ body.light .results-sync-hint { color: #9a8060; }
     <span class="quiz-sync-badge" id="quizSyncBadge" hidden></span>
   </div>
   <div class="top-bar-right">
+    <button class="btn-mode" id="btnSound" onclick="toggleSound()" aria-label="Toggle sound" aria-pressed="true">♪</button>
     <button class="btn-mode" id="btnMode" onclick="toggleMode()" aria-label="Toggle theme" aria-pressed="false">☀</button>
   </div>
 </header>
@@ -690,6 +988,11 @@ body.light .results-sync-hint { color: #9a8060; }
   <!-- rendered by render() -->
 </main>
 
+<!-- Shared game logic + data. Bump ?v= whenever one of these files changes:
+     the service worker serves non-HTML files cache-first, keyed by URL. -->
+<script src="./play-core.js?v=20261123a"></script>
+<script src="./vocab-packs.js?v=20261123a"></script>
+<script src="./grammar-traps.js?v=20261123a"></script>
 <script>
 // ═══════════════════════════════════════════════════════════════
 //  KATAKANA BANK  (300+ entries)
@@ -1137,14 +1440,13 @@ function recordActivity() {
 
   if (s.date === today) return { current: s.current, best: s.best, increased: false };
 
-  let newCurrent;
-  if (!s.date) {
-    newCurrent = 1;
-  } else {
-    const diffDays = Math.round((new Date(today) - new Date(s.date)) / 86400000);
-    newCurrent = (diffDays === 1) ? s.current + 1 : 1;
-  }
-  const newBest = Math.max(newCurrent, s.best);
+  // Streak freezes (🧊) forgive missed days; they live in the device-local
+  // play progress, the streak itself in the synced deck.
+  const res = PlayCore.streakAfterPractice(s, today, progress.freezes);
+  progress.freezes = res.freezes;
+  saveProgress();
+  const newCurrent = res.current;
+  const newBest = Math.max(res.best, s.best);
 
   // Write streak back into deck.settings.streak so Gist sync picks it up
   const deck = getDeckRaw() || { version: 3, words: [], tombstones: [], settings: {} };
@@ -1159,7 +1461,8 @@ function recordActivity() {
     localStorage.setItem('jp-streak-date',    today);
   } catch(e) {}
 
-  return { current: newCurrent, best: newBest, increased: newCurrent > s.current };
+  return { current: newCurrent, best: newBest, increased: newCurrent > s.current,
+           usedFreezes: res.usedFreezes, earnedFreeze: res.earnedFreeze };
 }
 
 function renderStreakChip() {
@@ -1310,8 +1613,8 @@ function buildQuestions() {
     return questions;
   }
 
-  // vocab drills
-  const words = loadVocabWords();
+  // vocab drills: kana-only words (ほら, ただ) would show their own answer
+  const words = loadVocabWords().filter(w => PlayCore.hasKanji(w.w));
   const pool = shuffle(words);
   const questions = [];
   const usedIndices = new Set();
@@ -1342,14 +1645,19 @@ function buildQuestions() {
 // ═══════════════════════════════════════════════════════════════
 function render() {
   const main = document.getElementById('main');
-  if (state.screen === 'select')  { main.innerHTML = renderSelect();  }
+  if (state.screen === 'select')  { main.innerHTML = renderHub() + renderSelect(); }
   if (state.screen === 'quiz')    { main.innerHTML = renderQuiz();    }
   if (state.screen === 'results') { main.innerHTML = renderResults(); }
+  if (state.screen === 'session') { main.innerHTML = renderSession(); afterSessionRender(); }
+  if (state.screen === 'session-results') { main.innerHTML = renderSessionResults(); }
+  if (state.screen === 'speed')   { main.innerHTML = renderSpeed(); }
+  if (state.screen === 'speed-results') { main.innerHTML = renderSpeedResults(); }
+  if (state.screen === 'garden')  { main.innerHTML = renderGarden(); }
 }
 
-// ── Screen 1 ──
+// ── Screen 1 (classic drills, shown under the hub) ──
 function renderSelect() {
-  const words = loadVocabWords();
+  const words = loadVocabWords().filter(w => PlayCore.hasKanji(w.w));
   const enoughWords = words.length >= 4;
   const saved = parseInt(lsGet(LS_ROUND_LEN), 10);
   if ([5, 10, 20].includes(saved)) state.roundLength = saved;
@@ -1382,8 +1690,8 @@ function renderSelect() {
 
   const canStart = state.drillType !== null;
 
-  return `<div class="select-screen">
-    <p class="select-heading">Choose a drill</p>
+  return `<div class="select-screen" style="margin-top:26px">
+    <p class="select-heading">Classic drills</p>
     <div class="drill-cards">${drillCards}</div>
     <hr class="select-divider">
     ${notice}
@@ -1473,7 +1781,7 @@ function renderResults() {
   return `<div class="results-card">
     <p class="results-label">Results</p>
     <div class="results-score">${score} / ${total}</div>
-    <div class="results-pct">${pct}% correct</div>
+    <div class="results-pct">${pct}% correct${state.xpEarned ? ` · <span style="color:var(--gold)">+${state.xpEarned} XP</span>` : ''}</div>
     <p class="results-streak">🔥 <strong>${s.current}</strong> day streak &nbsp;·&nbsp; Best: <strong>${s.best}</strong></p>
     ${showSyncHint ? '<p class="results-sync-hint">Open the vocab app to sync your streak across devices</p>' : ''}
     <div class="results-btns">
@@ -1502,6 +1810,7 @@ function startQuiz() {
   state.questions    = buildQuestions();
   state.currentIndex = 0;
   state.score        = 0;
+  state.xpEarned     = 0;
   state.answered     = false;
   state.screen       = 'quiz';
   render();
@@ -1541,7 +1850,15 @@ function handleAnswer(optionIndex) {
   const q = state.questions[state.currentIndex];
   const chosen = q.options[optionIndex];
   const isCorrect = chosen.isCorrect;
-  if (isCorrect) state.score++;
+  if (isCorrect) {
+    state.score++;
+    state.xpEarned = (state.xpEarned || 0) + 5;
+    const ev = addXp(5);
+    Sfx.correct(state.score);
+    announceXpEvents(ev);
+  } else {
+    Sfx.wrong();
+  }
 
   // Apply visual feedback immediately
   const buttons = document.querySelectorAll('.btn-option');
@@ -1594,6 +1911,7 @@ function tryAgain() {
   state.questions    = buildQuestions();
   state.currentIndex = 0;
   state.score        = 0;
+  state.xpEarned     = 0;
   state.answered     = false;
   state.screen       = 'quiz';
   render();
@@ -1622,9 +1940,1094 @@ function toggleMode() {
 }
 
 // ═══════════════════════════════════════════════════════════════
+//  PLAY: progress (device-local), XP, sound, speech
+// ═══════════════════════════════════════════════════════════════
+// SRS stages, XP, goal and freezes live in their own localStorage key on
+// this device. The deck's settings are merged "local wins" by the vocab
+// app's Gist sync, so per-word review history can't safely ride in there.
+const PC = window.PlayCore;
+const LS_PROGRESS = 'jp-play-progress';
+const GOALS = [50, 100, 200];
+
+function defaultProgress() {
+  return { v: 1, cards: {}, xp: 0, days: {}, goal: 100, freezes: 0, bestCombo: 0,
+           speedBest: 0, sessions: 0, grammar: {}, quests: {}, sound: true,
+           chestDay: null, kotowaza: [] };
+}
+function loadProgress() {
+  try {
+    const p = JSON.parse(lsGet(LS_PROGRESS) || 'null');
+    if (p && p.v === 1) return Object.assign(defaultProgress(), p);
+  } catch (e) {}
+  return defaultProgress();
+}
+let progress = loadProgress();
+
+function saveProgress() {
+  const keys = Object.keys(progress.days).sort();
+  if (keys.length > 200) for (const k of keys.slice(0, keys.length - 200)) delete progress.days[k];
+  lsSet(LS_PROGRESS, JSON.stringify(progress));
+}
+function todayKey() { return PC.dayStr(new Date()); }
+function todayXp() { return progress.days[todayKey()] || 0; }
+
+function addXp(n) {
+  const lvBefore = PC.levelInfo(progress.xp).level;
+  const hadGoal = todayXp() >= progress.goal;
+  progress.xp += n;
+  progress.days[todayKey()] = todayXp() + n;
+  saveProgress();
+  const lv = PC.levelInfo(progress.xp);
+  return { levelUp: lv.level > lvBefore ? lv : null, goalHit: !hadGoal && todayXp() >= progress.goal };
+}
+
+function announceXpEvents(ev) {
+  if (!ev) return;
+  const lvMsg = ev.levelUp ? `⬆ Level ${ev.levelUp.level} · ${ev.levelUp.belt.jp}` : '';
+  if (ev.goalHit) {
+    Sfx.goal(); sakuraBurst(); showToast('🎯 Daily goal reached! 目標達成');
+    if (lvMsg) setTimeout(() => showToast(lvMsg), 2400);
+  } else if (lvMsg) {
+    Sfx.level(); showToast(lvMsg);
+  }
+}
+
+let toastTimer = null;
+function showToast(text) {
+  let el = document.getElementById('toast');
+  if (!el) {
+    el = document.createElement('div');
+    el.id = 'toast'; el.className = 'toast'; el.setAttribute('role', 'status');
+    document.body.appendChild(el);
+  }
+  el.textContent = text;
+  el.hidden = false;
+  el.style.animation = 'none'; void el.offsetHeight; el.style.animation = '';
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => { el.hidden = true; }, 2300);
+}
+
+// Tiny synthesized sound effects (no audio files). Pentatonic notes that
+// climb with the combo, a soft low thud for misses.
+const Sfx = (() => {
+  let ctx = null;
+  function ac() {
+    if (!progress.sound) return null;
+    try {
+      if (!ctx) {
+        const C = window.AudioContext || window.webkitAudioContext;
+        if (!C) return null;
+        ctx = new C();
+      }
+      if (ctx.state === 'suspended') ctx.resume();
+      return ctx;
+    } catch (e) { return null; }
+  }
+  function tone(freq, at, dur, type, vol) {
+    const c = ac(); if (!c) return;
+    const o = c.createOscillator(), g = c.createGain();
+    o.type = type || 'sine'; o.frequency.value = freq;
+    const t = c.currentTime + at;
+    g.gain.setValueAtTime(0.0001, t);
+    g.gain.exponentialRampToValueAtTime(vol || 0.14, t + 0.015);
+    g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+    o.connect(g); g.connect(c.destination);
+    o.start(t); o.stop(t + dur + 0.03);
+  }
+  const PENTA = [0, 2, 4, 7, 9, 12, 14, 16, 19, 21, 24, 26];
+  const hz = s => 523.25 * Math.pow(2, s / 12);
+  return {
+    correct(combo) {
+      const k = Math.max(0, Math.min((combo || 1) - 1, PENTA.length - 2));
+      tone(hz(PENTA[k]), 0, 0.16, 'triangle', 0.13);
+      tone(hz(PENTA[k + 1]), 0.07, 0.24, 'triangle', 0.11);
+    },
+    wrong() { tone(196, 0, 0.18, 'sine', 0.12); tone(155.6, 0.1, 0.28, 'sine', 0.1); },
+    tap() { tone(1046.5, 0, 0.05, 'sine', 0.04); },
+    level() { [0, 4, 7, 12, 16].forEach((s, i) => tone(hz(s), i * 0.09, 0.32, 'triangle', 0.11)); },
+    goal() { [0, 7, 12, 16, 19, 24].forEach((s, i) => tone(hz(s), i * 0.07, 0.4, 'sine', 0.1)); },
+  };
+})();
+
+function updateSoundBtn() {
+  const b = document.getElementById('btnSound');
+  if (!b) return;
+  b.style.opacity = progress.sound ? '1' : '0.35';
+  b.setAttribute('aria-pressed', String(!!progress.sound));
+  b.title = progress.sound ? 'Sound on' : 'Sound off';
+}
+function toggleSound() {
+  progress.sound = !progress.sound;
+  saveProgress();
+  updateSoundBtn();
+  if (progress.sound) Sfx.tap();
+  else if ('speechSynthesis' in window) speechSynthesis.cancel();
+}
+
+function speakJa(text, rate, btn) {
+  if (!('speechSynthesis' in window) || !text) return;
+  const clean = PC.stripRuby(text);
+  const go = () => {
+    const u = new SpeechSynthesisUtterance(clean);
+    u.lang = 'ja-JP'; u.rate = rate || 0.85; u.pitch = 1;
+    const all = speechSynthesis.getVoices();
+    const tests = [
+      v => /otoya|ichiro/i.test(v.name) && v.lang.startsWith('ja'),
+      v => /kyoko|haruka/i.test(v.name) && v.lang.startsWith('ja'),
+      v => v.localService && v.lang.startsWith('ja'),
+      v => v.lang === 'ja-JP',
+      v => v.lang.startsWith('ja'),
+    ];
+    for (const t of tests) { const v = all.find(t); if (v) { u.voice = v; break; } }
+    if (btn) {
+      u.onstart = () => btn.classList.add('speaking');
+      u.onend = u.onerror = () => btn.classList.remove('speaking');
+    }
+    speechSynthesis.cancel();
+    speechSynthesis.speak(u);
+  };
+  if (speechSynthesis.getVoices().length) go();
+  else speechSynthesis.onvoiceschanged = () => { speechSynthesis.onvoiceschanged = null; go(); };
+}
+function autoSpeak(text, btn) { if (progress.sound) speakJa(text, 0.85, btn); }
+function canListen() { return 'speechSynthesis' in window; }
+
+function sakuraBurst() {
+  if (reducedMotion()) return;
+  const cv = document.createElement('canvas');
+  cv.className = 'sakura-canvas';
+  document.body.appendChild(cv);
+  const W = window.innerWidth, H = window.innerHeight, dpr = window.devicePixelRatio || 1;
+  cv.width = W * dpr; cv.height = H * dpr;
+  const g = cv.getContext('2d');
+  g.scale(dpr, dpr);
+  const petals = Array.from({ length: 70 }, () => ({
+    x: Math.random() * W, y: -20 - Math.random() * H * 0.7, r: 5 + Math.random() * 6,
+    vy: 1.3 + Math.random() * 1.8, vx: -0.6 + Math.random() * 1.2, a: Math.random() * 6.28,
+    va: -0.05 + Math.random() * 0.1, sw: Math.random() * 6.28,
+    c: Math.random() < 0.5 ? '#f6c1cf' : '#fbe0e7',
+  }));
+  const t0 = performance.now();
+  function frame(t) {
+    const el = t - t0;
+    g.clearRect(0, 0, W, H);
+    const alpha = el > 3200 ? Math.max(0, 1 - (el - 3200) / 800) : 0.92;
+    for (const p of petals) {
+      p.sw += 0.03; p.x += p.vx + Math.sin(p.sw) * 0.7; p.y += p.vy; p.a += p.va;
+      g.save(); g.translate(p.x, p.y); g.rotate(p.a); g.globalAlpha = alpha; g.fillStyle = p.c;
+      g.beginPath(); g.ellipse(0, 0, p.r, p.r * 0.58, 0, 0, Math.PI * 2); g.fill(); g.restore();
+    }
+    if (el < 4000) requestAnimationFrame(frame); else cv.remove();
+  }
+  requestAnimationFrame(frame);
+}
+
+// ── Words + packs ──
+function ensurePacks() {
+  if (typeof applyVocabPacks !== 'function') return 0;
+  const deck = getDeckRaw() || { version: 3, words: [], tombstones: [], settings: {} };
+  const n = applyVocabPacks(deck);
+  if (n) saveDeckRaw(deck);
+  return n;
+}
+function playWords() { return loadVocabWords(); }
+function stageOf(w) { const c = progress.cards[w.id]; return c ? (c.s || 0) : 0; }
+function packInfo(id) { return (window.VOCAB_PACKS || []).find(p => p.id === id); }
+function stemOf(w) { return String(w).slice(0, -1); }
+function jsArg(v) { return escapeHtml(JSON.stringify(v)); }
+const PRAISE = ['正解！', 'いいね！', 'すごい！', 'その通り！', 'ばっちり！', 'さすが！'];
+function pickPraise() { return PRAISE[Math.floor(Math.random() * PRAISE.length)]; }
+
+function dailyCounts(packId) {
+  const words = playWords().filter(w => !packId || w.pack === packId);
+  const now = Date.now();
+  let due = 0, fresh = 0;
+  for (const w of words) {
+    const c = progress.cards[w.id];
+    if (!c || !c.s) fresh++;
+    else if ((c.due || 0) <= now) due++;
+  }
+  return { due, fresh, total: words.length };
+}
+function plannedNew(due, fresh, packId) {
+  let n = packId ? 8 : (due >= 15 ? 3 : due >= 6 ? 5 : 7);
+  // A quest with a target date raises the pace so it's planted in time.
+  const f = !packId && activeQuestPack();
+  if (f) {
+    const left = Math.max(1, PC.daysBetween(todayKey(), progress.quests[f].date));
+    const seeds = playWords().filter(w => w.pack === f && stageOf(w) === 0).length;
+    n = Math.max(n, Math.min(12, Math.ceil(seeds / left)));
+  }
+  return Math.min(fresh, n);
+}
+
+// The pack with the nearest target date (set on its quest card) gets its
+// new words introduced first in the daily session.
+function activeQuestPack() {
+  const t = todayKey();
+  let best = null;
+  for (const [id, q] of Object.entries(progress.quests || {})) {
+    if (q && q.date && q.date >= t && (!best || q.date < progress.quests[best].date)) best = id;
+  }
+  return best;
+}
+
+// ── Session engine ──
+let session = null;
+function currentItem() { return session ? session.queue[session.idx] : null; }
+
+function clozeFor(w) {
+  for (const ex of (w.ex || [])) {
+    const c = PC.buildCloze(ex.jp || '', w.w);
+    if (c) return Object.assign({}, c, { en: ex.en || '' });
+  }
+  return null;
+}
+
+// Question type by stage: recognition first, then recall, then production.
+function pickQType(w, stage, avoid) {
+  const kanji = PC.hasKanji(w.w);
+  const cloze = !!clozeFor(w);
+  let opts;
+  if (stage <= 1) opts = ['meaning', 'meaning', kanji ? 'reading' : 'meaning', 'listen'];
+  else if (stage <= 3) opts = ['meaning', 'listen', kanji ? 'reading' : 'meaning', kanji ? 'kanji' : 'listen', cloze ? 'cloze' : 'meaning'];
+  else opts = ['listen', cloze ? 'cloze' : 'meaning', cloze ? 'cloze' : 'listen', kanji ? 'type' : 'meaning', kanji ? 'type' : 'listen', kanji ? 'kanji' : 'meaning'];
+  if (!canListen()) opts = opts.map(o => (o === 'listen' ? 'meaning' : o));
+  let pool = opts.filter(o => o !== avoid);
+  if (!pool.length) pool = opts;
+  return pool[Math.floor(Math.random() * pool.length)];
+}
+
+function makeQuestion(w, qtype, pool, attempt) {
+  const q = { kind: 'q', w, qtype, attempt: attempt || 1 };
+  if (qtype === 'type') return q;
+  let field = 'm', src = pool;
+  if (qtype === 'reading') field = 'r';
+  if (qtype === 'kanji' || qtype === 'cloze') field = 'w';
+  if (qtype === 'kanji') src = pool.filter(x => PC.hasKanji(x.w));
+  if (qtype === 'cloze') {
+    q.cloze = clozeFor(w);
+    if (!q.cloze) return makeQuestion(w, 'meaning', pool, attempt);
+  }
+  const ds = PC.pickDistractors(src, w, 3, field);
+  if (ds.length < 3 && qtype !== 'meaning') return makeQuestion(w, 'meaning', pool, attempt);
+  q.field = field;
+  q.options = PC.shuffle([w].concat(ds)).map(x => ({
+    text: field === 'm' ? cleanMeaning(x.m) : x[field], correct: x.id === w.id }));
+  return q;
+}
+
+// Answer options show the plain meaning: first sentence, no asides like
+// "(same sound as 軌跡)" that would give the answer away. A leading "(not)"
+// stays. The full meaning is shown after answering.
+function cleanMeaning(m) {
+  const s = String(m || '').split(/\.\s/)[0];
+  return s.replace(/(?!^)\s*\([^)]*\)/g, '').trim() || String(m || '');
+}
+
+function startDaily(packId) {
+  const all = playWords();
+  if (all.length < 4) { showToast('Add at least 4 words first'); return; }
+  const words = packId ? all.filter(w => w.pack === packId) : all;
+  const now = Date.now();
+  const due = words.filter(w => PC.isDue(progress.cards[w.id], now))
+    .sort((a, b) => progress.cards[a.id].due - progress.cards[b.id].due)
+    .slice(0, 20);
+  let fresh = words.filter(w => stageOf(w) === 0);
+  const focus = !packId && activeQuestPack();
+  fresh = focus
+    ? fresh.filter(w => w.pack === focus).concat(roundRobin(fresh.filter(w => w.pack !== focus)))
+    : roundRobin(fresh);
+  const newOnes = fresh.slice(0, plannedNew(due.length, fresh.length, packId));
+  if (!due.length && !newOnes.length) return startPractice(words, all, packId);
+
+  const reviews = PC.shuffle(due).map(w => {
+    const q = makeQuestion(w, pickQType(w, stageOf(w)), all, 1);
+    if (PC.isLeech(progress.cards[w.id])) q.boss = true;
+    return q;
+  });
+  // Space things out: intro A, review, intro B, question A, review, ...
+  const queue = [], pending = [];
+  let ri = 0;
+  for (const w of newOnes) {
+    if (!needsIntro(w)) {
+      // An older word of yours: you've met it in flashcards, so just ask.
+      queue.push(makeQuestion(w, pickQType(w, 1), all, 1));
+      if (ri < reviews.length) queue.push(reviews[ri++]);
+      continue;
+    }
+    queue.push({ kind: 'intro', w });
+    pending.push(makeQuestion(w, pickQType(w, 0), all, 1));
+    if (ri < reviews.length) queue.push(reviews[ri++]);
+    if (pending.length > 1) queue.push(pending.shift());
+    if (ri < reviews.length) queue.push(reviews[ri++]);
+  }
+  while (pending.length || ri < reviews.length) {
+    if (ri < reviews.length) queue.push(reviews[ri++]);
+    if (pending.length) queue.push(pending.shift());
+  }
+  const p = packId && packInfo(packId);
+  beginSession({ title: p ? p.title : '今日の稽古', queue, srs: true, pool: all,
+                 kind: packId ? 'quest' : 'daily', packId: packId || null });
+}
+
+// New words alternate between packs (and your own words) so every quest grows.
+function roundRobin(words) {
+  const groups = new Map();
+  for (const w of words) {
+    const k = w.pack || 'mine';
+    if (!groups.has(k)) groups.set(k, []);
+    groups.get(k).push(w);
+  }
+  const lists = Array.from(groups.values());
+  const out = [];
+  for (let i = 0; out.length < words.length; i++) for (const l of lists) if (i < l.length) out.push(l[i]);
+  return out;
+}
+
+// Pack words and words added in the last few days get a "new word" card
+// first. Older words of yours were already seen in flashcards.
+function needsIntro(w) {
+  return !!w.pack || (Date.now() - (w.createdAt || 0)) < 3 * PC.DAY;
+}
+
+// Nothing due and nothing new: bonus round on the weakest words. It earns
+// XP but leaves the SRS schedule alone.
+function startPractice(words, all, packId) {
+  const seen = words.filter(w => stageOf(w) > 0).sort((a, b) => stageOf(a) - stageOf(b));
+  const pick = PC.shuffle(seen.slice(0, 24)).slice(0, 10);
+  if (!pick.length) { showToast('Nothing to practice yet'); return; }
+  beginSession({ title: 'Bonus practice', srs: false, pool: all, kind: packId ? 'quest' : 'daily', packId: packId || null,
+    note: 'All caught up! Nothing is due, so this is bonus practice. It earns XP and leaves your garden as it is.',
+    queue: pick.map(w => makeQuestion(w, pickQType(w, stageOf(w)), all, 1)) });
+}
+
+function startArcade(mode) {
+  const all = playWords();
+  if (all.length < 4) { showToast('Add at least 4 words first'); return; }
+  const words = mode === 'type' ? all.filter(w => PC.hasKanji(w.w)) : all;
+  const seen = words.filter(w => stageOf(w) > 0);
+  const base = seen.length >= 10 ? seen : words;
+  const pick = PC.shuffle(base).slice(0, 10);
+  beginSession({
+    title: mode === 'type' ? 'Type it · 書いて' : 'Listening · 聞いて',
+    srs: false, pool: all, kind: mode,
+    queue: pick.map(w => makeQuestion(w, mode === 'type' ? 'type' : 'listen', all, 1)),
+  });
+}
+
+function startTraps() {
+  const items = window.GRAMMAR_TRAPS || [];
+  if (!items.length) return;
+  const stat = id => progress.grammar[id] || { ok: 0, miss: 0 };
+  const isWeak = g => stat(g.id).miss > stat(g.id).ok;
+  const weak = PC.shuffle(items.filter(isWeak));
+  const unseen = PC.shuffle(items.filter(g => !progress.grammar[g.id]));
+  const rest = PC.shuffle(items.filter(g => progress.grammar[g.id] && !isWeak(g)));
+  const pick = weak.slice(0, 4).concat(unseen, rest, weak.slice(4)).slice(0, 10);
+  beginSession({
+    title: 'Grammar traps · 罠', srs: false, kind: 'traps',
+    queue: PC.shuffle(pick).map(g => ({ kind: 'trap', g, attempt: 1, options: PC.shuffle([g.ok].concat(g.no)) })),
+  });
+}
+
+function beginSession(cfg) {
+  session = Object.assign({
+    idx: 0, xp: 0, combo: 0, bestCombo: 0, firstTotal: 0, firstOk: 0,
+    grown: [], learned: 0, answered: false, fb: null, pool: [],
+  }, cfg);
+  state.screen = 'session';
+  render();
+  window.scrollTo(0, 0);
+}
+
+function renderSession() {
+  const it = currentItem();
+  if (!it) return '';
+  const total = session.queue.length;
+  const pct = Math.round((session.idx / total) * 100);
+  const combo = session.combo >= 3
+    ? `<span class="combo-chip${session.combo >= 8 ? ' fever' : ''}">🔥×${session.combo}</span>`
+    : '<span class="combo-chip"></span>';
+  const header = `<div class="card-header">
+      <span class="card-drill-name"><button class="btn-link" style="padding:0 8px 0 0;min-height:0;text-decoration:none" onclick="quitSession()" aria-label="Quit">✕</button>${escapeHtml(session.title)}</span>
+      ${combo}<span class="card-progress-text">${session.idx + 1} / ${total}</span></div>
+    <div class="progress-bar-wrap"><div class="progress-bar-fill" style="width:${pct}%"></div></div>`;
+  const note = session.note && session.idx === 0 && !session.answered
+    ? `<p class="q-hint" style="text-align:center;padding:14px 20px 0;margin:0">${escapeHtml(session.note)}</p>` : '';
+  if (it.kind === 'intro') return `<div class="play-card card intro-card">${header}${renderIntro(it)}</div>`;
+  if (it.kind === 'trap') return `<div class="play-card card">${header}${note}${renderTrap(it)}</div>`;
+  const boss = it.boss ? '<div class="boss-banner">👹 Boss word: this one keeps slipping. Beat it for +10 XP!</div>' : '';
+  return `<div class="play-card card">${header}${note}${boss}${renderWordQ(it)}</div>`;
+}
+
+function renderIntro(it) {
+  const w = it.w, ex = (w.ex || [])[0];
+  return `<div class="question-area">
+      <div class="q-tag intro-badge">✦ New word · 新しい言葉</div>
+      <div class="intro-word">${escapeHtml(w.w)}</div>
+      <div class="intro-reading">${PC.hasKanji(w.w) ? escapeHtml(w.r) : ''}
+        <button class="btn-speak-sm" onclick="speakJa(currentItem().w.w)" aria-label="Listen">🔊</button></div>
+      <div class="intro-meaning">${escapeHtml(w.m)}</div>
+      <div class="intro-pos">${escapeHtml(w.pos || '')}${w.source ? ' · ' + escapeHtml(w.source) : ''}</div>
+      ${ex ? `<hr class="example-divider"><p class="example-jp">${renderRubies(ex.jp)}</p><p class="example-en">${escapeHtml(ex.en)}</p>` : ''}
+    </div>
+    <button class="btn-next" id="btnNext" onclick="introDone()">Got it · 覚えた →</button>`;
+}
+
+function optionsHtml(it, isCorrect, isJp) {
+  const keys = ['A', 'B', 'C', 'D'];
+  return `<ul class="options-list">${it.options.map((o, i) => {
+    const text = typeof o === 'string' ? o : o.text;
+    let cls = '';
+    if (session.answered) {
+      if (isCorrect(o)) cls = ' correct';
+      else if (session.fb && i === session.fb.chosen) cls = ' wrong';
+    }
+    const label = isJp
+      ? `<span>${escapeHtml(text)}</span>`
+      : `<span style="font-family:'Crimson Pro',Georgia,serif;font-size:16px">${escapeHtml(text)}</span>`;
+    return `<li><button class="btn-option${cls}" onclick="answerOption(${i})" ${session.answered ? 'disabled' : ''}>
+      <span class="option-key">${keys[i]}</span><span class="option-text">${label}</span></button></li>`;
+  }).join('')}</ul>`;
+}
+
+function renderWordQ(it) {
+  const w = it.w;
+  let prompt = '';
+  switch (it.qtype) {
+    case 'meaning':
+      prompt = `<div class="q-tag">What does it mean?</div><div class="q-kanji">${escapeHtml(w.w)}</div>`; break;
+    case 'reading':
+      prompt = `<div class="q-tag">How is it read?</div><div class="q-kanji">${escapeHtml(w.w)}</div>`; break;
+    case 'kanji':
+      prompt = `<div class="q-tag">Which word is it?</div><div class="q-reading">${escapeHtml(w.r)}</div><div class="q-meaning">${escapeHtml(w.m)}</div>`; break;
+    case 'listen':
+      prompt = `<div class="q-tag">Listen · what does it mean?</div>
+        <div class="listen-row">
+          <button class="btn-listen" id="btnListen" onclick="speakJa(currentItem().w.w, 0.85, this)" aria-label="Play the word">🔊</button>
+          <button class="btn-slow" onclick="speakJa(currentItem().w.w, 0.55, document.getElementById('btnListen'))" aria-label="Play slowly" title="Slower">🐢</button>
+        </div>`; break;
+    case 'cloze': {
+      const c = it.cloze;
+      const fill = session.answered ? escapeHtml(c.partial ? stemOf(w.w) : w.w) : '？';
+      prompt = `<div class="q-tag">Fill the blank${c.partial ? ' · the word is conjugated' : ''}</div>
+        <div class="cloze-line">${renderRubies(c.before)}<span class="cloze-blank">${fill}</span>${renderRubies(c.after)}</div>
+        <div class="q-hint">${escapeHtml(c.en)}</div>`; break;
+    }
+    case 'type':
+      prompt = `<div class="q-tag">Type the reading</div><div class="q-kanji">${escapeHtml(w.w)}</div><div class="q-hint">${escapeHtml(w.m)}</div>`; break;
+  }
+  let body = '';
+  if (it.qtype === 'type') {
+    body = session.answered ? '' : `<div class="type-wrap">
+        <input id="typeInput" class="type-input" type="text" lang="ja" autocomplete="off" autocapitalize="off"
+          autocorrect="off" spellcheck="false" enterkeyhint="done" placeholder="romaji or かな" oninput="onTypeInput(this)">
+        <div class="type-preview" id="typePreview"></div>
+        <div class="type-actions"><button class="btn-link" onclick="submitTyped(true)">I don't know</button>
+          <button class="btn-next btn-check" onclick="submitTyped()">Check</button></div>
+      </div>`;
+  } else {
+    body = optionsHtml(it, o => o.correct, it.field !== 'm');
+  }
+  const after = session.answered ? renderFeedback(it) + '<button class="btn-next" id="btnNext" onclick="nextItem()">Next →</button><div style="height:16px"></div>' : '';
+  return `<div class="question-area">${prompt}</div>${after}${body}`;
+}
+
+function renderTrap(it) {
+  const g = it.g;
+  const parts = g.q.split(/＿+/);
+  const fill = session.answered ? escapeHtml(g.ok) : '？';
+  const prompt = `<div class="q-tag">Grammar trap · ${escapeHtml(g.tag)}</div>
+    <div class="cloze-line">${renderRubies(parts[0])}<span class="cloze-blank">${fill}</span>${renderRubies(parts[1] || '')}</div>
+    <div class="q-hint">${escapeHtml(g.en)}</div>`;
+  const after = session.answered ? renderFeedback(it) + '<button class="btn-next" id="btnNext" onclick="nextItem()">Next →</button><div style="height:16px"></div>' : '';
+  return `<div class="question-area">${prompt}</div>${after}${optionsHtml(it, o => o === g.ok, true)}`;
+}
+
+function renderFeedback(it) {
+  const fb = session.fb;
+  const head = fb.ok
+    ? `<div class="fb-top"><span class="fb-verdict">✓ ${pickPraise()}</span>${fb.xp ? `<span class="fb-xp">+${fb.xp} XP</span>` : ''}</div>`
+    : `<div class="fb-top"><span class="fb-verdict">✗ Not quite. It comes back in a moment</span></div>`;
+  if (it.kind === 'trap') {
+    return `<div class="feedback ${fb.ok ? 'ok' : 'no'}">${head}<div class="fb-why">${escapeHtml(it.g.why)}</div></div>`;
+  }
+  const w = it.w;
+  const ex = (w.ex || [])[0];
+  const typed = (!fb.ok && fb.typed) ? `<div class="fb-typed">${escapeHtml(fb.typed)}</div>` : '';
+  const grow = fb.grow ? `<div class="fb-grow">${fb.grow}</div>` : '';
+  const exHtml = ex && it.qtype !== 'cloze'
+    ? `<p class="example-jp">${renderRubies(ex.jp)}</p><p class="example-en">${escapeHtml(ex.en)}</p>` : '';
+  return `<div class="feedback ${fb.ok ? 'ok' : 'no'}">${head}${typed}
+    <div class="fb-word">${escapeHtml(w.w)}${PC.hasKanji(w.w) ? `<small>${escapeHtml(w.r)}</small>` : ''}</div>
+    <div class="fb-mean">${escapeHtml(w.m)}</div>${grow}${exHtml}</div>`;
+}
+
+function answerOption(i) {
+  if (!session || session.answered) return;
+  const it = currentItem();
+  if (!it || !it.options || i >= it.options.length) return;
+  const ok = it.kind === 'trap' ? it.options[i] === it.g.ok : !!it.options[i].correct;
+  settleAnswer(ok, { chosen: i });
+}
+
+function onTypeInput(el) {
+  const p = document.getElementById('typePreview');
+  if (!p) return;
+  p.textContent = /[a-z]/i.test(el.value) ? PC.romajiToKana(el.value, true) : '';
+}
+
+function submitTyped(giveUp) {
+  if (!session || session.answered) return;
+  const it = currentItem();
+  const inp = document.getElementById('typeInput');
+  const val = inp ? inp.value : '';
+  if (!giveUp && !val.trim()) { if (inp) inp.focus(); return; }
+  const ok = !giveUp && PC.checkReading(val, it.w);
+  settleAnswer(ok, { typed: giveUp ? '' : PC.normalizeAnswer(val) });
+}
+
+function settleAnswer(ok, extra) {
+  const it = currentItem();
+  const first = it.attempt === 1;
+  const fb = Object.assign({ ok, xp: 0, grow: '' }, extra);
+  if (first) { session.firstTotal++; if (ok) session.firstOk++; }
+
+  // Only the first try at a word counts for its schedule.
+  if (session.srs && first && it.kind === 'q') {
+    const before = stageOf(it.w);
+    const card = PC.review(progress.cards[it.w.id], ok, Date.now());
+    progress.cards[it.w.id] = card;
+    const g0 = PC.growth(before), g1 = PC.growth(card.s);
+    if (g0.key !== g1.key && ok) {
+      fb.grow = `${g0.icon} → ${g1.icon} ${g1.en}`;
+      session.grown.push({ w: it.w.w, from: g0.icon, to: g1.icon });
+    } else if (g0.key !== g1.key && before > 0) {
+      fb.grow = `${g0.icon} → ${g1.icon} wilted a little. It will come back sooner`;
+    }
+    if (before === 0) session.learned++;
+  }
+  if (it.kind === 'trap' && first) {
+    const st = progress.grammar[it.g.id] || { ok: 0, miss: 0 };
+    if (ok) st.ok++; else st.miss++;
+    progress.grammar[it.g.id] = st;
+  }
+
+  if (ok) {
+    session.combo++;
+    session.bestCombo = Math.max(session.bestCombo, session.combo);
+    let xp = PC.xpFor(it.qtype || 'choice', session.combo, !first);
+    if (it.boss && first) xp += 10;
+    fb.xp = xp;
+    session.xp += xp;
+    const ev = addXp(xp);
+    Sfx.correct(session.combo);
+    if ([5, 10, 20, 30].includes(session.combo)) setTimeout(() => showToast(`🔥 ${session.combo} in a row!`), 250);
+    announceXpEvents(ev);
+  } else {
+    session.combo = 0;
+    Sfx.wrong();
+    if (it.attempt < 3) {
+      // Bring it back a few cards later, asked a different way.
+      let again;
+      if (it.kind === 'trap') {
+        again = { kind: 'trap', g: it.g, attempt: it.attempt + 1, options: PC.shuffle(it.options) };
+      } else if (session.kind === 'type' || session.kind === 'listen') {
+        again = makeQuestion(it.w, it.qtype, session.pool, it.attempt + 1);
+      } else {
+        again = makeQuestion(it.w, pickQType(it.w, Math.max(1, stageOf(it.w)), it.qtype), session.pool, it.attempt + 1);
+      }
+      if (it.boss) again.boss = true;
+      session.queue.splice(Math.min(session.queue.length, session.idx + 3), 0, again);
+    }
+  }
+  progress.bestCombo = Math.max(progress.bestCombo || 0, session.bestCombo);
+  saveProgress();
+  session.answered = true;
+  session.fb = fb;
+  render();
+}
+
+function afterSessionRender() {
+  const it = currentItem();
+  if (!it) return;
+  if (!session.answered) {
+    if (it.kind === 'intro') autoSpeak(it.w.w);
+    if (it.kind === 'q' && it.qtype === 'listen') speakJa(it.w.w, 0.85, document.getElementById('btnListen'));
+    if (it.kind === 'q' && it.qtype === 'type') {
+      const inp = document.getElementById('typeInput');
+      if (inp) {
+        inp.addEventListener('keydown', e => {
+          if (e.key === 'Enter' && !e.isComposing) { e.preventDefault(); submitTyped(); }
+        });
+        inp.focus();
+      }
+    }
+  } else {
+    const b = document.getElementById('btnNext');
+    if (b) b.focus({ preventScroll: true });
+    // Audio-first: hear every word once you've answered it.
+    if (it.kind === 'q' && it.qtype !== 'listen') autoSpeak(it.w.w);
+  }
+}
+
+function introDone() {
+  if (!session) return;
+  session.xp += 2;
+  announceXpEvents(addXp(2));
+  Sfx.tap();
+  nextItem();
+}
+
+function nextItem() {
+  if (!session) return;
+  session.idx++;
+  session.answered = false;
+  session.fb = null;
+  if (session.idx >= session.queue.length) { finishSession(); return; }
+  render();
+}
+
+function quitSession() {
+  if (session && session.firstTotal > 0) finishSession();
+  else goHub();
+}
+
+function finishSession() {
+  progress.sessions = (progress.sessions || 0) + 1;
+  saveProgress();
+  session.streak = recordActivity();
+  lastStreakResult = session.streak;
+  state.screen = 'session-results';
+  render();
+  renderStreakChip();
+  pulseStreak(session.streak);
+  window.scrollTo(0, 0);
+}
+
+function pulseStreak(res) {
+  if (!res || !res.increased) return;
+  const chip = document.getElementById('streakChip');
+  if (!chip) return;
+  chip.classList.add('just-increased');
+  setTimeout(() => chip.classList.remove('just-increased'), 600);
+}
+
+function goalRing() {
+  const x = todayXp(), g = progress.goal, f = Math.min(1, x / g);
+  const r = 26, C = 2 * Math.PI * r;
+  return `<div class="goal-ring${f >= 1 ? ' done' : ''}" title="Today's XP">
+    <svg viewBox="0 0 64 64" aria-hidden="true">
+      <circle class="ring-bg" cx="32" cy="32" r="${r}" fill="none" stroke-width="6"/>
+      <circle class="ring-fg" cx="32" cy="32" r="${r}" fill="none" stroke-width="6" stroke-linecap="round"
+        stroke-dasharray="${C.toFixed(1)}" stroke-dashoffset="${(C * (1 - f)).toFixed(1)}"/>
+    </svg>
+    <div class="ring-label"><b>${x}</b><small>/ ${g} XP</small></div></div>`;
+}
+
+function renderSessionResults() {
+  const s = session;
+  const acc = s.firstTotal ? Math.round((s.firstOk / s.firstTotal) * 100) : 100;
+  const st = getStreak();
+  const chestReady = todayXp() >= progress.goal && progress.chestDay !== todayKey();
+  const grown = s.grown.slice(0, 14).map(g => `<span>${g.from}→${g.to} <b>${escapeHtml(g.w)}</b></span>`).join('');
+  const notes = [];
+  if (s.streak && s.streak.usedFreezes) notes.push(`🧊 A streak freeze saved your streak.`);
+  if (s.streak && s.streak.earnedFreeze) notes.push('🧊 Another 7 days! You earned a streak freeze.');
+  let again;
+  if (s.kind === 'traps') again = 'startTraps()';
+  else if (s.kind === 'listen' || s.kind === 'type') again = `startArcade(${jsArg(s.kind)})`;
+  else again = s.packId ? `startDaily(${jsArg(s.packId)})` : 'startDaily()';
+  let againLabel = 'Play again';
+  if (s.kind === 'daily' || s.kind === 'quest') {
+    const dc = dailyCounts(s.packId);
+    const n = Math.min(dc.due, 20) + plannedNew(dc.due, dc.fresh, s.packId);
+    againLabel = n ? `Keep going · ${dc.due} due, ${plannedNew(dc.due, dc.fresh, s.packId)} new` : 'Bonus practice';
+  }
+  return `<div class="results-card">
+    <p class="results-label">${escapeHtml(s.title)} · お疲れさま！</p>
+    <div class="res-xp">+${s.xp}<small>XP</small></div>
+    <div class="res-stats">
+      <div><b>${acc}%</b>first-try</div><div><b>${s.bestCombo}</b>best combo</div>
+      ${s.srs ? `<div><b>${s.learned}</b>new words</div>` : ''}
+    </div>
+    ${grown ? `<div class="res-grow">${grown}</div>` : ''}
+    <div style="display:flex;justify-content:center;margin:16px 0 6px">${goalRing()}</div>
+    <p class="results-streak" style="margin-bottom:6px">🔥 <strong>${st.current}</strong> day streak · best <strong>${st.best}</strong> · 🧊 ${progress.freezes}</p>
+    ${notes.map(n => `<p class="res-note">${n}</p>`).join('')}
+    <div id="chestArea">${chestReady ? `<button class="chest" onclick="openChest()">🎁 Open today's chest</button>` : ''}</div>
+    <div class="results-btns" style="margin-top:20px">
+      <button class="btn-results" onclick="${again}">${againLabel}</button>
+      <button class="btn-results" onclick="goHub()">Back to the dojo</button>
+    </div>
+  </div>`;
+}
+
+// Daily chest: once a day, after the goal. Always a proverb card for the
+// collection, plus a streak freeze or bonus XP.
+function openChest() {
+  if (progress.chestDay === todayKey()) return;
+  progress.chestDay = todayKey();
+  const list = window.KOTOWAZA || [];
+  const owned = new Set(progress.kotowaza || []);
+  const fresh = list.filter(k => !owned.has(k.w));
+  const from = fresh.length ? fresh : list;
+  const k = from[Math.floor(Math.random() * from.length)];
+  if (k && !owned.has(k.w)) progress.kotowaza = Array.from(owned).concat(k.w);
+  let bonus, ev = null;
+  if (progress.freezes < 2 && Math.random() < 0.3) { progress.freezes++; bonus = '🧊 +1 streak freeze'; }
+  else { const n = 20 + Math.floor(Math.random() * 4) * 10; bonus = `✨ +${n} bonus XP`; ev = addXp(n); }
+  saveProgress();
+  Sfx.level();
+  announceXpEvents(ev);
+  const el = document.getElementById('chestArea');
+  if (el) el.innerHTML = `<div class="chest-reward">
+      <div class="q-tag">ことわざ · ${progress.kotowaza.length}/${list.length} collected</div>
+      ${k ? `<div class="kw-w">${escapeHtml(k.w)}</div><div class="kw-r">${escapeHtml(k.r)}</div><div class="kw-m">${escapeHtml(k.m)}</div>` : ''}
+      <div class="kw-bonus">${bonus}</div></div>`;
+}
+
+// ── Hub ──
+function setGoal(g) { progress.goal = g; saveProgress(); render(); }
+function setQuestDate(id, v) {
+  if (v) progress.quests[id] = { date: v };
+  else delete progress.quests[id];
+  saveProgress();
+  render();
+}
+function goHub() {
+  if (speed && speed.timer) { clearInterval(speed.timer); speed.timer = null; speed.done = true; }
+  if ('speechSynthesis' in window) speechSynthesis.cancel();
+  state.screen = 'select';
+  render();
+  window.scrollTo(0, 0);
+}
+
+function renderHub() {
+  const words = playWords();
+  const lv = PC.levelInfo(progress.xp);
+  const st = getStreak();
+  const dc = dailyCounts();
+  const nNew = plannedNew(dc.due, dc.fresh);
+  const nDue = Math.min(dc.due, 20);
+  const ctaMeta = (nDue + nNew)
+    ? `<b>${nDue + nNew}</b>${nDue} due · ${nNew} new`
+    : '<b>✓</b>all caught up';
+  return `<div class="hub">
+    <section class="hub-head">
+      <div class="belt-row"><span class="belt-swatch" style="background:${lv.belt.color}"></span>
+        <span>Lv ${lv.level}</span><span class="belt-name">${lv.belt.jp}</span>
+        <span class="xp-text">${lv.into} / ${lv.need} XP</span></div>
+      <div class="xp-bar"><div style="width:${lv.pct}%"></div></div>
+      <div class="hub-stats">${goalRing()}
+        <div class="hub-stat-list">
+          <div>🔥 <b>${st.current}</b> day streak <span style="color:var(--muted)">· best ${st.best}</span></div>
+          <div>🧊 <b>${progress.freezes}</b> streak freeze${progress.freezes === 1 ? '' : 's'}</div>
+          <div class="goal-pick">Daily goal ${GOALS.map(g => `<button class="${progress.goal === g ? 'on' : ''}" onclick="setGoal(${g})">${g}</button>`).join('')}</div>
+        </div>
+      </div>
+    </section>
+    <button class="cta" onclick="startDaily()" ${words.length < 4 ? 'disabled' : ''}>
+      <span class="cta-jp">今日の稽古</span><span class="cta-en">Daily session</span>
+      <span class="cta-meta">${ctaMeta}</span>
+    </button>
+    ${renderQuests(words)}
+    <h3 class="hub-h">Arcade</h3>
+    <div class="arcade-grid">
+      <button class="arcade-btn" onclick="startSpeed()" ${words.length < 5 ? 'disabled' : ''}><span class="arcade-icon">⚡</span>
+        <span class="arcade-name">Speed match</span><span class="arcade-desc">60 seconds · best ${progress.speedBest || 0} pairs</span></button>
+      <button class="arcade-btn" onclick="startArcade('listen')" ${canListen() && words.length >= 4 ? '' : 'disabled'}><span class="arcade-icon">🎧</span>
+        <span class="arcade-name">Listening</span><span class="arcade-desc">Hear it, pick the meaning</span></button>
+      <button class="arcade-btn" onclick="startArcade('type')" ${words.length >= 4 ? '' : 'disabled'}><span class="arcade-icon">✍️</span>
+        <span class="arcade-name">Type it</span><span class="arcade-desc">See kanji, type the reading</span></button>
+      <button class="arcade-btn" onclick="startTraps()"><span class="arcade-icon">🪤</span>
+        <span class="arcade-name">Grammar traps</span><span class="arcade-desc">Your recurring slips</span></button>
+    </div>
+    <h3 class="hub-h">Garden · 庭</h3>
+    ${renderGardenSummary(words)}
+    ${renderHeatmap()}
+  </div>`;
+}
+
+function renderQuests(words) {
+  const packs = window.VOCAB_PACKS || [];
+  const cards = packs.map(p => {
+    const ws = words.filter(w => w.pack === p.id);
+    if (!ws.length) return '';
+    const counts = { seed: 0, sprout: 0, leaf: 0, bud: 0, bloom: 0, master: 0 };
+    let pts = 0;
+    for (const w of ws) { const s = stageOf(w); counts[PC.growth(s).key]++; pts += Math.min(s, 5); }
+    const pct = Math.round((pts / (ws.length * 5)) * 100);
+    const seg = k => counts[k] ? `<span class="qb-${k}" style="width:${(counts[k] / ws.length) * 100}%"></span>` : '';
+    const q = progress.quests[p.id] || {};
+    let goal = '';
+    if (q.date) {
+      const left = PC.daysBetween(todayKey(), q.date);
+      if (left >= 0) {
+        const perDay = Math.ceil(counts.seed / Math.max(1, left));
+        goal = `<span class="quest-goal">🎯 ${left === 0 ? 'Today!' : left + ' day' + (left === 1 ? '' : 's') + ' to go'}${counts.seed ? ` · ~${perDay} new/day` : ''}</span>`;
+      } else goal = `<span class="quest-goal">🎯 ${escapeHtml(q.date)} has passed</span>`;
+    }
+    const id = jsArg(p.id);
+    return `<div class="quest-card">
+      <div class="quest-top"><span class="quest-title">${escapeHtml(p.title)}</span>
+        <span class="quest-artist">${escapeHtml(p.artist)}</span><span class="quest-pct">${pct}%</span></div>
+      <div class="quest-bar">${['sprout', 'leaf', 'bud', 'bloom', 'master'].map(seg).join('')}</div>
+      <div class="quest-meta"><span>🌱 ${counts.sprout} · 🌿 ${counts.leaf} · 🌷 ${counts.bud} · 🌸 ${counts.bloom + counts.master} · 🌰 ${counts.seed} to plant</span>${goal}</div>
+      <div class="quest-actions">
+        <button class="btn-small primary" onclick="startDaily(${id})">Practice</button>
+        <span class="btn-link" style="position:relative;display:inline-flex;align-items:center">🎯 ${q.date ? 'Change date' : 'Set a target date'}
+          <input type="date" value="${escapeHtml(q.date || '')}" aria-label="Target date for ${escapeHtml(p.title)}"
+            style="position:absolute;inset:0;opacity:0;width:100%;cursor:pointer"
+            onclick="try{this.showPicker()}catch(e){}" onchange="setQuestDate(${id}, this.value)"></span>
+        ${q.date ? `<button class="btn-link" onclick="setQuestDate(${id}, '')" aria-label="Clear date">✕</button>` : ''}
+      </div>
+    </div>`;
+  }).join('');
+  return cards ? `<h3 class="hub-h">Quests</h3>${cards}` : '';
+}
+
+const GROWTH_ICON = { seed: '🌰', sprout: '🌱', leaf: '🌿', bud: '🌷', bloom: '🌸', master: '💮' };
+function renderGardenSummary(words) {
+  const counts = {};
+  for (const k of PC.GROWTH_ORDER) counts[k] = 0;
+  for (const w of words) counts[PC.growth(stageOf(w)).key]++;
+  return `<div class="garden-row">${PC.GROWTH_ORDER.map(k =>
+      `<div class="garden-chip"><span class="gi">${GROWTH_ICON[k]}</span><b>${counts[k]}</b>${k === 'master' ? 'mastered' : k}</div>`).join('')}</div>
+    <button class="btn-small" onclick="openGarden()" style="align-self:flex-start">Walk the garden →</button>`;
+}
+
+function renderHeatmap() {
+  const now = new Date();
+  const t = PC.dayStr(now);
+  const dow = (now.getDay() + 6) % 7; // Monday = 0
+  const start = new Date(now.getFullYear(), now.getMonth(), now.getDate() - dow - 28);
+  const cells = [];
+  for (let i = 0; i < 35; i++) {
+    const d = new Date(start.getFullYear(), start.getMonth(), start.getDate() + i);
+    const k = PC.dayStr(d);
+    const x = progress.days[k] || 0;
+    let cls = '';
+    if (k > t) cls = 'future';
+    else if (x > 0) cls = 'l' + Math.min(4, Math.max(1, Math.ceil((x / progress.goal) * 4)));
+    if (k === t) cls += ' today';
+    cells.push(`<i class="${cls.trim()}" title="${k}: ${x} XP"></i>`);
+  }
+  const active = Object.values(progress.days).filter(v => v > 0).length;
+  return `<div class="heat-wrap"><div class="heat">${cells.join('')}</div>
+    <div class="heat-caption"><span>Last 5 weeks<br><small>one row per week, Mon → Sun</small></span>
+    <span><b>${active}</b> day${active === 1 ? '' : 's'} practised</span>
+    <span>${progress.sessions || 0} session${progress.sessions === 1 ? '' : 's'} · ${progress.xp} XP all-time</span></div></div>`;
+}
+
+// ── Garden ──
+let gardenFilter = 'all', gardenSel = null;
+function openGarden() { state.screen = 'garden'; gardenSel = null; render(); window.scrollTo(0, 0); }
+function setGardenFilter(f) { gardenFilter = f; gardenSel = null; render(); }
+function selectPlant(id) {
+  gardenSel = id; render();
+  const w = playWords().find(x => x.id === id);
+  if (w) autoSpeak(w.w);
+}
+function relTime(ms) {
+  const d = ms - Date.now();
+  if (d <= 0) return 'now';
+  const h = Math.round(d / PC.HOUR);
+  if (h < 24) return `in ${Math.max(1, h)}h`;
+  const days = Math.round(d / PC.DAY);
+  return `in ${days} day${days === 1 ? '' : 's'}`;
+}
+function renderGarden() {
+  const words = playWords();
+  const packs = window.VOCAB_PACKS || [];
+  const filters = [['all', 'All']].concat(packs.map(p => [p.id, p.title]), [['mine', 'My words']]);
+  let list = words;
+  if (gardenFilter === 'mine') list = words.filter(w => !w.pack);
+  else if (gardenFilter !== 'all') list = words.filter(w => w.pack === gardenFilter);
+  list = list.slice().sort((a, b) => stageOf(b) - stageOf(a));
+  const sel = gardenSel && words.find(w => w.id === gardenSel);
+  let detail = '<p class="q-hint" style="margin:0">Tap a plant to see its word. Words grow 🌰 → 🌱 → 🌿 → 🌷 → 🌸 → 💮 each time you answer them right when they are due.</p>';
+  if (sel) {
+    const c = progress.cards[sel.id];
+    const g = PC.growth(stageOf(sel));
+    const when = !c || !c.s ? 'Not planted yet. It will come up as a new word.' : `Next review ${relTime(c.due || 0)}`;
+    detail = `<div class="g-detail"><div class="gd-w">${escapeHtml(sel.w)}</div>
+      <div class="gd-r">${PC.hasKanji(sel.w) ? escapeHtml(sel.r) : ''}</div>
+      <div class="gd-m">${escapeHtml(sel.m)}</div>
+      <div class="gd-s">${g.icon} ${g.en} · ${g.jp} · ${when}${c ? ` · ✓${c.ok || 0} ✗${c.miss || 0}` : ''}</div></div>`;
+  }
+  const kws = window.KOTOWAZA || [];
+  const owned = new Set(progress.kotowaza || []);
+  return `<div class="garden">
+    <div class="garden-head"><span class="garden-title">庭 · Garden</span><button class="btn-small" onclick="goHub()">← Dojo</button></div>
+    <div class="filter-row">${filters.map(([id, label]) =>
+      `<button class="${gardenFilter === id ? 'on' : ''}" onclick="setGardenFilter(${jsArg(id)})">${escapeHtml(label)}</button>`).join('')}</div>
+    ${detail}
+    <div class="g-grid">${list.map(w => {
+      const g = PC.growth(stageOf(w));
+      return `<button class="g-tile s-${g.key}${w.id === gardenSel ? ' on' : ''}" onclick="selectPlant(${jsArg(w.id)})"><span class="gi">${g.icon}</span><span class="gw">${escapeHtml(w.w)}</span></button>`;
+    }).join('') || '<p class="q-hint">No words here yet.</p>'}</div>
+    <h3 class="hub-h">ことわざ collection · ${owned.size}/${kws.length}</h3>
+    <div class="kw-list">${kws.map(k => owned.has(k.w)
+      ? `<div class="kw-item"><b>${escapeHtml(k.w)}</b>${escapeHtml(k.m)}</div>`
+      : '<div class="kw-item locked">？？？ · reach your daily goal and open the chest to collect</div>').join('')}</div>
+  </div>`;
+}
+
+// ── Speed match ──
+let speed = null;
+function startSpeed() {
+  const words = playWords();
+  if (words.length < 5) { showToast('Add at least 5 words first'); return; }
+  if (speed && speed.timer) clearInterval(speed.timer);
+  const seen = words.filter(w => stageOf(w) > 0);
+  speed = { pool: seen.length >= 10 ? seen : words, pairs: 0, combo: 0, bestCombo: 0,
+            end: Date.now() + 60000, sel: null, tiles: [], shake: null, timer: null, done: false, xp: 0 };
+  newBoard();
+  state.screen = 'speed';
+  render();
+  speed.timer = setInterval(tickSpeed, 100);
+  window.scrollTo(0, 0);
+}
+function newBoard() {
+  const pick = [], seenW = new Set(), seenM = new Set();
+  for (const w of PC.shuffle(speed.pool)) {
+    const m = PC.shortMeaning(w.m);
+    if (seenW.has(w.w) || seenM.has(m)) continue;
+    pick.push({ w: w.w, m }); seenW.add(w.w); seenM.add(m);
+    if (pick.length === 5) break;
+  }
+  const left = PC.shuffle(pick.map((p, i) => ({ side: 'jp', text: p.w, pair: i, done: false })));
+  const right = PC.shuffle(pick.map((p, i) => ({ side: 'en', text: p.m, pair: i, done: false })));
+  speed.tiles = [];
+  for (let i = 0; i < pick.length; i++) speed.tiles.push(left[i], right[i]);
+  speed.sel = null;
+}
+function renderSpeed() {
+  return `<div class="play-card card">
+    <div class="card-header"><span class="card-drill-name"><button class="btn-link" style="padding:0 8px 0 0;min-height:0;text-decoration:none" onclick="goHub()" aria-label="Quit">✕</button>Speed match · 早押し</span>
+      <span class="card-progress-text">match the pairs</span></div>
+    <div class="speed-top"><span class="speed-time" id="speedTime">60.0</span>
+      <span class="speed-score" id="speedScore"></span></div>
+    <div class="time-bar" id="timeBar"><div style="width:100%"></div></div>
+    <div class="match-grid" id="matchGrid"></div>
+    <p class="speed-pen">Clear a board: +3 s · wrong pair: −2 s</p>
+  </div>`;
+}
+function renderSpeedBoard() {
+  const grid = document.getElementById('matchGrid');
+  if (!grid || !speed) return;
+  grid.innerHTML = speed.tiles.map((t, i) => {
+    const cls = ['tile', t.side === 'jp' ? 'jp' : '', t.done ? 'done' : '', speed.sel === i ? 'sel' : '',
+                 speed.shake && speed.shake.includes(i) ? 'shake' : ''].filter(Boolean).join(' ');
+    return `<button class="${cls}" onclick="tapTile(${i})">${escapeHtml(t.text)}</button>`;
+  }).join('');
+  const sc = document.getElementById('speedScore');
+  if (sc) sc.innerHTML = `${speed.combo >= 3 ? `<span class="combo-chip">🔥×${speed.combo}</span> ` : ''}<b>${speed.pairs}</b> pairs`;
+}
+function tapTile(i) {
+  if (!speed || speed.done) return;
+  const t = speed.tiles[i];
+  if (!t || t.done) return;
+  if (speed.sel === null || speed.tiles[speed.sel].side === t.side) {
+    speed.sel = (speed.sel === i) ? null : i;
+    Sfx.tap();
+    renderSpeedBoard();
+    return;
+  }
+  const a = speed.tiles[speed.sel];
+  if (a.pair === t.pair) {
+    a.done = t.done = true;
+    speed.sel = null;
+    speed.pairs++; speed.combo++;
+    speed.bestCombo = Math.max(speed.bestCombo, speed.combo);
+    Sfx.correct(speed.combo);
+    if (speed.tiles.every(x => x.done)) {
+      speed.end += 3000;
+      setTimeout(() => { if (speed && !speed.done) { newBoard(); renderSpeedBoard(); } }, 260);
+    }
+  } else {
+    speed.combo = 0;
+    speed.end -= 2000;
+    speed.shake = [speed.sel, i];
+    speed.sel = null;
+    Sfx.wrong();
+    setTimeout(() => { if (speed && !speed.done) { speed.shake = null; renderSpeedBoard(); } }, 320);
+  }
+  renderSpeedBoard();
+}
+function tickSpeed() {
+  if (!speed || speed.done) return;
+  const left = Math.max(0, speed.end - Date.now());
+  const tEl = document.getElementById('speedTime');
+  const bar = document.getElementById('timeBar');
+  if (!tEl) { clearInterval(speed.timer); return; } // navigated away
+  tEl.textContent = (left / 1000).toFixed(1);
+  if (bar) {
+    bar.firstElementChild.style.width = Math.min(100, left / 600) + '%';
+    bar.classList.toggle('low', left < 10000);
+  }
+  if (!document.getElementById('matchGrid').children.length) renderSpeedBoard();
+  if (left <= 0) finishSpeed();
+}
+function finishSpeed() {
+  clearInterval(speed.timer);
+  speed.timer = null;
+  speed.done = true;
+  speed.xp = speed.pairs * 3;
+  speed.newBest = speed.pairs > (progress.speedBest || 0);
+  if (speed.newBest) progress.speedBest = speed.pairs;
+  const ev = speed.xp ? addXp(speed.xp) : null;
+  saveProgress();
+  speed.streak = speed.pairs > 0 ? recordActivity() : null;
+  state.screen = 'speed-results';
+  render();
+  renderStreakChip();
+  pulseStreak(speed.streak);
+  if (speed.newBest && speed.pairs > 0 && !(ev && (ev.goalHit || ev.levelUp))) Sfx.level();
+  announceXpEvents(ev);
+}
+function renderSpeedResults() {
+  const chestReady = todayXp() >= progress.goal && progress.chestDay !== todayKey();
+  return `<div class="results-card">
+    <p class="results-label">Speed match · 時間切れ！</p>
+    <div class="results-score">${speed.pairs}</div>
+    <div class="results-pct">pairs${speed.newBest && speed.pairs ? ' · 🏆 new best!' : ` · best ${progress.speedBest || 0}`}</div>
+    <div class="res-xp" style="font-size:2.2rem">+${speed.xp}<small>XP</small></div>
+    <div class="res-stats"><div><b>${speed.bestCombo}</b>best combo</div></div>
+    <div style="display:flex;justify-content:center;margin:10px 0 0">${goalRing()}</div>
+    <div id="chestArea">${chestReady ? `<button class="chest" onclick="openChest()">🎁 Open today's chest</button>` : ''}</div>
+    <div class="results-btns" style="margin-top:20px">
+      <button class="btn-results" onclick="startSpeed()">Play again</button>
+      <button class="btn-results" onclick="goHub()">Back to the dojo</button>
+    </div>
+  </div>`;
+}
+
+// ═══════════════════════════════════════════════════════════════
 //  KEYBOARD
 // ═══════════════════════════════════════════════════════════════
 document.addEventListener('keydown', e => {
+  const tag = (e.target.tagName || '').toLowerCase();
+  if (state.screen === 'session' && session) {
+    if (tag === 'input') return; // the type box handles its own Enter
+    const it = currentItem();
+    if (!it) return;
+    const isGo = e.key === 'Enter' || e.key === ' ' || e.key === 'ArrowRight';
+    if (session.answered || it.kind === 'intro') {
+      // A focused button gets Enter/Space natively; don't fire twice.
+      if (isGo && tag !== 'button') {
+        e.preventDefault();
+        if (it.kind === 'intro') introDone(); else nextItem();
+      }
+      return;
+    }
+    const map = { a: 0, b: 1, c: 2, d: 3, '1': 0, '2': 1, '3': 2, '4': 3 };
+    const k = e.key.toLowerCase();
+    if (k in map && it.options) { e.preventDefault(); answerOption(map[k]); }
+    return;
+  }
   if (state.screen !== 'quiz') return;
   const map = { 'a': 0, 'b': 1, 'c': 2, 'd': 3 };
   const key = e.key.toLowerCase();
@@ -1655,6 +3058,8 @@ function init() {
   }
   const savedLen = parseInt(lsGet(LS_ROUND_LEN), 10);
   if ([5, 10, 20].includes(savedLen)) state.roundLength = savedLen;
+  ensurePacks();
+  updateSoundBtn();
   render();
   renderStreakChip();
   syncStreakFromGist();
