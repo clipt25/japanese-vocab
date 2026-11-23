@@ -156,3 +156,71 @@ test('shortMeaning trims for match tiles', () => {
   assert.equal(P.shortMeaning('(not) yet, still. Literary spelling of まだ (also read いまだ)'), 'yet, still');
   assert.equal(P.shortMeaning('heartfelt feelings, longing (for someone)'), 'heartfelt feelings');
 });
+
+test('mergeStreak joins runs from two devices instead of keeping only the newest', () => {
+  // A fresh device played today (1), the other device played yesterday (5 days).
+  const m = P.mergeStreak({ current: 1, best: 1, date: '2026-11-23' }, { current: 5, best: 9, date: '2026-11-22' });
+  assert.deepEqual({ ...m }, { current: 6, date: '2026-11-23', best: 9 });
+  // Same day on both: the longer run wins, either order.
+  assert.equal(P.mergeStreak({ current: 1, date: '2026-11-23' }, { current: 6, date: '2026-11-23' }).current, 6);
+  assert.equal(P.mergeStreak({ current: 6, date: '2026-11-23' }, { current: 1, date: '2026-11-23' }).current, 6);
+  // A stale copy of the same run is not double counted.
+  assert.equal(P.mergeStreak({ current: 7, date: '2026-11-23' }, { current: 6, date: '2026-11-22' }).current, 7);
+  // Overlapping runs: 12..21 and 21..23 make 12..23.
+  assert.equal(P.mergeStreak({ current: 3, date: '2026-11-23' }, { current: 10, date: '2026-11-21' }).current, 12);
+  // A gap of a missed day breaks it.
+  const gap = P.mergeStreak({ current: 1, date: '2026-11-23' }, { current: 5, date: '2026-11-20' });
+  assert.equal(gap.current, 1);
+  assert.equal(gap.best, 5);
+  assert.equal(P.mergeStreak({}, null), null);
+  assert.equal(P.mergeStreak(null, { current: 2, date: '2026-11-23' }).current, 2);
+  const a = { current: 2, best: 4, date: '2026-11-22' }, b = { current: 3, best: 3, date: '2026-11-23' };
+  assert.deepEqual({ ...P.mergeStreak(a, b) }, { ...P.mergeStreak(b, a) });
+});
+
+test('reminderPlan: one nudge a day, skips today once practiced, streak saver late', () => {
+  const at = (d, h, m = 0) => new Date(2026, 10, d, h, m).getTime();
+  const base = {
+    now: at(23, 10), on: true, time: '20:00', practicedToday: false, streak: 5, freezes: 0,
+    dueTimes: [at(22, 8), at(23, 1), at(23, 9), at(23, 15), at(23, 16), at(24, 10)],
+    newToday: 7, quest: { title: '天気雨', daysLeft: 6 },
+  };
+  assert.equal(P.reminderPlan({ ...base, on: false }).length, 0);
+
+  const plan = P.reminderPlan(base);
+  assert.equal(plan.length, 8, '7 daily nudges + tonight\'s streak saver');
+  const today = plan[0];
+  assert.equal(today.id, 'daily-2026-11-23');
+  assert.equal(today.at, at(23, 20));
+  assert.equal(today.badge, 5);
+  assert.match(today.title, /5-day streak/);
+  assert.match(today.body, /5 reviews due/);
+  assert.match(today.body, /7 new words/);
+  assert.match(today.body, /天気雨: 6 days to go/);
+  const saver = plan.find(p => p.id.startsWith('saver-'));
+  assert.equal(saver.at, at(23, 22, 30));
+  assert.match(saver.title, /5-day streak ends at midnight/);
+  assert.equal(plan[2].id, 'daily-2026-11-24');
+  assert.equal(plan[2].badge, 6);
+  assert.match(plan[2].body, /天気雨: 5 days to go/);
+  assert.ok(plan.every((p, i) => i === 0 || p.at >= plan[i - 1].at), 'sorted by time');
+
+  // Practised already: nothing more today, tomorrow cheers the next day.
+  const done = P.reminderPlan({ ...base, practicedToday: true });
+  assert.equal(done.length, 6);
+  assert.equal(done[0].id, 'daily-2026-11-24');
+  assert.match(done[0].title, /Day 6/);
+
+  // Past the reminder time: only the saver is left today.
+  const late = P.reminderPlan({ ...base, now: at(23, 21), streak: 3 });
+  assert.equal(late[0].id, 'saver-2026-11-23');
+  // With a freeze in hand the saver says what skipping costs.
+  assert.match(P.reminderPlan({ ...base, freezes: 1 }).find(p => p.id.startsWith('saver-')).title, /freeze/);
+  // A late reminder time leaves no room for a saver; no streak, no saver.
+  assert.ok(!P.reminderPlan({ ...base, time: '22:00' }).some(p => p.id.startsWith('saver-')));
+  assert.ok(!P.reminderPlan({ ...base, streak: 1 }).some(p => p.id.startsWith('saver-')));
+  // Quest countdown stops after the target day.
+  const q = P.reminderPlan({ ...base, quest: { title: '天気雨', daysLeft: 1 } });
+  assert.match(q[2].body, /天気雨: target day/);
+  assert.ok(!/天気雨/.test(q[3].body));
+});

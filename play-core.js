@@ -361,13 +361,85 @@
     return base + Math.min(Math.max(0, combo - 1), 10);
   }
 
+  // Merge the streak from two devices. The newer one leads, and if the other
+  // device's last day touches its run (same day, or the day right before it
+  // started) the two runs are one: a fresh phone that played today plus a
+  // laptop that played yesterday is yesterday's streak + 1, not 1.
+  function mergeStreak(a, b) {
+    a = a || {}; b = b || {};
+    if (!a.date && !b.date) return null;
+    const num = v => parseInt(v || 0, 10) || 0;
+    let p, o = null;
+    if (!a.date) p = b;
+    else if (!b.date) p = a;
+    else if (a.date >= b.date) { p = a; o = b; }
+    else { p = b; o = a; }
+    let current = num(p.current);
+    if (o) {
+      const gap = daysBetween(o.date, p.date);
+      if (gap <= current) current = Math.max(current, gap + num(o.current));
+    }
+    return { current, date: p.date,
+             best: Math.max(num(a.best), num(b.best), num(a.current), num(b.current), current) };
+  }
+
+  // What the iPhone app should schedule: a nudge at the chosen time on each of
+  // the next `days` days (none today once practised), and on a day with a
+  // streak at stake a late "it ends at midnight" saver. Badges count the
+  // reviews that will be due by then. Pure, so the copy is tested here and the
+  // Swift side only schedules what it is given.
+  function reminderPlan(o) {
+    if (!o || !o.on) return [];
+    const now = o.now;
+    const m = /^(\d{1,2}):(\d{2})$/.exec(o.time || '');
+    const hh = m ? Math.min(23, +m[1]) : 20, mm = m ? Math.min(59, +m[2]) : 0;
+    const due = o.dueTimes || [];
+    const dueBy = t => due.filter(x => x <= t).length;
+    const streak = o.streak | 0, fresh = o.newToday | 0;
+    const plural = (n, w) => n + ' ' + w + (n === 1 ? '' : 's');
+    const base = new Date(now);
+    const dayAt = (d, h, mi) => new Date(base.getFullYear(), base.getMonth(), base.getDate() + d, h, mi, 0, 0).getTime();
+    const out = [];
+    for (let d = 0; d < (o.days || 7); d++) {
+      const at = dayAt(d, hh, mm);
+      if (at <= now || (d === 0 && o.practicedToday)) continue;
+      const n = dueBy(at);
+      const title = d === 0 && streak > 0 ? `🔥 ${streak}-day streak · 今日の稽古`
+        : d === 1 && o.practicedToday && streak > 0 ? `🔥 Day ${streak + 1} · 今日の稽古`
+        : '今日の稽古 · Daily session';
+      const parts = [];
+      if (n) parts.push(plural(n, 'review') + ' due');
+      if (d === 0 && fresh) parts.push(plural(fresh, 'new word'));
+      else if (d > 0) parts.push('new words to plant 🌱');
+      let body = d === 0 && !parts.length ? 'All caught up. A bonus round keeps it fresh.'
+        : parts.join(' + ') + '.';
+      if (d === 0 && (n || fresh)) body += ` About ${Math.max(1, Math.round((n * 8 + fresh * 25) / 60))} min.`;
+      if (o.quest && o.quest.daysLeft != null) {
+        const left = o.quest.daysLeft - d;
+        if (left > 0) body += ` ${o.quest.title}: ${plural(left, 'day')} to go.`;
+        else if (left === 0) body += ` ${o.quest.title}: target day!`;
+      }
+      out.push({ id: 'daily-' + dayStr(new Date(at)), at, title, body, badge: n });
+    }
+    if (!o.practicedToday && streak >= 2) {
+      const saverAt = dayAt(0, 22, 30);
+      if (saverAt > now && saverAt - dayAt(0, hh, mm) >= HOUR) {
+        out.push({ id: 'saver-' + dayStr(base), at: saverAt,
+          title: o.freezes > 0 ? '🧊 Skip today and it costs a streak freeze'
+                               : `🔥 Your ${streak}-day streak ends at midnight`,
+          body: `One quick round keeps all ${streak} days.`, badge: dueBy(saverAt) });
+      }
+    }
+    return out.sort((x, y) => x.at - y.at);
+  }
+
   root.PlayCore = {
     HOUR, DAY, INTERVALS, MAX_STAGE, GROWTH, GROWTH_ORDER,
     growth, review, isDue, isLeech,
     hasKanji, toHiragana, isKana, romajiToKana, normalizeAnswer, checkReading,
     parseRuby, unitsToMarkup, stripRuby, buildCloze,
     shuffle, pickDistractors, shortMeaning,
-    dayStr, daysBetween, streakAfterPractice,
-    levelInfo, xpFor,
+    dayStr, daysBetween, streakAfterPractice, mergeStreak,
+    levelInfo, xpFor, reminderPlan,
   };
 })(typeof window !== 'undefined' ? window : globalThis);

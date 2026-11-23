@@ -716,6 +716,13 @@ body.light {
   border-radius: 10px; padding: 2px 8px; cursor: pointer; min-height: 24px;
 }
 .goal-pick button.on { border-color: var(--accent); color: var(--accent); }
+/* iPhone app only: daily reminder time */
+.remind-time {
+  background: none; border: 1px solid var(--line); color: var(--soft); font: inherit; font-size: 12px;
+  border-radius: 10px; padding: 1px 6px; min-height: 24px; color-scheme: dark;
+}
+body.light .remind-time { color-scheme: light; }
+.remind-time:disabled { opacity: 0.4; }
 
 .cta {
   width: 100%; border: 1px solid rgba(242,184,198,0.45); border-radius: 2px; cursor: pointer;
@@ -990,7 +997,7 @@ body.light .toast { background: #fff8ec; color: #2a1e0a; }
 
 <!-- Shared game logic + data. Bump ?v= whenever one of these files changes:
      the service worker serves non-HTML files cache-first, keyed by URL. -->
-<script src="./play-core.js?v=20261123a"></script>
+<script src="./play-core.js?v=20261123b"></script>
 <script src="./vocab-packs.js?v=20261123a"></script>
 <script src="./grammar-traps.js?v=20261123a"></script>
 <script>
@@ -1476,20 +1483,9 @@ function renderStreakChip() {
 
 // ── Read-only Gist streak sync ──
 // Merge two streak objects: current/date from the later date, best is the max.
-function mergeStreak(a, b) {
-  a = a || {}; b = b || {};
-  if (!a.date && !b.date) return null;
-  let primary;
-  if (!a.date) primary = b;
-  else if (!b.date) primary = a;
-  else primary = (a.date >= b.date) ? a : b;
-  return {
-    current: parseInt(primary.current || 0, 10),
-    date:    primary.date,
-    best:    Math.max(parseInt(a.best || 0, 10), parseInt(b.best || 0, 10),
-                      parseInt(a.current || 0, 10), parseInt(b.current || 0, 10)),
-  };
-}
+// Lives in play-core.js (tested there): joins the runs from two devices, so a
+// fresh phone that played today doesn't reset a streak made elsewhere.
+function mergeStreak(a, b) { return PlayCore.mergeStreak(a, b); }
 
 function ghHeaders() {
   return {
@@ -1952,7 +1948,7 @@ const GOALS = [50, 100, 200];
 function defaultProgress() {
   return { v: 1, cards: {}, xp: 0, days: {}, goal: 100, freezes: 0, bestCombo: 0,
            speedBest: 0, sessions: 0, grammar: {}, quests: {}, sound: true,
-           chestDay: null, kotowaza: [] };
+           chestDay: null, kotowaza: [], reminder: { on: true, time: '20:00' } };
 }
 function loadProgress() {
   try {
@@ -1967,6 +1963,85 @@ function saveProgress() {
   const keys = Object.keys(progress.days).sort();
   if (keys.length > 200) for (const k of keys.slice(0, keys.length - 200)) delete progress.days[k];
   lsSet(LS_PROGRESS, JSON.stringify(progress));
+  pushNativePlan();
+}
+
+// ── iPhone app bridge ──
+// window.nativeApp is injected by the iOS app (ios/Nihongo) before this page
+// runs; in Safari it is undefined and everything below is a no-op.
+function nativeHaptic(kind) {
+  try { if (window.nativeApp) window.nativeApp.haptic(kind); } catch (e) {}
+}
+// The reminders the app should schedule, worked out from your progress.
+// Called after every save (debounced) and by the app as it goes to the background.
+function nativePlan() {
+  const now = Date.now(), today = todayStr();
+  const dueTimes = [];
+  for (const w of playWords()) {
+    const c = progress.cards[w.id];
+    if (c && c.s) dueTimes.push(c.due || 0);
+  }
+  const st = getStreak();
+  // A stored streak whose last day is too far back (beyond what freezes cover) is already over.
+  const gap = st.date ? PC.daysBetween(st.date, today) : Infinity;
+  const streak = gap <= 1 + (progress.freezes || 0) ? st.current : 0;
+  const dc = dailyCounts();
+  const f = activeQuestPack(), p = f && packInfo(f);
+  const r = progress.reminder || {};
+  const on = r.on !== false;
+  const items = PC.reminderPlan({
+    now, on, time: r.time || '20:00', practicedToday: st.date === today,
+    streak, freezes: progress.freezes || 0, dueTimes, newToday: plannedNew(dc.due, dc.fresh),
+    quest: p ? { title: p.title, daysLeft: PC.daysBetween(todayKey(), progress.quests[f].date) } : null,
+  });
+  return { on, items, badge: dueTimes.filter(t => t <= now).length };
+}
+window.nativePlan = nativePlan;
+let nativeTimer = null;
+function pushNativePlan() {
+  if (!window.nativeApp) return;
+  clearTimeout(nativeTimer);
+  nativeTimer = setTimeout(() => {
+    try { window.nativeApp.schedule(nativePlan()); } catch (e) { console.warn('nativePlan', e); }
+  }, 400);
+}
+// The app reports whether notifications are allowed; redraw the reminder row.
+let nativeStatus = {};
+window.onNativeStatus = s => {
+  nativeStatus = Object.assign({}, nativeStatus, s || {});
+  const el = document.getElementById('remindRow');
+  if (el) el.outerHTML = renderReminderRow();
+};
+// Tapping a reminder opens the daily session (unless a game is in progress).
+window.nativeOpenDaily = () => {
+  if (['quiz', 'session', 'speed'].includes(state.screen)) return;
+  goHub();
+  startDaily();
+};
+function renderReminderRow() {
+  if (!window.nativeApp) return '';
+  const r = progress.reminder || {};
+  const on = r.on !== false;
+  const denied = on && nativeStatus.notifications === 'denied';
+  return `<div class="goal-pick" id="remindRow">🔔 Reminder
+    <input type="time" class="remind-time" value="${escapeHtml(r.time || '20:00')}" aria-label="Reminder time"
+      onchange="setReminderTime(this.value)" ${on ? '' : 'disabled'}>
+    <button class="${on ? 'on' : ''}" onclick="toggleReminder()" aria-pressed="${on}">${on ? 'On' : 'Off'}</button>
+    ${denied ? '<button onclick="nativeApp.openSettings()">Allow in Settings</button>' : ''}</div>`;
+}
+function setReminderTime(v) {
+  if (!/^\d{2}:\d{2}$/.test(v)) return;
+  progress.reminder = Object.assign({ on: true }, progress.reminder, { time: v });
+  saveProgress();
+  nativeHaptic('selection');
+}
+function toggleReminder() {
+  const r = progress.reminder || {};
+  progress.reminder = Object.assign({ time: '20:00' }, r, { on: r.on === false });
+  saveProgress();
+  nativeHaptic('selection');
+  const el = document.getElementById('remindRow');
+  if (el) el.outerHTML = renderReminderRow();
 }
 function todayKey() { return PC.dayStr(new Date()); }
 function todayXp() { return progress.days[todayKey()] || 0; }
@@ -2037,15 +2112,17 @@ const Sfx = (() => {
   const PENTA = [0, 2, 4, 7, 9, 12, 14, 16, 19, 21, 24, 26];
   const hz = s => 523.25 * Math.pow(2, s / 12);
   return {
+    // Haptics (iPhone app only) fire even with the sound off.
     correct(combo) {
+      nativeHaptic((combo || 1) >= 5 ? 'medium' : 'light');
       const k = Math.max(0, Math.min((combo || 1) - 1, PENTA.length - 2));
       tone(hz(PENTA[k]), 0, 0.16, 'triangle', 0.13);
       tone(hz(PENTA[k + 1]), 0.07, 0.24, 'triangle', 0.11);
     },
-    wrong() { tone(196, 0, 0.18, 'sine', 0.12); tone(155.6, 0.1, 0.28, 'sine', 0.1); },
-    tap() { tone(1046.5, 0, 0.05, 'sine', 0.04); },
-    level() { [0, 4, 7, 12, 16].forEach((s, i) => tone(hz(s), i * 0.09, 0.32, 'triangle', 0.11)); },
-    goal() { [0, 7, 12, 16, 19, 24].forEach((s, i) => tone(hz(s), i * 0.07, 0.4, 'sine', 0.1)); },
+    wrong() { nativeHaptic('error'); tone(196, 0, 0.18, 'sine', 0.12); tone(155.6, 0.1, 0.28, 'sine', 0.1); },
+    tap() { nativeHaptic('selection'); tone(1046.5, 0, 0.05, 'sine', 0.04); },
+    level() { nativeHaptic('success'); [0, 4, 7, 12, 16].forEach((s, i) => tone(hz(s), i * 0.09, 0.32, 'triangle', 0.11)); },
+    goal() { nativeHaptic('success'); [0, 7, 12, 16, 19, 24].forEach((s, i) => tone(hz(s), i * 0.07, 0.4, 'sine', 0.1)); },
   };
 })();
 
@@ -2730,6 +2807,7 @@ function renderHub() {
           <div>🔥 <b>${st.current}</b> day streak <span style="color:var(--muted)">· best ${st.best}</span></div>
           <div>🧊 <b>${progress.freezes}</b> streak freeze${progress.freezes === 1 ? '' : 's'}</div>
           <div class="goal-pick">Daily goal ${GOALS.map(g => `<button class="${progress.goal === g ? 'on' : ''}" onclick="setGoal(${g})">${g}</button>`).join('')}</div>
+          ${renderReminderRow()}
         </div>
       </div>
     </section>
@@ -3068,6 +3146,12 @@ function init() {
   render();
   renderStreakChip();
   syncStreakFromGist();
+  pushNativePlan();
+  // japanese-quiz.html#daily (the app's reminder) drops you straight into the session.
+  if (location.hash === '#daily') {
+    history.replaceState(null, '', location.pathname + location.search);
+    startDaily();
+  }
 }
 
 init();
