@@ -53,6 +53,7 @@ Each restaurant is one profile in `RESTAURANTS` in `call/restaurants.js`. The pi
 - The app has its own storage (not Safari's): the deck comes back via Gist once the token + Gist ID are entered in Flashcards → Settings; Play progress starts fresh. `PlayCore.mergeStreak` joins streak runs across devices so a fresh install doesn't reset the streak.
 - Debug: launch with `-startURL http://localhost:8766/` (serve.py) and/or `-probe 1` (logs SW, caches, voice, plan to `log show --predicate 'subsystem == "uk.clipt.nihongo"' --info`).
 - Dev install: build with `-destination 'id=<udid>' -allowProvisioningUpdates`, then `xcrun devicectl device install app`. Both must run outside the Bash sandbox (keychain).
+- TestFlight: App Store Connect app "日本語 Keiko" (id 6838147150), internal group "Me" with automatic distribution. To ship a Swift change, bump `CURRENT_PROJECT_VERSION` for the Nihongo target in `ios/project.yml`, run `xcodegen generate`, archive Release (`-scheme Nihongo -destination 'generic/platform=iOS' -archivePath build/Nihongo.xcarchive archive`), then `xcodebuild -exportArchive -archivePath build/Nihongo.xcarchive -exportOptionsPlist ExportOptions.plist -exportPath build/export -allowProvisioningUpdates`, all outside the sandbox.
 
 ## Things to know
 
