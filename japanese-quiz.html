@@ -997,7 +997,7 @@ body.light .toast { background: #fff8ec; color: #2a1e0a; }
 
 <!-- Shared game logic + data. Bump ?v= whenever one of these files changes:
      the service worker serves non-HTML files cache-first, keyed by URL. -->
-<script src="./play-core.js?v=20261123b"></script>
+<script src="./play-core.js?v=20261123c"></script>
 <script src="./vocab-packs.js?v=20261123a"></script>
 <script src="./grammar-traps.js?v=20261123a"></script>
 <script>
@@ -1992,6 +1992,7 @@ function nativePlan() {
   const items = PC.reminderPlan({
     now, on, time: r.time || '20:00', practicedToday: st.date === today,
     streak, freezes: progress.freezes || 0, dueTimes, newToday: plannedNew(dc.due, dc.fresh),
+    seedsLeft: dc.fresh,
     quest: p ? { title: p.title, daysLeft: PC.daysBetween(todayKey(), progress.quests[f].date) } : null,
   });
   return { on, items, badge: dueTimes.filter(t => t <= now).length };

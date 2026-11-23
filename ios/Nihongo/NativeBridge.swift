@@ -223,6 +223,9 @@ final class NativeBridge: NSObject, WKScriptMessageHandler, AVSpeechSynthesizerD
           for (const k of await caches.keys()) out.caches[k] = (await (await caches.open(k)).keys()).map(r => new URL(r.url).pathname.split('/').pop() + new URL(r.url).search);
         } catch (e) { out.cacheError = String(e); }
         out.voices = speechSynthesis.getVoices().map(v => v.name);
+        // Gist sync from an app-bound web view: a custom header forces the CORS preflight a token sync makes.
+        out.github = await fetch('https://api.github.com/zen', { headers: { 'X-GitHub-Api-Version': '2022-11-28' } })
+          .then(r => r.status, e => String(e));
         try { out.words = (JSON.parse(localStorage.getItem('jp-vocab-deck') || '{}').words || []).length; } catch (e) {}
         out.plan = window.nativePlan ? window.nativePlan() : null;
         out.insets = getComputedStyle(document.documentElement).getPropertyValue('--sat') || null;

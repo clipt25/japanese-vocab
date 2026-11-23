@@ -388,6 +388,9 @@
   // streak at stake a late "it ends at midnight" saver. Badges count the
   // reviews that will be due by then. Pure, so the copy is tested here and the
   // Swift side only schedules what it is given.
+  // o: { now, on, time 'HH:MM', practicedToday, streak, freezes, dueTimes [ms],
+  //      newToday (today's planned new words), seedsLeft (unplanted words),
+  //      quest {title, daysLeft} | null, days = 7 }
   function reminderPlan(o) {
     if (!o || !o.on) return [];
     const now = o.now;
@@ -410,9 +413,10 @@
       const parts = [];
       if (n) parts.push(plural(n, 'review') + ' due');
       if (d === 0 && fresh) parts.push(plural(fresh, 'new word'));
-      else if (d > 0) parts.push('new words to plant 🌱');
-      let body = d === 0 && !parts.length ? 'All caught up. A bonus round keeps it fresh.'
-        : parts.join(' + ') + '.';
+      else if (d > 0 && o.seedsLeft > 0) parts.push('new words to plant');
+      const said = parts.join(' + ');
+      let body = said ? said[0].toUpperCase() + said.slice(1) + '.'
+        : 'All caught up 🌸 A bonus round keeps it fresh.';
       if (d === 0 && (n || fresh)) body += ` About ${Math.max(1, Math.round((n * 8 + fresh * 25) / 60))} min.`;
       if (o.quest && o.quest.daysLeft != null) {
         const left = o.quest.daysLeft - d;

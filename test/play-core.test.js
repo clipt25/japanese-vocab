@@ -183,7 +183,7 @@ test('reminderPlan: one nudge a day, skips today once practiced, streak saver la
   const base = {
     now: at(23, 10), on: true, time: '20:00', practicedToday: false, streak: 5, freezes: 0,
     dueTimes: [at(22, 8), at(23, 1), at(23, 9), at(23, 15), at(23, 16), at(24, 10)],
-    newToday: 7, quest: { title: '天気雨', daysLeft: 6 },
+    newToday: 7, seedsLeft: 80, quest: { title: '天気雨', daysLeft: 6 },
   };
   assert.equal(P.reminderPlan({ ...base, on: false }).length, 0);
 
@@ -204,6 +204,12 @@ test('reminderPlan: one nudge a day, skips today once practiced, streak saver la
   assert.equal(plan[2].badge, 6);
   assert.match(plan[2].body, /天気雨: 5 days to go/);
   assert.ok(plan.every((p, i) => i === 0 || p.at >= plan[i - 1].at), 'sorted by time');
+  assert.ok(plan.every(p => /^[A-Z0-9]/.test(p.body)), 'every body reads as a sentence');
+  assert.match(plan[3].body, /^6 reviews due \+ new words to plant\./);
+  // Every word planted: later days don't promise new ones; nothing due reads as caught up.
+  const planted = P.reminderPlan({ ...base, seedsLeft: 0, dueTimes: [], quest: null });
+  assert.ok(planted.slice(1).every(p => !/new words/.test(p.body)));
+  assert.match(planted[2].body, /^All caught up/);
 
   // Practised already: nothing more today, tomorrow cheers the next day.
   const done = P.reminderPlan({ ...base, practicedToday: true });
