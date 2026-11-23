@@ -42,6 +42,18 @@ Each restaurant is one profile in `RESTAURANTS` in `call/restaurants.js`. The pi
 - Play progress (SRS stages, XP, goal, freezes) is device-local in localStorage `jp-play-progress`. It is not in the Gist: the vocab app merges `deck.settings` local-wins. The streak itself still lives in `deck.settings.streak` and syncs.
 - Commit messages: `feat(play): ...` / `fix(play): ...`.
 
+## iPhone app 日本語 (`ios/Nihongo`)
+
+- A WKWebView shell on the hosted vocab pages (opens on Play, remembers Flashcards), like Call Assistant. Web changes ship by pushing to `main`; only Swift changes need a build. Bundle `uk.clipt.nihongo`, second target in `ios/project.yml` (project `JapaneseReview`; `cd ios && xcodegen generate`, then build **both** schemes).
+- Native extras, all feature-detected by the pages (`window.nativeApp`), so Safari is unchanged:
+  - **Reminders + badge.** `PlayCore.reminderPlan` (tested in JS) builds the plan, the page sends it on every save and the app pulls it again when it goes to the background. Swift only schedules what it is told. The hub's 🔔 row (app only) sets the time and on/off. A reminder tap opens `japanese-quiz.html#daily`.
+  - **Haptics** on `Sfx` (`nativeHaptic(kind)`).
+  - **Speech.** `NativeBridge.script` replaces `speechSynthesis` with AVSpeechSynthesizer: best installed ja-JP voice, plays on silent, ducks music only while speaking. The pages' speak code is untouched.
+  - **Offline.** `WKAppBoundDomains` (Info.plist) + `limitsNavigationsToAppBoundDomains` let the service worker run. Any new host a page fetches from must be added there (max 10).
+- The app has its own storage (not Safari's): the deck comes back via Gist once the token + Gist ID are entered in Flashcards → Settings; Play progress starts fresh. `PlayCore.mergeStreak` joins streak runs across devices so a fresh install doesn't reset the streak.
+- Debug: launch with `-startURL http://localhost:8766/` (serve.py) and/or `-probe 1` (logs SW, caches, voice, plan to `log show --predicate 'subsystem == "uk.clipt.nihongo"' --info`).
+- Dev install: build with `-destination 'id=<udid>' -allowProvisioningUpdates`, then `xcrun devicectl device install app`. Both must run outside the Bash sandbox (keychain).
+
 ## Things to know
 
 - The repo is **public**. `BOOKER` in `call/restaurants.js` holds his name, phone and email on purpose (staff ask for them). Do not add anything more private.

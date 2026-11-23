@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024">
+  <rect width="1024" height="1024" fill="#0e0d0b"/>
+  <text x="502" y="722" font-family="Hiragino Mincho ProN" font-size="560" font-weight="300" fill="#c8b99a" text-anchor="middle">日</text>
+  <path d="M0,-46 C30,-30 34,10 0,46 C-34,10 -30,-30 0,-46 Z M0,-46 L-7,-30 L0,-36 L7,-30 Z" transform="translate(790 250) rotate(38)" fill="#f2b8c6"/>
+</svg>

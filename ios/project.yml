@@ -1,9 +1,12 @@
-# The iPhone app is a window onto the hosted call assistant, not a copy of it.
-# Everything the user sees is call-assistant.html, loaded from GitHub Pages on
-# every launch, so a web deploy reaches the phone without a rebuild. The Swift
-# here only adds what Safari cannot: Apple's speech recogniser (SpeechBridge).
+# Two iPhone apps, each a window onto a hosted page, not a copy of it. What the
+# user sees is loaded from GitHub Pages, so a web deploy reaches the phone
+# without a rebuild. The Swift only adds what Safari cannot.
+#   CallAssistant - call-assistant.html + Apple's speech recogniser (SpeechBridge)
+#   Nihongo (日本語) - the vocab app (Play + Flashcards) + reminders, haptics,
+#                      native Japanese voice, offline via the service worker
 # Regenerate after adding files:  xcodegen generate
-name: CallAssistant
+# Icon source for Nihongo: art/nihongo-icon.svg (rsvg-convert -w 1024 -b '#0e0d0b').
+name: JapaneseReview
 options:
   bundleIdPrefix: uk.clipt
   deploymentTarget:
@@ -32,6 +35,47 @@ targets:
     settings:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: uk.clipt.callassistant
+        MARKETING_VERSION: "1.0"
+        CURRENT_PROJECT_VERSION: "1"
+        SWIFT_VERSION: "5.0"
+        TARGETED_DEVICE_FAMILY: "1"
+        GENERATE_INFOPLIST_FILE: NO
+        DEVELOPMENT_TEAM: U23PY2U6XT
+        CODE_SIGN_STYLE: Automatic
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+
+  Nihongo:
+    type: application
+    platform: iOS
+    sources: [Nihongo]
+    info:
+      path: Nihongo/Info.plist
+      properties:
+        CFBundleDisplayName: 日本語
+        CFBundleShortVersionString: $(MARKETING_VERSION)
+        CFBundleVersion: $(CURRENT_PROJECT_VERSION)
+        UILaunchScreen:
+          UIColorName: Ground
+        UISupportedInterfaceOrientations: [UIInterfaceOrientationPortrait]
+        UIApplicationSceneManifest:
+          UIApplicationSupportsMultipleScenes: false
+        ITSAppUsesNonExemptEncryption: false
+        # Service workers (offline) only run in a web view whose domains are
+        # declared here. Max 10. Every host the pages fetch from is listed.
+        WKAppBoundDomains:
+          - clipt25.github.io
+          - api.github.com
+          - gist.githubusercontent.com
+          - api.anthropic.com
+          - fonts.googleapis.com
+          - fonts.gstatic.com
+          - localhost
+        NSAppTransportSecurity:
+          NSAllowsLocalNetworking: true
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: uk.clipt.nihongo
+        PRODUCT_NAME: Nihongo
         MARKETING_VERSION: "1.0"
         CURRENT_PROJECT_VERSION: "1"
         SWIFT_VERSION: "5.0"
