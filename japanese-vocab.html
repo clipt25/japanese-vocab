@@ -959,6 +959,105 @@ body.light .streak-count { color: #8a6040; }
 @media (prefers-reduced-motion: reduce) {
   .streak-chip.just-increased .streak-flame { animation: none; }
 }
+
+/* ═════════════════════════════════════════════════════════════
+   COMFORT LAYER: legibility for long study sessions.
+   Comes last so it overrides the sizes above. Rules of thumb:
+   body text ≥ 16px, labels ≥ 13px, furigana ≥ 12px, muted text
+   ≥ 4.5:1 contrast, Japanese body text at weight 400 (not 300),
+   ruby lines get room so furigana never crowds the line above.
+   ═════════════════════════════════════════════════════════════ */
+body { line-height: 1.5; }
+
+/* Labels: bigger, calmer tracking, readable colour (#968669 ≈ 5.5:1) */
+.sidebar-title { font-size: 13px; letter-spacing: 0.1em; color: #968669; }
+.add-word-hint { font-size: 13px; }
+.wl-w { font-size: 18px; }
+.wl-r { font-size: 14px; color: #968669; }
+body.light .wl-r { color: #7a5530; }
+.sidebar-footer button { font-size: 13px; }
+.site-label { font-size: 13px; color: #968669; }
+.mode-btn { font-size: 13px; letter-spacing: 0.08em; min-height: 34px; }
+.mode-btn.inactive { color: #a89880; }
+body.light .mode-btn.inactive { color: #7a5530; }
+.counter { font-size: 15px; color: #a89880; }
+.sync-status { font-size: 13px; color: #968669; }
+.chapter-badge { font-size: 13px; letter-spacing: 0.08em; color: #b8a98f; }
+.btn-mode, .btn-gear, .btn-ham { color: #a89880; font-size: 16px; width: 40px; height: 40px; }
+.nav-progress { font-size: 15px; color: #968669; }
+.btn-mini { font-size: 13px; letter-spacing: 0.08em; padding: 8px 12px; color: #a89880; }
+
+/* Word, reading, meaning */
+.word, .reading { font-weight: 400; }
+.reading { font-size: 1.75rem; color: #b8a98f; }
+.pos-label { font-size: 13px; letter-spacing: 0.1em; color: #968669; }
+.meaning { font-size: 1.4rem; font-weight: 400; color: #ddd2bc; line-height: 1.45; }
+.mj-label, .examples-label { font-size: 13px; letter-spacing: 0.1em; color: #968669; }
+.mj { font-size: 1.2rem; color: #b8a98f; line-height: 2.2; }
+.mj ruby rt { font-size: max(0.6em, 0.8rem); color: #a89880; letter-spacing: 0; }
+
+/* Example sentences: full width, brighter, furigana you can read.
+   The speaker moves off the sentence's line (it was squeezing the last
+   character onto a line of its own) to the end of the English line. */
+.example-block { position: relative; padding-left: 14px; margin-bottom: 22px; border-left-color: rgba(168,152,128,0.4); }
+.example-block > div:first-child { display: block !important; }
+.example-jp { font-size: 1.5rem; color: #cdbfa4; line-height: 2.15; margin-bottom: 4px; text-wrap: pretty; }
+.example-jp ruby rt {
+  font-family: 'Noto Serif JP', serif; font-size: max(0.55em, 0.8rem);
+  color: #b0a186; letter-spacing: 0; line-height: 1.2;
+}
+.example-jp .ex-word { color: #f0e6d2; }
+.example-en { font-size: 1.15rem; color: #b8a98f; line-height: 1.55; padding-right: 56px; min-height: 44px; }
+.example-block .btn-speak { position: absolute; right: 0; bottom: 0; width: 44px; height: 44px; }
+.btn-speak { color: #a89880; width: 44px; height: 44px; }
+body.light .example-jp { color: #4a3418; }
+body.light .example-jp ruby rt { color: #7a5530; }
+body.light .example-en { color: #6e4e2a; }
+
+/* Buttons */
+.btn-ghost { font-size: 1rem; color: #b8a98f; }
+.btn-fill { font-size: 1.05rem; }
+
+/* Settings / edit modal */
+.modal p { font-size: 1.05rem; color: #b8a98f; }
+.modal .section-h { font-size: 14px; letter-spacing: 0.1em; }
+.modal .section-sub { font-size: 14px; color: #968669; }
+.modal .sync-info { font-size: 14px; color: #a89880; }
+.modal label { font-size: 13px; letter-spacing: 0.06em; color: #968669; }
+.modal label .fg-hint { font-size: 13px; }
+
+@media (max-width: 699px) {
+  /* The sticky header now spans the full screen width */
+  .mobile-header {
+    align-self: stretch;
+    margin: -18px calc(-1 * max(14px, env(safe-area-inset-right))) 0 calc(-1 * max(14px, env(safe-area-inset-left)));
+    padding-left: max(14px, env(safe-area-inset-left));
+    padding-right: max(14px, env(safe-area-inset-right));
+    justify-content: space-between;
+  }
+  .mobile-header .mode-switcher { flex: 0 1 auto; }
+  .mode-btn { padding: 6px 12px; font-size: 13px; }
+  .card { margin-top: 18px; }
+  .reading { font-size: 1.6rem; }
+  .meaning { font-size: 1.3rem; line-height: 1.45; }
+  .mj { font-size: 1.1rem; }
+  .example-jp { font-size: 1.4rem; line-height: 2.15; }
+  .example-en { font-size: 1.1rem; }
+  .example-jp ruby rt { font-size: max(0.56em, 0.8rem); }
+  .btn-ghost { font-size: 1rem; }
+  .nav-progress { font-size: 15px; }
+}
+
+/* Comfort layer, round 2: fixes from the design review */
+.word { color: #e4dac6; }
+body.light .nav-progress, body.light .btn-mini, body.light .site-label, body.light .add-word-hint,
+body.light .modal .section-sub, body.light .modal label .fg-hint { color: #6e5a3e; }
+body.light .pos-label { color: #7a5530; }
+.example-jp ruby rt { letter-spacing: -0.04em; }
+@media (max-width: 699px) {
+  .card { margin-top: 0; border-top: none; }
+  .sidebar:not(.open) { box-shadow: none; }
+}
 </style>
 <link rel="manifest" href="./manifest.json">
 <link rel="apple-touch-icon" href="./icon.svg">
