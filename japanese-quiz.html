@@ -1124,6 +1124,16 @@ body.light .option-key { color: #7a5530; }
 .type-input::placeholder { color: #968669; font-size: 1.15rem; }
 body.light .type-input::placeholder { color: #8a7050; }
 body.light .results-sync-hint { color: var(--soft); }
+
+/* "Can't listen now" */
+.btn-cant-listen {
+  display: block; margin: 14px auto 0; background: none; border: none; cursor: pointer;
+  font-family: inherit; font-size: 16px; color: var(--soft); text-decoration: underline;
+  text-decoration-color: rgba(168,152,128,0.4); text-underline-offset: 4px; min-height: 44px; padding: 8px 14px;
+}
+.btn-cant-listen:active { color: var(--accent); }
+.quiet-row { flex-wrap: wrap; }
+.quiet-until { color: var(--soft); }
 </style>
 <link rel="manifest" href="./manifest.json">
 <link rel="apple-touch-icon" href="./icon.svg">
@@ -1152,7 +1162,7 @@ body.light .results-sync-hint { color: var(--soft); }
 
 <!-- Shared game logic + data. Bump ?v= whenever one of these files changes:
      the service worker serves non-HTML files cache-first, keyed by URL. -->
-<script src="./play-core.js?v=20261123c"></script>
+<script src="./play-core.js?v=20261204a"></script>
 <script src="./vocab-packs.js?v=20261123a"></script>
 <script src="./grammar-traps.js?v=20261123a"></script>
 <script>
@@ -2243,7 +2253,7 @@ function showToast(text) {
 const Sfx = (() => {
   let ctx = null;
   function ac() {
-    if (!progress.sound) return null;
+    if (!progress.sound || isQuiet()) return null;
     try {
       if (!ctx) {
         const C = window.AudioContext || window.webkitAudioContext;
@@ -2327,7 +2337,69 @@ function speakJa(text, rate, btn) {
   speechSynthesis.onvoiceschanged = once;
   setTimeout(once, 300);
 }
-function autoSpeak(text, btn) { if (progress.sound) speakJa(text, 0.85, btn); }
+function autoSpeak(text, btn) { if (progress.sound && !isQuiet()) speakJa(text, 0.85, btn); }
+
+// ── "Can't listen now" (quiet mode) ──
+// One tap turns off listening questions, spoken words and sound effects for
+// an hour (PlayCore.quietStart). A session that began quiet stays quiet to its
+// end, so sound never pops back mid-lesson in public. When the hour is up,
+// the hub says so once. Tapping a 🔊 button yourself still plays the word.
+function isQuiet() {
+  if (session && session.quiet && ['session'].includes(state.screen)) return true;
+  return PC.quietOn(progress.quietUntil, Date.now());
+}
+function startQuiet() {
+  progress.quietUntil = PC.quietStart(Date.now());
+  progress.quietNoticed = false;
+  saveProgress();
+  if ('speechSynthesis' in window) speechSynthesis.cancel();
+  nativeHaptic('selection');
+}
+function stopQuiet() {
+  progress.quietUntil = 0;
+  progress.quietNoticed = true;
+  if (session) session.quiet = false;
+  saveProgress();
+  nativeHaptic('selection');
+}
+function quietClock() {
+  const d = new Date(progress.quietUntil);
+  return d.toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' });
+}
+// Hub row: off → "Can't listen now"; on → until when, and a way back.
+function renderQuietRow() {
+  const on = PC.quietOn(progress.quietUntil, Date.now());
+  return `<div class="goal-pick quiet-row" id="quietRow">${on ? '🔇' : '🎧'} Listening
+    ${on ? `<span class="quiet-until">off until ${escapeHtml(quietClock())}</span>
+      <button onclick="hubQuiet(false)">Sound on</button>`
+         : `<button onclick="hubQuiet(true)">🔇 Can't listen now</button>`}</div>`;
+}
+function hubQuiet(on) {
+  if (on) startQuiet(); else stopQuiet();
+  render();
+  if (on) showToast('🔇 Quiet for an hour · no listening questions');
+}
+// In a lesson: skip this listening question (no penalty) and every one after it.
+function cantListenNow() {
+  startQuiet();
+  session.quiet = true;
+  const pool = session.pool && session.pool.length ? session.pool : playWords();
+  session.queue = session.queue.map((q, i) =>
+    i >= session.idx && q.kind === 'q' && q.qtype === 'listen'
+      ? Object.assign(makeQuestion(q.w, 'meaning', pool, q.attempt), { boss: q.boss })
+      : q);
+  render();
+  showToast('🔇 No listening for an hour');
+}
+// Once the hour is over, say so the next time the hub shows.
+function quietReturnNotice() {
+  if (progress.quietUntil && !PC.quietOn(progress.quietUntil, Date.now()) && !progress.quietNoticed) {
+    progress.quietNoticed = true;
+    progress.quietUntil = 0;
+    saveProgress();
+    setTimeout(() => showToast('🎧 Listening is back on'), 300);
+  }
+}
 function canListen() { return 'speechSynthesis' in window; }
 
 function sakuraBurst() {
@@ -2430,7 +2502,7 @@ function pickQType(w, stage, avoid) {
   if (stage <= 1) opts = ['meaning', 'meaning', kanji ? 'reading' : 'meaning', 'listen'];
   else if (stage <= 3) opts = ['meaning', 'listen', kanji ? 'reading' : 'meaning', kanji ? 'kanji' : 'listen', cloze ? 'cloze' : 'meaning'];
   else opts = ['listen', cloze ? 'cloze' : 'meaning', cloze ? 'cloze' : 'listen', kanji ? 'type' : 'meaning', kanji ? 'type' : 'listen', kanji ? 'kanji' : 'meaning'];
-  if (!canListen()) opts = opts.map(o => (o === 'listen' ? 'meaning' : o));
+  if (!canListen() || isQuiet()) opts = opts.map(o => PC.quietQType(o, true));
   let pool = opts.filter(o => o !== avoid);
   if (!pool.length) pool = opts;
   return pool[Math.floor(Math.random() * pool.length)];
@@ -2574,6 +2646,7 @@ function beginSession(cfg) {
     idx: 0, xp: 0, combo: 0, bestCombo: 0, firstTotal: 0, firstOk: 0,
     grown: [], learned: 0, answered: false, fb: null, pool: [],
   }, cfg);
+  session.quiet = PC.quietOn(progress.quietUntil, Date.now());
   state.screen = 'session';
   render();
   window.scrollTo(0, 0);
@@ -2645,7 +2718,8 @@ function renderWordQ(it) {
         <div class="listen-row">
           <button class="btn-listen" id="btnListen" onclick="speakJa(currentItem().w.w, 0.85, this)" aria-label="Play the word">🔊</button>
           <button class="btn-slow" onclick="speakJa(currentItem().w.w, 0.55, document.getElementById('btnListen'))" aria-label="Play slowly" title="Slower">🐢</button>
-        </div>`; break;
+        </div>
+        ${session.answered ? '' : '<button class="btn-cant-listen" onclick="cantListenNow()">🔇 Can\'t listen now</button>'}`; break;
     case 'cloze': {
       const c = it.cloze;
       const fill = session.answered ? escapeHtml(c.partial ? stemOf(w.w) : w.w) : '？';
@@ -2792,7 +2866,7 @@ function afterSessionRender() {
   if (!it) return;
   if (!session.answered) {
     if (it.kind === 'intro') autoSpeak(it.w.w);
-    if (it.kind === 'q' && it.qtype === 'listen') speakJa(it.w.w, 0.85, document.getElementById('btnListen'));
+    if (it.kind === 'q' && it.qtype === 'listen' && !isQuiet()) speakJa(it.w.w, 0.85, document.getElementById('btnListen'));
     if (it.kind === 'q' && it.qtype === 'type') {
       const inp = document.getElementById('typeInput');
       if (inp) {
@@ -2943,6 +3017,7 @@ function goHub() {
 }
 
 function renderHub() {
+  quietReturnNotice();
   const words = playWords();
   const lv = PC.levelInfo(progress.xp);
   const st = getStreak();
@@ -2964,6 +3039,7 @@ function renderHub() {
           <div>🧊 <b>${progress.freezes}</b> streak freeze${progress.freezes === 1 ? '' : 's'}</div>
           <div class="goal-pick">Daily goal ${GOALS.map(g => `<button class="${progress.goal === g ? 'on' : ''}" onclick="setGoal(${g})">${g}</button>`).join('')}</div>
           ${renderReminderRow()}
+          ${renderQuietRow()}
         </div>
       </div>
     </section>
@@ -2976,8 +3052,8 @@ function renderHub() {
     <div class="arcade-grid">
       <button class="arcade-btn" onclick="startSpeed()" ${words.length < 5 ? 'disabled' : ''}><span class="arcade-icon">⚡</span>
         <span class="arcade-name">Speed match</span><span class="arcade-desc">60 seconds · best ${progress.speedBest || 0} pairs</span></button>
-      <button class="arcade-btn" onclick="startArcade('listen')" ${canListen() && words.length >= 4 ? '' : 'disabled'}><span class="arcade-icon">🎧</span>
-        <span class="arcade-name">Listening</span><span class="arcade-desc">Hear it, pick the meaning</span></button>
+      <button class="arcade-btn" onclick="startArcade('listen')" ${canListen() && words.length >= 4 && !isQuiet() ? '' : 'disabled'}><span class="arcade-icon">${isQuiet() ? '🔇' : '🎧'}</span>
+        <span class="arcade-name">Listening</span><span class="arcade-desc">${isQuiet() ? `Off until ${escapeHtml(quietClock())}` : 'Hear it, pick the meaning'}</span></button>
       <button class="arcade-btn" onclick="startArcade('type')" ${words.length >= 4 ? '' : 'disabled'}><span class="arcade-icon">✍️</span>
         <span class="arcade-name">Type it</span><span class="arcade-desc">See kanji, type the reading</span></button>
       <button class="arcade-btn" onclick="startTraps()"><span class="arcade-icon">🪤</span>

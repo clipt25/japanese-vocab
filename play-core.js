@@ -437,6 +437,22 @@
     return out.sort((x, y) => x.at - y.at);
   }
 
+
+  // "Can't listen now" (quiet mode) for trains, cafes and offices.
+  // Duolingo skips listening for one lesson; Keiko keeps it off for an hour
+  // from the last tap, which covers a commute of several short sessions, and
+  // then lets sound come back on its own. A session that started quiet stays
+  // quiet to its end (sound never pops back mid-lesson); the page enforces that.
+  const QUIET_MS = HOUR;
+  function quietStart(now) { return now + QUIET_MS; }
+  function quietOn(until, now) { return typeof until === 'number' && until > now; }
+  // Whole minutes left, rounded up, for "back in 12 min"; 0 when off.
+  function quietMinutesLeft(until, now) {
+    return quietOn(until, now) ? Math.ceil((until - now) / 60000) : 0;
+  }
+  // Swap listening questions for reading-free ones: listen → meaning.
+  function quietQType(qtype, quiet) { return quiet && qtype === 'listen' ? 'meaning' : qtype; }
+
   root.PlayCore = {
     HOUR, DAY, INTERVALS, MAX_STAGE, GROWTH, GROWTH_ORDER,
     growth, review, isDue, isLeech,
@@ -445,5 +461,6 @@
     shuffle, pickDistractors, shortMeaning,
     dayStr, daysBetween, streakAfterPractice, mergeStreak,
     levelInfo, xpFor, reminderPlan,
+    QUIET_MS, quietStart, quietOn, quietMinutesLeft, quietQType,
   };
 })(typeof window !== 'undefined' ? window : globalThis);

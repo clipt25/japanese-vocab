@@ -40,6 +40,7 @@ Each restaurant is one profile in `RESTAURANTS` in `call/restaurants.js`. The pi
 - **Adding words:** append a pack or words to `VOCAB_PACKS` with stable ids (`pk_<pack>_NN`) and a fixed `createdAt` in the past. `applyVocabPacks` merges them on every load of all three pages and skips tombstoned ids and words whose `w` already exists. Example sentences must be original. Never put lyric lines in this public repo.
 - **Cache busting:** the service worker serves non-HTML files cache-first by URL. After editing any of the three `.js` files, bump the `?v=` in every `<script src>` that loads it (`japanese-quiz.html`, and `index.html` + `japanese-vocab.html` for `vocab-packs.js`). After adding a new shared file, also bump `CACHE` in `service-worker.js`.
 - Play progress (SRS stages, XP, goal, freezes) is device-local in localStorage `jp-play-progress`. It is not in the Gist: the vocab app merges `deck.settings` local-wins. The streak itself still lives in `deck.settings.streak` and syncs.
+- **Can't listen now** (quiet mode): one tap on a listening question or the hub's 🎧 row turns off listening questions, auto-spoken words and sound effects for an hour (`PlayCore.quietStart`, `progress.quietUntil`). A session that began quiet stays quiet to its end; the hub says "Listening is back on" once the hour is up. Manual 🔊 taps still play.
 - Commit messages: `feat(play): ...` / `fix(play): ...`.
 
 ## iPhone app 日本語 (`ios/Nihongo`)

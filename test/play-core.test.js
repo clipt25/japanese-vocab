@@ -230,3 +230,25 @@ test('reminderPlan: one nudge a day, skips today once practiced, streak saver la
   assert.match(q[2].body, /天気雨: target day/);
   assert.ok(!/天気雨/.test(q[3].body));
 });
+
+test("can't listen now: quiet for an hour, then sound returns by itself", () => {
+  const now = Date.UTC(2026, 11, 4, 12, 0, 0);
+  const until = P.quietStart(now);
+  assert.equal(until - now, 60 * 60 * 1000);
+  assert.equal(P.quietOn(until, now), true);
+  assert.equal(P.quietOn(until, now + 59 * 60000), true);
+  assert.equal(P.quietOn(until, now + 60 * 60000), false);
+  assert.equal(P.quietOn(undefined, now), false);
+  assert.equal(P.quietOn(0, now), false);
+  assert.equal(P.quietMinutesLeft(until, now), 60);
+  assert.equal(P.quietMinutesLeft(until, now + 30 * 60000 + 1), 30);
+  assert.equal(P.quietMinutesLeft(until, now + 61 * 60000), 0);
+  // tapping again restarts the hour from that moment
+  assert.equal(P.quietStart(now + 45 * 60000) - now, 105 * 60000);
+});
+
+test("can't listen now: listening questions become meaning questions", () => {
+  assert.equal(P.quietQType('listen', true), 'meaning');
+  assert.equal(P.quietQType('listen', false), 'listen');
+  for (const t of ['meaning', 'reading', 'kanji', 'cloze', 'type']) assert.equal(P.quietQType(t, true), t);
+});
