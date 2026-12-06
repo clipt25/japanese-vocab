@@ -18,6 +18,7 @@ enum Log {
 //                             (built by PlayCore.reminderPlan, tested in JS)
 //   nativeApp.openSettings()  this app's page in iOS Settings
 //   speechSynthesis.*         replaced by AVSpeechSynthesizer, see below
+//   SpeechRecognition         one-line recogniser for the role-plays (Listener)
 //
 // The phone answers with window.onNativeStatus({notifications}) and
 // window.__nativeTTS.start/end(id).
@@ -73,10 +74,33 @@ final class NativeBridge: NSObject, WKScriptMessageHandler, AVSpeechSynthesizerD
         Object.defineProperty(window, 'speechSynthesis', { value: synth, configurable: true, writable: true });
         window.SpeechSynthesisUtterance = Utterance;
       } catch (e) {}
+
+      // Web Speech recognition, heard by Apple's recogniser (Listener.swift).
+      // One utterance per start(), like continuous=false in a browser.
+      let rseq = 0;
+      const ears = new Map();
+      function Recognition() {
+        this.lang = 'ja-JP'; this.continuous = false; this.interimResults = false; this.maxAlternatives = 1;
+        this.onresult = this.onerror = this.onend = this.onstart = null;
+      }
+      Recognition.prototype.start = function () { const id = ++rseq; this._id = id; ears.set(id, this);
+        post({ op: 'listen', id, lang: String(this.lang || 'ja-JP') }); };
+      Recognition.prototype.stop = Recognition.prototype.abort = function () { post({ op: 'stopListening' }); };
+      Recognition.prototype.addEventListener = function (type, fn) { this['on' + type] = fn; };
+      const call = (r, type, ev) => { try { if (r && r['on' + type]) r['on' + type](ev); } catch (e) {} };
+      window.__nativeSTT = {
+        start: id => call(ears.get(id), 'start', { type: 'start' }),
+        result: (id, text) => call(ears.get(id), 'result', { type: 'result', resultIndex: 0,
+          results: [Object.assign([{ transcript: text, confidence: 1 }], { isFinal: true })] }),
+        error: (id, code) => call(ears.get(id), 'error', { type: 'error', error: code }),
+        end: id => { const r = ears.get(id); ears.delete(id); call(r, 'end', { type: 'end' }); },
+      };
+      window.SpeechRecognition = window.webkitSpeechRecognition = Recognition;
     })();
     """
 
     private let synth = AVSpeechSynthesizer()
+    private lazy var listener = Listener { [weak self] source in self?.js(source) }
     private var spoken: [ObjectIdentifier: Int] = [:]
     private lazy var japaneseVoice: AVSpeechSynthesisVoice? = Self.bestVoice(for: "ja-JP")
     private var deactivate: DispatchWorkItem?
@@ -106,6 +130,12 @@ final class NativeBridge: NSObject, WKScriptMessageHandler, AVSpeechSynthesizerD
                   rate: body["rate"] as? Double ?? 1, pitch: body["pitch"] as? Double ?? 1)
         case "stopSpeaking":
             synth.stopSpeaking(at: .immediate)
+        case "listen":
+            synth.stopSpeaking(at: .immediate)
+            deactivate?.cancel()
+            listener.start(id: body["id"] as? Int ?? 0, lang: body["lang"] as? String ?? "ja-JP")
+        case "stopListening":
+            listener.stop()
         default:
             break
         }

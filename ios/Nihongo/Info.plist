@@ -32,6 +32,10 @@
 		<key>UIApplicationSupportsMultipleScenes</key>
 		<false/>
 	</dict>
+	<key>NSMicrophoneUsageDescription</key>
+	<string>Listens when you say your line in a Play role-play.</string>
+	<key>NSSpeechRecognitionUsageDescription</key>
+	<string>Turns your spoken Japanese into text so the role-play can check your line.</string>
 	<key>UILaunchScreen</key>
 	<dict>
 		<key>UIColorName</key>
