@@ -370,6 +370,279 @@
       ],
     },
     {
+      id: 'bloom',
+      title: '咲き誇れ',
+      artist: 'YOASOBI',
+      source: 'YOASOBI「The Bloom」',
+      createdAt: Date.UTC(2026, 10, 22, 15, 0, 0),
+      words: [
+        { id: 'pk_bloom_01', w: '咲く', r: 'さく', pos: 'v.', m: 'to bloom',
+          ex: [
+            { jp: '[桜|さくら]が[咲|さ]き[始|はじ]めた。', en: 'The cherry blossoms have started to bloom.' },
+            { jp: '[庭|にわ]に[赤|あか]い[花|はな]が[咲|さ]いている。', en: 'Red flowers are blooming in the garden.' } ] },
+        { id: 'pk_bloom_02', w: '咲き誇る', r: 'さきほこる', pos: 'v.', m: 'to bloom in full glory (咲く + 誇る, to be proud)',
+          ex: [
+            { jp: '[公園|こうえん]のバラが[咲|さ]き[誇|ほこ]っていた。', en: 'The roses in the park were in full bloom.' },
+            { jp: '[桜|さくら]が[咲|さ]き[誇|ほこ]る[季節|きせつ]になった。', en: "It's the season when the cherry blossoms are at their best." } ] },
+        { id: 'pk_bloom_03', w: '生きる', r: 'いきる', pos: 'v.', m: 'to live, to be alive',
+          ex: [
+            { jp: '[毎日|まいにち]を[大切|たいせつ]に[生|い]きたい。', en: 'I want to make the most of every day.' },
+            { jp: 'この[魚|さかな]はまだ[生|い]きている。', en: 'This fish is still alive.' } ] },
+        { id: 'pk_bloom_04', w: '夢中', r: 'むちゅう', pos: 'na-adj.', m: 'absorbed in, crazy about (夢中で = absorbedly)',
+          ex: [
+            { jp: '[弟|おとうと]はゲームに[夢中|むちゅう]だ。', en: 'My little brother is hooked on games.' },
+            { jp: '[夢中|むちゅう]で[本|ほん]を[読|よ]んでいたら、[朝|あさ]になっていた。', en: 'I was so absorbed in my book that morning came.' } ] },
+        { id: 'pk_bloom_05', w: '過ぎる', r: 'すぎる', pos: 'v.', m: 'to pass (time, a place); after a stem: too much (高すぎる)',
+          ex: [
+            { jp: '[駅|えき]を[一|ひと]つ[乗|の]り[過|す]ぎてしまった。', en: 'I rode one station too far.' },
+            { jp: '[夏休|なつやす]みはあっという[間|ま]に[過|す]ぎた。', en: 'Summer vacation went by in no time.' } ] },
+        { id: 'pk_bloom_06', w: '繰り返す', r: 'くりかえす', pos: 'v.', m: 'to repeat',
+          ex: [
+            { jp: 'もう[一度|いちど][繰|く]り[返|かえ]してください。', en: 'Please say that one more time.' },
+            { jp: '[同|おな]じ[間違|まちが]いを[繰|く]り[返|かえ]さないようにしよう。', en: "Let's try not to make the same mistake again." } ] },
+        { id: 'pk_bloom_07', w: '出会い', r: 'であい', pos: 'n.', m: 'meeting, encounter (出会う = to meet by chance)',
+          ex: [
+            { jp: '[旅|たび]の[楽|たの]しみは[新|あたら]しい[出会|であ]いだ。', en: 'The joy of travel is meeting new people.' },
+            { jp: '[二人|ふたり]の[出会|であ]いは[大学|だいがく]だった。', en: 'The two of them met at university.' } ] },
+        { id: 'pk_bloom_08', w: '別れ', r: 'わかれ', pos: 'n.', m: 'parting, goodbye (別れる = to part, to break up)',
+          ex: [
+            { jp: '[駅|えき]での[別|わか]れは[寂|さび]しかった。', en: 'Saying goodbye at the station was sad.' },
+            { jp: '[出会|であ]いがあれば[別|わか]れもある。', en: 'Where there are meetings, there are partings.' } ] },
+        { id: 'pk_bloom_09', w: '身支度', r: 'みじたく', pos: 'n.', m: 'getting ready (dressing, grooming)',
+          ex: [
+            { jp: '[急|いそ]いで[身支度|みじたく]をして[家|いえ]を[出|で]た。', en: 'I got ready in a hurry and left the house.' },
+            { jp: '[朝|あさ]の[身支度|みじたく]に[三十分|さんじゅっぷん]かかる。', en: 'Getting ready in the morning takes me thirty minutes.' } ] },
+        { id: 'pk_bloom_10', w: '暇', r: 'ひま', pos: 'n.', m: 'free time (also na-adj.: free, not busy)',
+          ex: [
+            { jp: '[今|いま]、[暇|ひま]？ちょっと[手伝|てつだ]って。', en: 'Are you free right now? Give me a hand.' },
+            { jp: '[忙|いそが]しくて[休|やす]む[暇|ひま]もない。', en: "I'm so busy I don't even have time to rest." } ] },
+        { id: 'pk_bloom_11', w: '朝日', r: 'あさひ', pos: 'n.', m: 'morning sun',
+          ex: [
+            { jp: '[窓|まど]から[朝日|あさひ]が[入|はい]ってくる。', en: 'The morning sun comes in through the window.' },
+            { jp: '[山|やま]の[上|うえ]で[朝日|あさひ]を[見|み]た。', en: 'I watched the sunrise from the top of the mountain.' } ] },
+        { id: 'pk_bloom_12', w: '昇る', r: 'のぼる', pos: 'v.', m: '(sun) to rise, to go up (登る = to climb a mountain)',
+          ex: [
+            { jp: '[太陽|たいよう]は[東|ひがし]から[昇|のぼ]る。', en: 'The sun rises in the east.' },
+            { jp: '[日|ひ]が[昇|のぼ]る[前|まえ]に[出発|しゅっぱつ]しよう。', en: "Let's set off before the sun comes up." } ] },
+        { id: 'pk_bloom_13', w: '願い', r: 'ねがい', pos: 'n.', m: 'wish, request (お願いします comes from this)',
+          ex: [
+            { jp: '[一|ひと]つだけお[願|ねが]いがあります。', en: 'I have just one favor to ask.' },
+            { jp: '[流|なが]れ[星|ぼし]に[願|ねが]いをかけた。', en: 'I made a wish on a shooting star.' } ] },
+        { id: 'pk_bloom_14', w: '重ねる', r: 'かさねる', pos: 'v.', m: 'to stack, to layer; to do again and again',
+          ex: [
+            { jp: '[皿|さら]を[重|かさ]ねて[片付|かたづ]けた。', en: 'I stacked the plates and put them away.' },
+            { jp: '[練習|れんしゅう]を[重|かさ]ねて[上手|じょうず]になった。', en: 'I got good through practice after practice.' } ] },
+        { id: 'pk_bloom_15', w: '恋', r: 'こい', pos: 'n.', m: 'romantic love (恋人 = boyfriend or girlfriend)',
+          ex: [
+            { jp: '[彼女|かのじょ]は[初|はじ]めて[恋|こい]をした。', en: 'She fell in love for the first time.' },
+            { jp: '[恋|こい]の[歌|うた]が[好|す]きだ。', en: 'I like love songs.' } ] },
+        { id: 'pk_bloom_16', w: '知る', r: 'しる', pos: 'v.', m: "to know (知っている = I know, 知らない = I don't know)",
+          ex: [
+            { jp: 'その[店|みせ]を[知|し]っていますか。', en: 'Do you know that shop?' },
+            { jp: '[誰|だれ]も[本当|ほんとう]のことを[知|し]らない。', en: 'Nobody knows the truth.' } ] },
+        { id: 'pk_bloom_17', w: '歩く', r: 'あるく', pos: 'v.', m: 'to walk',
+          ex: [
+            { jp: '[駅|えき]まで[歩|ある]いて[十分|じゅっぷん]です。', en: "It's a ten-minute walk to the station." },
+            { jp: '[雨|あめ]の[中|なか]を[歩|ある]いて[帰|かえ]った。', en: 'I walked home in the rain.' } ] },
+        { id: 'pk_bloom_18', w: '先', r: 'さき', pos: 'n.', m: 'ahead, beyond; first, before others',
+          ex: [
+            { jp: 'お[先|さき]に[失礼|しつれい]します。', en: 'Excuse me for leaving before you.' },
+            { jp: 'この[先|さき]にコンビニがあります。', en: "There's a convenience store up ahead." } ] },
+        { id: 'pk_bloom_19', w: '待ち受ける', r: 'まちうける', pos: 'v.', m: 'to lie in wait, to await (spoken: 待っている)',
+          ex: [
+            { jp: '[駅|えき]の[前|まえ]で[友達|ともだち]が[待|ま]ち[受|う]けていた。', en: 'My friend was waiting for me in front of the station.' },
+            { jp: 'この[先|さき]に[何|なに]が[待|ま]ち[受|う]けているか[分|わ]からない。', en: 'Nobody knows what lies ahead.' } ] },
+        { id: 'pk_bloom_20', w: '答え', r: 'こたえ', pos: 'n.', m: 'answer (答える = to answer)',
+          ex: [
+            { jp: '[答|こた]えが[分|わ]かったら[手|て]を[挙|あ]げてください。', en: 'Raise your hand when you know the answer.' },
+            { jp: 'その[質問|しつもん]にはまだ[答|こた]えがない。', en: 'That question has no answer yet.' } ] },
+        { id: 'pk_bloom_21', w: 'きっと', r: 'きっと', pos: 'adv.', m: 'surely, I bet, definitely',
+          ex: [
+            { jp: '[明日|あした]はきっと[晴|は]れるよ。', en: "I bet it'll be sunny tomorrow." },
+            { jp: 'きっと[大丈夫|だいじょうぶ]だよ。', en: "It'll surely be fine." } ] },
+        { id: 'pk_bloom_22', w: 'おかしい', r: 'おかしい', pos: 'i-adj.', m: 'strange, odd; funny (おかしな before a noun)',
+          ex: [
+            { jp: 'このパソコン、[何|なん]だか[様子|ようす]がおかしい。', en: 'This computer is acting kind of strange.' },
+            { jp: 'それはおかしな[話|はなし]だね。', en: "That's a strange story." } ] },
+        { id: 'pk_bloom_23', w: '枯れる', r: 'かれる', pos: 'v.', m: 'to wither, to die (plants)',
+          ex: [
+            { jp: '[水|みず]をあげなかったので、[花|はな]が[枯|か]れてしまった。', en: "I didn't water the flowers, so they died." },
+            { jp: '[冬|ふゆ]になると[草|くさ]が[枯|か]れる。', en: 'The grass withers when winter comes.' } ] },
+        { id: 'pk_bloom_24', w: '吹く', r: 'ふく', pos: 'v.', m: '(wind) to blow; to blow, play (a wind instrument)',
+          ex: [
+            { jp: '[今日|きょう]は[強|つよ]い[風|かぜ]が[吹|ふ]いている。', en: 'A strong wind is blowing today.' },
+            { jp: '[彼|かれ]はトランペットを[吹|ふ]くのが[上手|じょうず]だ。', en: 'He plays the trumpet well.' } ] },
+        { id: 'pk_bloom_25', w: '待つ', r: 'まつ', pos: 'v.', m: 'to wait',
+          ex: [
+            { jp: 'ちょっと[待|ま]って！', en: 'Wait a sec!' },
+            { jp: '[三十分|さんじゅっぷん]も[待|ま]った。', en: 'I waited a whole thirty minutes.' } ] },
+        { id: 'pk_bloom_26', w: 'ずっと', r: 'ずっと', pos: 'adv.', m: 'the whole time, all along; by far',
+          ex: [
+            { jp: '[朝|あさ]からずっと[雨|あめ]が[降|ふ]っている。', en: "It's been raining since morning." },
+            { jp: 'こっちの[方|ほう]がずっと[安|やす]い。', en: 'This one is far cheaper.' } ] },
+        { id: 'pk_bloom_27', w: '心', r: 'こころ', pos: 'n.', m: 'heart, mind',
+          ex: [
+            { jp: '[心|こころ]から[感謝|かんしゃ]しています。', en: "I'm grateful from the bottom of my heart." },
+            { jp: '[彼女|かのじょ]は[心|こころ]の[優|やさ]しい[人|ひと]だ。', en: "She's a kind-hearted person." } ] },
+        { id: 'pk_bloom_28', w: '弾む', r: 'はずむ', pos: 'v.', m: 'to bounce; (heart, conversation) to come alive',
+          ex: [
+            { jp: 'このボールはよく[弾|はず]む。', en: 'This ball bounces well.' },
+            { jp: '[久|ひさ]しぶりに[会|あ]って[話|はなし]が[弾|はず]んだ。', en: "We hadn't met in ages, and the conversation flowed." } ] },
+        { id: 'pk_bloom_29', w: '繋がる', r: 'つながる', pos: 'v.', m: 'to connect, to go through (a call); to lead to',
+          ex: [
+            { jp: '[電話|でんわ]がなかなか[繋|つな]がらない。', en: "The call just won't go through." },
+            { jp: 'この[道|みち]は[駅|えき]に[繋|つな]がっている。', en: 'This road leads to the station.' } ] },
+        { id: 'pk_bloom_30', w: '涙', r: 'なみだ', pos: 'n.', m: 'tears',
+          ex: [
+            { jp: '[映画|えいが]を[見|み]て[涙|なみだ]が[出|で]た。', en: 'The movie brought tears to my eyes.' },
+            { jp: '[嬉|うれ]しくて[涙|なみだ]が[止|と]まらない。', en: "I'm so happy I can't stop crying." } ] },
+        { id: 'pk_bloom_31', w: '見つける', r: 'みつける', pos: 'v.', m: 'to find',
+          ex: [
+            { jp: 'やっと[鍵|かぎ]を[見|み]つけた。', en: 'I finally found my key.' },
+            { jp: '[駅|えき]の[近|ちか]くでいい[店|みせ]を[見|み]つけた。', en: 'I found a nice shop near the station.' } ] },
+        { id: 'pk_bloom_32', w: '見逃す', r: 'みのがす', pos: 'v.', m: 'to miss (seeing), to overlook; to let slide',
+          ex: [
+            { jp: '[好|す]きな[番組|ばんぐみ]を[見逃|みのが]した。', en: 'I missed my favorite show.' },
+            { jp: '[今回|こんかい]だけは[見逃|みのが]してください。', en: 'Please let it slide just this once.' } ] },
+        { id: 'pk_bloom_33', w: '何一つ', r: 'なにひとつ', pos: 'expr.', m: '(with a negative) not a single thing',
+          ex: [
+            { jp: '[冷蔵庫|れいぞうこ]には[何|なに][一|ひと]つ[残|のこ]っていない。', en: "There's not a single thing left in the fridge." },
+            { jp: '[昨日|きのう]のことは[何|なに][一|ひと]つ[覚|おぼ]えていない。', en: "I don't remember a thing about yesterday." } ] },
+        { id: 'pk_bloom_34', w: '今すぐ', r: 'いますぐ', pos: 'adv.', m: 'right now, at once',
+          ex: [
+            { jp: '[今|いま]すぐ[来|き]てください。', en: 'Please come right now.' },
+            { jp: '[今|いま]すぐには[決|き]められない。', en: "I can't decide right this minute." } ] },
+        { id: 'pk_bloom_35', w: '真っ直ぐ', r: 'まっすぐ', pos: 'adv.', m: 'straight (also na-adj.: straight, honest); usually written まっすぐ',
+          ex: [
+            { jp: 'この[道|みち]を[真|ま]っ[直|す]ぐ[行|い]ってください。', en: 'Please go straight down this road.' },
+            { jp: '[仕事|しごと]のあと、[真|ま]っ[直|す]ぐ[家|いえ]に[帰|かえ]った。', en: 'After work I went straight home.' } ] },
+        { id: 'pk_bloom_36', w: '頬', r: 'ほお', pos: 'n.', m: 'cheek (often sung ほほ)',
+          ex: [
+            { jp: '[寒|さむ]さで[頬|ほお]が[赤|あか]くなった。', en: 'My cheeks turned red from the cold.' },
+            { jp: '[彼女|かのじょ]の[頬|ほお]を[涙|なみだ]が[流|なが]れた。', en: 'Tears ran down her cheeks.' } ] },
+        { id: 'pk_bloom_37', w: '濡れる', r: 'ぬれる', pos: 'v.', m: 'to get wet (濡らす = to make something wet)',
+          ex: [
+            { jp: '[傘|かさ]を[忘|わす]れて[濡|ぬ]れてしまった。', en: 'I forgot my umbrella and got soaked.' },
+            { jp: '[床|ゆか]が[濡|ぬ]れているので[気|き]をつけて。', en: 'Careful, the floor is wet.' } ] },
+        { id: 'pk_bloom_38', w: '雨粒', r: 'あまつぶ', pos: 'n.', m: 'raindrop (雨 becomes あま in compounds)',
+          ex: [
+            { jp: '[窓|まど]に[雨粒|あまつぶ]がついている。', en: 'There are raindrops on the window.' },
+            { jp: '[大|おお]きな[雨粒|あまつぶ]が[落|お]ちてきた。', en: 'Big raindrops started to fall.' } ] },
+        { id: 'pk_bloom_39', w: '並木', r: 'なみき', pos: 'n.', m: 'row of trees (並木道 = tree-lined avenue)',
+          ex: [
+            { jp: '[駅|えき]まで[桜|さくら]の[並木|なみき]が[続|つづ]いている。', en: 'A row of cherry trees runs all the way to the station.' },
+            { jp: '[秋|あき]の[並木|なみき][道|みち]を[散歩|さんぽ]した。', en: 'I took a walk down a tree-lined street in autumn.' } ] },
+        { id: 'pk_bloom_40', w: '続ける', r: 'つづける', pos: 'v.', m: 'to continue; after a stem: keep doing (歩き続ける)',
+          ex: [
+            { jp: '[日本語|にほんご]の[勉強|べんきょう]を[毎日|まいにち][続|つづ]けている。', en: 'I keep up my Japanese study every day.' },
+            { jp: '[彼|かれ]は[三時間|さんじかん][歩|ある]き[続|つづ]けた。', en: 'He kept walking for three hours.' } ] },
+        { id: 'pk_bloom_41', w: '気付く', r: 'きづく', pos: 'v.', m: 'to notice, to realize',
+          ex: [
+            { jp: '[間違|まちが]いに[気付|きづ]かなかった。', en: "I didn't notice the mistake." },
+            { jp: '[財布|さいふ]がないことに[駅|えき]で[気付|きづ]いた。', en: 'I realized at the station that my wallet was gone.' } ] },
+        { id: 'pk_bloom_42', w: '雨風', r: 'あめかぜ', pos: 'n.', m: 'wind and rain, the elements',
+          ex: [
+            { jp: '[雨風|あめかぜ]をしのげる[場所|ばしょ]を[探|さが]した。', en: 'We looked for somewhere to shelter from the wind and rain.' },
+            { jp: '[今夜|こんや]は[雨風|あめかぜ]が[強|つよ]くなるそうだ。', en: 'They say the wind and rain will get stronger tonight.' } ] },
+        { id: 'pk_bloom_43', w: '受ける', r: 'うける', pos: 'v.', m: 'to receive, to take (an exam, a hit)',
+          ex: [
+            { jp: '[明日|あした][試験|しけん]を[受|う]ける。', en: "I'm taking an exam tomorrow." },
+            { jp: '[台風|たいふう]で[家|いえ]が[被害|ひがい]を[受|う]けた。', en: 'The house was damaged in the typhoon.' } ] },
+        { id: 'pk_bloom_44', w: '爪先', r: 'つまさき', pos: 'n.', m: 'tiptoe, toes',
+          ex: [
+            { jp: '[爪先|つまさき]で[立|た]って[棚|たな]の[上|うえ]を[見|み]た。', en: 'I stood on tiptoe and looked on top of the shelf.' },
+            { jp: '[靴|くつ]が[小|ちい]さくて[爪先|つまさき]が[痛|いた]い。', en: 'My shoes are small, so my toes hurt.' } ] },
+        { id: 'pk_bloom_45', w: '痛み', r: 'いたみ', pos: 'n.', m: 'pain, ache',
+          ex: [
+            { jp: '[背中|せなか]に[痛|いた]みがあります。', en: 'I have a pain in my back.' },
+            { jp: 'この[薬|くすり]を[飲|の]めば[痛|いた]みが[治|おさ]まります。', en: 'This medicine will ease the pain.' } ] },
+        { id: 'pk_bloom_46', w: '確か', r: 'たしか', pos: 'na-adj.', m: 'certain, reliable; (adv.) if I remember right',
+          ex: [
+            { jp: '[確|たし]か、[会議|かいぎ]は[三時|さんじ]からだよね。', en: 'If I remember right, the meeting starts at three.' },
+            { jp: 'それは[確|たし]かな[情報|じょうほう]ですか。', en: 'Is that information reliable?' } ] },
+        { id: 'pk_bloom_47', w: '踏み出す', r: 'ふみだす', pos: 'v.', m: 'to step forward, to take the first step',
+          ex: [
+            { jp: '[新|あたら]しい[生活|せいかつ]への[一歩|いっぽ]を[踏|ふ]み[出|だ]した。', en: 'I took the first step into a new life.' },
+            { jp: '[勇気|ゆうき]を[出|だ]して[踏|ふ]み[出|だ]そう。', en: "Let's be brave and take the first step." } ] },
+        { id: 'pk_bloom_48', w: '信じる', r: 'しんじる', pos: 'v.', m: 'to believe, to trust',
+          ex: [
+            { jp: '[自分|じぶん]を[信|しん]じて。', en: 'Believe in yourself.' },
+            { jp: 'その[話|はなし]はとても[信|しん]じられない。', en: 'I can hardly believe that story.' } ] },
+        { id: 'pk_bloom_49', w: '道', r: 'みち', pos: 'n.', m: 'road, way, path',
+          ex: [
+            { jp: '[道|みち]に[迷|まよ]ってしまった。', en: 'I got lost.' },
+            { jp: '[駅|えき]までの[道|みち]を[教|おし]えてください。', en: 'Could you tell me the way to the station?' } ] },
+        { id: 'pk_bloom_50', w: '進む', r: 'すすむ', pos: 'v.', m: 'to advance, to go forward; to progress',
+          ex: [
+            { jp: '[前|まえ]へお[進|すす]みください。', en: 'Please move forward.' },
+            { jp: '[仕事|しごと]が[順調|じゅんちょう]に[進|すす]んでいる。', en: 'Work is going smoothly.' } ] },
+        { id: 'pk_bloom_51', w: '選ぶ', r: 'えらぶ', pos: 'v.', m: 'to choose',
+          ex: [
+            { jp: '[好|す]きな[色|いろ]を[選|えら]んでください。', en: 'Please pick the color you like.' },
+            { jp: 'これは[自分|じぶん]で[選|えら]んだ[道|みち]だ。', en: 'This is the path I chose myself.' } ] },
+        { id: 'pk_bloom_52', w: '空', r: 'そら', pos: 'n.', m: 'sky',
+          ex: [
+            { jp: '[今日|きょう]は[空|そら]がきれいだ。', en: 'The sky is beautiful today.' },
+            { jp: '[急|きゅう]に[空|そら]が[暗|くら]くなってきた。', en: 'The sky suddenly got dark.' } ] },
+        { id: 'pk_bloom_53', w: '目指す', r: 'めざす', pos: 'v.', m: 'to aim for, to head for',
+          ex: [
+            { jp: '[来年|らいねん]の[試験|しけん]で[合格|ごうかく]を[目指|めざ]している。', en: "I'm aiming to pass next year's exam." },
+            { jp: '[山頂|さんちょう]を[目指|めざ]して[歩|ある]いた。', en: 'We walked on toward the summit.' } ] },
+        { id: 'pk_bloom_54', w: '晴れやか', r: 'はれやか', pos: 'na-adj.', m: 'bright, radiant, cheerful (晴れ = sunny)',
+          ex: [
+            { jp: '[彼女|かのじょ]は[晴|は]れやかな[顔|かお]をしていた。', en: 'She had a radiant look on her face.' },
+            { jp: '[試験|しけん]が[終|お]わって[晴|は]れやかな[気分|きぶん]だ。', en: 'The exam is over and I feel great.' } ] },
+        { id: 'pk_bloom_55', w: '何度でも', r: 'なんどでも', pos: 'adv.', m: 'as many times as you like, again and again',
+          ex: [
+            { jp: '[分|わ]からなければ[何度|なんど]でも[聞|き]いてね。', en: "If you don't understand, ask as many times as you need." },
+            { jp: '[好|す]きな[映画|えいが]は[何度|なんど]でも[見|み]たい。', en: 'I could watch my favorite movie again and again.' } ] },
+        { id: 'pk_bloom_56', w: '惜しむ', r: 'おしむ', pos: 'v.', m: 'to regret losing, to hold dear; to spare (effort)',
+          ex: [
+            { jp: '[彼|かれ]は[努力|どりょく]を[惜|お]しまない。', en: 'He spares no effort.' },
+            { jp: 'みんなが[彼|かれ]との[別|わか]れを[惜|お]しんだ。', en: 'Everyone was sad to say goodbye to him.' } ] },
+        { id: 'pk_bloom_57', w: '仕合わせ', r: 'しあわせ', pos: 'n.', m: 'happiness, good fortune (older spelling of 幸せ)',
+          ex: [
+            { jp: '「[仕合|しあ]わせ」は「[幸|しあわ]せ」の[古|ふる]い[書|か]き[方|かた]だ。', en: '仕合わせ is an old way of writing 幸せ.' },
+            { jp: '[祖母|そぼ]は[仕合|しあ]わせな[人生|じんせい]を[送|おく]った。', en: 'My grandmother lived a happy life.' } ] },
+        { id: 'pk_bloom_58', w: '忽ち', r: 'たちまち', pos: 'adv.', m: 'instantly, in no time (usually written in kana)',
+          ex: [
+            { jp: '[新|しん][商品|しょうひん]は[忽|たちま]ち[売|う]り[切|き]れた。', en: 'The new product sold out in no time.' },
+            { jp: '[先生|せんせい]が[来|く]ると、[教室|きょうしつ]は[忽|たちま]ち[静|しず]かになった。', en: 'When the teacher came, the classroom went quiet at once.' } ] },
+        { id: 'pk_bloom_59', w: '行く末', r: 'ゆくすえ', pos: 'n.', m: 'the future, how things turn out (literary)',
+          ex: [
+            { jp: '[子供|こども]たちの[行|ゆ]く[末|すえ]が[心配|しんぱい]だ。', en: "I worry about how the children's futures will turn out." },
+            { jp: 'この[町|まち]の[行|ゆ]く[末|すえ]を[見守|みまも]りたい。', en: "I want to watch over this town's future." } ] },
+        { id: 'pk_bloom_60', w: 'いじらしい', r: 'いじらしい', pos: 'i-adj.', m: 'touchingly earnest, endearing (someone trying hard against the odds)',
+          ex: [
+            { jp: '[小|ちい]さな[子|こ]が[一生懸命|いっしょうけんめい][手伝|てつだ]う[姿|すがた]がいじらしい。', en: "It's touching to see a little child trying so hard to help." },
+            { jp: '[泣|な]くのを[我慢|がまん]する[姿|すがた]がいじらしかった。', en: 'The way she held back her tears was heartbreaking.' } ] },
+        { id: 'pk_bloom_61', w: '凛と', r: 'りんと', pos: 'adv.', m: 'dignified, crisp, standing tall',
+          ex: [
+            { jp: '[彼女|かのじょ]はいつも[凛|りん]としている。', en: 'She always carries herself with dignity.' },
+            { jp: '[冬|ふゆ]の[朝|あさ]の[凛|りん]とした[空気|くうき]が[好|す]きだ。', en: 'I love the crisp air of a winter morning.' } ] },
+        { id: 'pk_bloom_62', w: '証', r: 'あかし', pos: 'n.', m: 'proof, testament (everyday: 証拠 evidence, 証明 proof)',
+          ex: [
+            { jp: 'この[指輪|ゆびわ]は[二人|ふたり]の[愛|あい]の[証|あかし]だ。', en: 'This ring is a token of our love.' },
+            { jp: '[手|て]のまめは[努力|どりょく]の[証|あかし]だ。', en: 'The blisters on your hands are proof of your hard work.' } ] },
+        { id: 'pk_bloom_63', w: '爪弾き', r: 'つまはじき', pos: 'n.', m: 'shunning, being shut out (爪弾きにされる = to be shunned)',
+          ex: [
+            { jp: '[彼|かれ]はクラスで[爪弾|つまはじ]きにされていた。', en: 'He was shut out by his class.' },
+            { jp: '[新|あたら]しい[人|ひと]を[爪弾|つまはじ]きにしてはいけない。', en: "You mustn't freeze out newcomers." } ] },
+        { id: 'pk_bloom_64', w: '其処', r: 'そこ', pos: 'n.', m: 'there (old kanji spelling of そこ)',
+          ex: [
+            { jp: '[其処|そこ]に[荷物|にもつ]を[置|お]いてください。', en: 'Please put your bags there.' },
+            { jp: '[其処|そこ]から[駅|えき]が[見|み]える。', en: 'You can see the station from there.' } ] },
+        { id: 'pk_bloom_65', w: '何処', r: 'どこ', pos: 'n.', m: 'where (old kanji spelling of どこ)',
+          ex: [
+            { jp: '[何処|どこ]へ[行|い]くの？', en: 'Where are you going?' },
+            { jp: '[何処|どこ]にでも[桜|さくら]が[咲|さ]いている。', en: 'There are cherry blossoms everywhere.' } ] },
+        { id: 'pk_bloom_66', w: '嗚呼', r: 'ああ', pos: 'interj.', m: 'ah!, oh! (literary spelling of ああ; often mistyped 鳴呼)',
+          ex: [
+            { jp: '[嗚呼|ああ]、やっと[終|お]わった。', en: "Ah, it's finally over." },
+            { jp: '[嗚呼|ああ]、なんて[美|うつく]しい[景色|けしき]だろう。', en: 'Oh, what beautiful scenery.' } ] },
+      ],
+    },
+    {
       id: 'notes',
       title: 'Study notes',
       artist: 'words met along the way',
