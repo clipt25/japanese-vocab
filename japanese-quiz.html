@@ -1134,6 +1134,72 @@ body.light .results-sync-hint { color: var(--soft); }
 .btn-cant-listen:active { color: var(--accent); }
 .quiet-row { flex-wrap: wrap; }
 .quiet-until { color: var(--soft); }
+
+/* ── Exam prep ── */
+.nb-note { font-size: 12px; color: var(--soft); margin-top: 10px; }
+.btn-coach { margin-top: 12px; background: none; border: 1px solid rgba(200,185,154,0.35); color: var(--accent);
+  border-radius: 999px; padding: 8px 16px; font-family: inherit; font-size: 14px; cursor: pointer; }
+.btn-coach:hover, .btn-coach:focus-visible { border-color: var(--accent); outline: none; }
+.coach { margin-top: 4px; text-align: left; }
+.coach-ans { margin-top: 12px; padding: 12px 14px; border-left: 2px solid var(--accent); background: var(--panel);
+  font-size: 0.95rem; line-height: 1.55; color: var(--ink); }
+.coach-wait { color: var(--muted); font-style: italic; }
+.coach-q { margin-top: 10px; font-size: 13px; color: var(--soft); }
+.coach-err { margin-top: 10px; font-size: 13px; color: var(--bad); }
+.coach-follow, .coach-key { display: flex; gap: 8px; margin-top: 10px; flex-wrap: wrap; align-items: center; }
+.coach-key p { width: 100%; margin: 0; font-size: 13px; color: var(--soft); }
+.coach-follow input, .coach-key input { flex: 1; min-width: 0; background: transparent; border: 1px solid var(--line);
+  color: var(--ink); border-radius: 8px; padding: 8px 10px; font-family: inherit; font-size: 16px; }
+.scene-setting { font-size: 14px; color: var(--soft); font-style: italic; margin-bottom: 12px; line-height: 1.4; }
+.scene-line { display: flex; align-items: center; justify-content: center; gap: 10px; font-family: 'Noto Serif JP', serif;
+  font-size: 1.35rem; color: var(--ink-strong); margin: 6px 0 8px; line-height: 1.9; }
+.scene-hidden { font-family: inherit; font-size: 14px; color: var(--muted); }
+.scene-opt { text-align: left; font-family: 'Noto Serif JP', serif; margin-top: 8px; color: var(--soft); }
+.scene-opt.right { color: var(--good); }
+.scene-opt small { display: block; font-family: 'Crimson Pro', Georgia, serif; font-size: 13px; color: var(--muted); margin-left: 1.2em; }
+.mock-clock { font-variant-numeric: tabular-nums; font-size: 14px; color: var(--accent); margin-left: auto; margin-right: 10px; }
+.mock-clock.low { color: var(--bad); }
+.mock-section { font-size: 11px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--accent); margin-bottom: 10px; }
+.mock-skip { text-align: center; padding: 4px 0 16px; }
+.mock-verdict { font-size: 15px; margin: 4px 0 0; }
+.mock-verdict.ok { color: var(--good); } .mock-verdict.no { color: var(--bad); }
+.mock-results .hub-h { margin-top: 22px; text-align: left; }
+.mtable { display: flex; flex-direction: column; gap: 8px; }
+.mrow { display: grid; grid-template-columns: 9.5em 1fr 3em; align-items: center; gap: 10px; font-size: 13px; color: var(--ink); text-align: left; }
+.mrow small { color: var(--muted); }
+.mrow b { font-weight: 400; color: var(--soft); text-align: right; font-variant-numeric: tabular-nums; }
+.mbar { height: 8px; border-radius: 4px; background: var(--line); overflow: hidden; }
+.mbar > div { height: 100%; }
+.mbar > div.ok { background: var(--good); } .mbar > div.no { background: var(--bad); }
+.review-row { text-align: left; border-top: 1px solid var(--line); padding: 14px 0; }
+.review-skill { display: block; font-size: 10px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--muted); margin-bottom: 4px; }
+.review-q { font-family: 'Noto Serif JP', serif; color: var(--ink-strong); line-height: 1.8; }
+.review-q small { font-family: 'Crimson Pro', Georgia, serif; color: var(--muted); }
+.review-a { font-family: 'Noto Serif JP', serif; margin-top: 4px; }
+.review-a.ok { color: var(--good); } .review-a.no { color: var(--bad); }
+.rp-card { display: flex; flex-direction: column; gap: 4px; width: 100%; text-align: left; background: var(--panel);
+  border: 1px solid var(--line); border-radius: 12px; padding: 14px 16px; margin-bottom: 10px; color: var(--ink);
+  font-family: inherit; cursor: pointer; }
+.rp-card:hover, .rp-card:focus-visible { border-color: rgba(200,185,154,0.4); outline: none; }
+.rp-title { font-family: 'Noto Serif JP', serif; color: var(--accent); font-size: 15px; }
+.rp-title b { font-weight: 400; font-family: 'Crimson Pro', Georgia, serif; color: var(--ink); margin-left: 6px; }
+.rp-meta { font-size: 12px; color: var(--muted); font-style: italic; }
+.rp-line { font-family: 'Noto Serif JP', serif; font-size: 1.1rem; line-height: 1.9; padding: 8px 12px; border-radius: 12px;
+  margin: 8px 0; max-width: 88%; }
+.rp-line small { display: block; font-family: 'Crimson Pro', Georgia, serif; font-size: 13px; color: var(--muted); line-height: 1.3; }
+.rp-line.them { background: var(--panel); border: 1px solid var(--line); margin-right: auto; }
+.rp-line.you { border: 1px solid rgba(200,185,154,0.35); margin-left: auto; }
+.rp-line.you.hidden { color: var(--muted); letter-spacing: 0.3em; text-align: center; }
+.rp-mark { margin-right: 6px; font-family: inherit; } .rp-mark.ok { color: var(--good); } .rp-mark.no { color: var(--bad); }
+.rp-now { border-top: 1px dashed var(--line); margin-top: 12px; padding-top: 12px; }
+.rp-cue { font-size: 15px; color: var(--soft); margin: 8px 0; }
+.rp-cue b { color: var(--ink-strong); font-weight: 400; }
+.rp-heard { font-size: 13px; color: var(--soft); margin: 4px 0 8px; }
+.rp-grade { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; margin: 14px 0 8px; }
+.rp-grade .btn-results { min-width: 9em; }
+.btn-results.suggest { border-color: var(--accent); color: var(--accent); }
+#btnMic.listening { border-color: var(--bad); color: var(--bad); animation: pulse 1s infinite; }
+@keyframes pulse { 50% { opacity: 0.55; } }
 </style>
 <link rel="manifest" href="./manifest.json">
 <link rel="apple-touch-icon" href="./icon.svg">
@@ -1165,6 +1231,8 @@ body.light .results-sync-hint { color: var(--soft); }
 <script src="./play-core.js?v=20261204a"></script>
 <script src="./vocab-packs.js?v=20261206a"></script>
 <script src="./grammar-traps.js?v=20261123a"></script>
+<script src="./exam-core.js?v=20261206b"></script>
+<script src="./scenes.js?v=20261206b"></script>
 <script>
 // ═══════════════════════════════════════════════════════════════
 //  KATAKANA BANK  (300+ entries)
@@ -1814,6 +1882,10 @@ function render() {
   if (state.screen === 'speed')   { main.innerHTML = renderSpeed(); }
   if (state.screen === 'speed-results') { main.innerHTML = renderSpeedResults(); }
   if (state.screen === 'garden')  { main.innerHTML = renderGarden(); }
+  if (state.screen === 'mock')    { main.innerHTML = renderMock(); afterMockRender(); }
+  if (state.screen === 'mock-results') { main.innerHTML = renderMockResults(); }
+  if (state.screen === 'rp-list') { main.innerHTML = renderRpList(); }
+  if (state.screen === 'rp')      { main.innerHTML = renderRp(); afterRpRender(); }
 }
 
 // ── Screen 1 (classic drills, shown under the hub) ──
@@ -2113,7 +2185,8 @@ const GOALS = [50, 100, 200];
 function defaultProgress() {
   return { v: 1, cards: {}, xp: 0, days: {}, goal: 100, freezes: 0, bestCombo: 0,
            speedBest: 0, sessions: 0, grammar: {}, quests: {}, sound: true,
-           chestDay: null, kotowaza: [], reminder: { on: true, time: '20:00' } };
+           chestDay: null, kotowaza: [], reminder: { on: true, time: '20:00' },
+           notebook: {}, mocks: [], scenes: {}, roleplays: {} };
 }
 function loadProgress() {
   try {
@@ -2668,6 +2741,8 @@ function renderSession() {
     ? `<p class="q-hint" style="text-align:center;padding:14px 20px 0;margin:0">${escapeHtml(session.note)}</p>` : '';
   if (it.kind === 'intro') return `<div class="play-card card intro-card">${header}${renderIntro(it)}</div>`;
   if (it.kind === 'trap') return `<div class="play-card card">${header}${note}${renderTrap(it)}</div>`;
+  if (it.kind === 'scene') return `<div class="play-card card">${header}${note}${renderScene(it)}</div>`;
+  if (it.kind === 'rpline') return `<div class="play-card card">${header}${note}${renderRpLine(it)}</div>`;
   const boss = it.boss ? '<div class="boss-banner">👹 Boss word: this one keeps slipping. Beat it for +10 XP!</div>' : '';
   return `<div class="play-card card">${header}${note}${boss}${renderWordQ(it)}</div>`;
 }
@@ -2695,7 +2770,9 @@ function optionsHtml(it, isCorrect, isJp) {
       if (isCorrect(o)) cls = ' correct';
       else if (session.fb && i === session.fb.chosen) cls = ' wrong';
     }
-    const label = isJp
+    const label = (o && o.ruby)
+      ? `<span>${renderRubies(text)}</span>`
+      : isJp
       ? `<span>${escapeHtml(text)}</span>`
       : `<span style="font-family:'Crimson Pro',Georgia,serif;font-size:16px">${escapeHtml(text)}</span>`;
     return `<li><button class="btn-option${cls}" onclick="answerOption(${i})" ${session.answered ? 'disabled' : ''}>
@@ -2762,9 +2839,12 @@ function renderFeedback(it) {
   const head = fb.ok
     ? `<div class="fb-top"><span class="fb-verdict">✓ ${pickPraise()}</span>${fb.xp ? `<span class="fb-xp">+${fb.xp} XP</span>` : ''}</div>`
     : `<div class="fb-top"><span class="fb-verdict">✗ Not quite. It comes back in a moment</span></div>`;
+  const extra = notebookNote(fb) + coachBox(coachItem(it, fb));
   if (it.kind === 'trap') {
-    return `<div class="feedback ${fb.ok ? 'ok' : 'no'}">${head}<div class="fb-why">${escapeHtml(it.g.why)}</div></div>`;
+    return `<div class="feedback ${fb.ok ? 'ok' : 'no'}">${head}<div class="fb-why">${escapeHtml(it.g.why)}</div>${extra}</div>`;
   }
+  if (it.kind === 'scene') return `<div class="feedback ${fb.ok ? 'ok' : 'no'}">${head}${sceneFeedback(it)}${extra}</div>`;
+  if (it.kind === 'rpline') return `<div class="feedback ${fb.ok ? 'ok' : 'no'}">${head}${rpLineFeedback(it)}${extra}</div>`;
   const w = it.w;
   const ex = (w.ex || [])[0];
   const typed = (!fb.ok && fb.typed) ? `<div class="fb-typed">${escapeHtml(fb.typed)}</div>` : '';
@@ -2773,7 +2853,7 @@ function renderFeedback(it) {
     ? `<p class="example-jp">${renderRubies(ex.jp)}</p><p class="example-en">${escapeHtml(ex.en)}</p>` : '';
   return `<div class="feedback ${fb.ok ? 'ok' : 'no'}">${head}${typed}
     <div class="fb-word">${escapeHtml(w.w)}${PC.hasKanji(w.w) ? `<small>${escapeHtml(w.r)}</small>` : ''}</div>
-    <div class="fb-mean">${escapeHtml(w.m)}</div>${grow}${exHtml}</div>`;
+    <div class="fb-mean">${escapeHtml(w.m)}</div>${grow}${exHtml}${extra}</div>`;
 }
 
 function answerOption(i) {
@@ -2825,6 +2905,14 @@ function settleAnswer(ok, extra) {
     if (ok) st.ok++; else st.miss++;
     progress.grammar[it.g.id] = st;
   }
+  if (it.kind === 'scene' && first) {
+    const st = progress.scenes[it.s.id] || { ok: 0, miss: 0 };
+    if (ok) st.ok++; else st.miss++;
+    progress.scenes[it.s.id] = st;
+  }
+  // Mistake notebook: every first-try miss goes in; first-try hits count
+  // toward the two-in-a-row that takes it out.
+  if (first) Object.assign(fb, notebookRecord(nbKey(it), ok));
 
   if (ok) {
     session.combo++;
@@ -2845,6 +2933,10 @@ function settleAnswer(ok, extra) {
       let again;
       if (it.kind === 'trap') {
         again = { kind: 'trap', g: it.g, attempt: it.attempt + 1, options: PC.shuffle(it.options) };
+      } else if (it.kind === 'scene') {
+        again = Object.assign({}, it, { attempt: it.attempt + 1, options: PC.shuffle(it.options) });
+      } else if (it.kind === 'rpline') {
+        again = Object.assign({}, it, { attempt: it.attempt + 1, revealed: false, heard: '' });
       } else if (session.kind === 'type' || session.kind === 'listen') {
         again = makeQuestion(it.w, it.qtype, session.pool, it.attempt + 1);
       } else {
@@ -2866,6 +2958,7 @@ function afterSessionRender() {
   if (!it) return;
   if (!session.answered) {
     if (it.kind === 'intro') autoSpeak(it.w.w);
+    if (it.kind === 'scene') autoSpeak(it.s.them, document.getElementById('btnListen'));
     if (it.kind === 'q' && it.qtype === 'listen' && !isQuiet()) speakJa(it.w.w, 0.85, document.getElementById('btnListen'));
     if (it.kind === 'q' && it.qtype === 'type') {
       const inp = document.getElementById('typeInput');
@@ -2881,6 +2974,7 @@ function afterSessionRender() {
     if (b) b.focus({ preventScroll: true });
     // Audio-first: hear every word once you've answered it.
     if (it.kind === 'q' && it.qtype !== 'listen') autoSpeak(it.w.w);
+    if (it.kind === 'scene') autoSpeak(it.s.ok.jp);
   }
 }
 
@@ -2949,6 +3043,8 @@ function renderSessionResults() {
   if (s.streak && s.streak.earnedFreeze) notes.push('🧊 Another 7 days! You earned a streak freeze.');
   let again;
   if (s.kind === 'traps') again = 'startTraps()';
+  else if (s.kind === 'scenes') again = 'startScenes()';
+  else if (s.kind === 'notebook') again = 'startNotebook()';
   else if (s.kind === 'listen' || s.kind === 'type') again = `startArcade(${jsArg(s.kind)})`;
   else again = s.packId ? `startDaily(${jsArg(s.packId)})` : 'startDaily()';
   let againLabel = 'Play again';
@@ -3010,6 +3106,8 @@ function setQuestDate(id, v) {
 }
 function goHub() {
   if (speed && speed.timer) { clearInterval(speed.timer); speed.timer = null; speed.done = true; }
+  stopMockTimer();
+  stopListening();
   if ('speechSynthesis' in window) speechSynthesis.cancel();
   state.screen = 'select';
   render();
@@ -3059,6 +3157,7 @@ function renderHub() {
       <button class="arcade-btn" onclick="startTraps()"><span class="arcade-icon">🪤</span>
         <span class="arcade-name">Grammar traps</span><span class="arcade-desc">Your recurring slips</span></button>
     </div>
+    ${renderExamHub(words)}
     <h3 class="hub-h">Garden · 庭</h3>
     ${renderGardenSummary(words)}
     ${renderHeatmap()}
@@ -3358,6 +3457,660 @@ document.addEventListener('keydown', e => {
     if (btnNext && !btnNext.hidden) { e.preventDefault(); advanceFromNext(); }
   }
 });
+
+// ═══════════════════════════════════════════════════════════════
+//  EXAM PREP: mock tests, mistake notebook, "What do you say?",
+//  role-play, and the coach. Pure logic is in exam-core.js.
+// ═══════════════════════════════════════════════════════════════
+const EC = window.ExamCore;
+function scenesList() { return window.SCENES || []; }
+function roleplayList() { return window.ROLEPLAYS || []; }
+function topicOfWord(w) { const p = w.pack && packInfo(w.pack); return p ? p.title : 'Your words'; }
+
+// ── Mistake notebook ──
+function nbKey(it) {
+  if (!it) return null;
+  if (it.kind === 'q') return 'w:' + it.w.id;
+  if (it.kind === 'trap') return 'g:' + it.g.id;
+  if (it.kind === 'scene') return 's:' + it.s.id;
+  if (it.kind === 'rpline') return `r:${it.rp.id}:${it.idx}`;
+  return null;
+}
+function notebookRecord(key, ok) {
+  if (!key) return {};
+  if (!ok) { const inBefore = !!progress.notebook[key]; EC.notebookMiss(progress.notebook, key, Date.now()); return { nbAdded: !inBefore }; }
+  if (!progress.notebook[key]) return {};
+  return EC.notebookHit(progress.notebook, key) ? { nbCleared: true } : { nbRun: true };
+}
+function notebookCount() { return Object.keys(progress.notebook || {}).length; }
+function notebookNote(fb) {
+  if (fb.nbCleared) return '<div class="nb-note">📓 Two right in a row: cleared from your mistake notebook.</div>';
+  if (fb.nbRun) return '<div class="nb-note">📓 One more right in a row clears it from your notebook.</div>';
+  if (fb.nbAdded) return '<div class="nb-note">📓 Saved to your mistake notebook.</div>';
+  if (fb.ok === false) return '<div class="nb-note">📓 Still in your mistake notebook.</div>';
+  return '';
+}
+// Turn a notebook key back into a question, or null if its source is gone.
+function nbItem(key, all) {
+  const [type, id, line] = key.split(':');
+  if (type === 'w') {
+    const w = all.find(x => x.id === id);
+    return w ? makeQuestion(w, pickQType(w, Math.max(1, stageOf(w))), all, 1) : null;
+  }
+  if (type === 'g') { const g = (window.GRAMMAR_TRAPS || []).find(x => x.id === id); return g ? trapItem(g) : null; }
+  if (type === 's') { const sc = scenesList().find(x => x.id === id); return sc ? sceneItem(sc) : null; }
+  if (type === 'r') {
+    const rp = roleplayList().find(x => x.id === id), idx = Number(line);
+    return rp && rp.lines[idx] && rp.lines[idx].who === 'you' ? { kind: 'rpline', rp, idx, attempt: 1 } : null;
+  }
+  return null;
+}
+function startNotebook() {
+  const all = playWords();
+  const items = [];
+  for (const key of EC.notebookOrder(progress.notebook)) {
+    const it = nbItem(key, all);
+    if (it) items.push(it); else delete progress.notebook[key];
+    if (items.length >= 12) break;
+  }
+  saveProgress();
+  if (!items.length) { showToast('Your mistake notebook is empty. Nice!'); render(); return; }
+  beginSession({ title: 'Mistake notebook · 復習ノート', srs: false, pool: all, kind: 'notebook',
+    note: 'Everything you missed lands here. Get one right twice in a row and it leaves the notebook.',
+    queue: PC.shuffle(items) });
+}
+
+// ── "What do you say?" ──
+function trapItem(g) { return { kind: 'trap', g, attempt: 1, options: PC.shuffle([g.ok].concat(g.no)) }; }
+function sceneItem(sc, listen) {
+  const options = PC.shuffle([{ text: sc.ok.jp, en: sc.ok.en, correct: true, ruby: true }]
+    .concat(sc.no.map(n => ({ text: n.jp, en: n.en, correct: false, ruby: true }))));
+  return { kind: 'scene', s: sc, attempt: 1, options, listen: !!listen };
+}
+function startScenes(topic) {
+  const items = scenesList().filter(sc => !topic || sc.topic === topic);
+  if (!items.length) return;
+  const stat = id => progress.scenes[id] || { ok: 0, miss: 0 };
+  const isWeak = sc => stat(sc.id).miss > stat(sc.id).ok;
+  const weak = PC.shuffle(items.filter(isWeak));
+  const unseen = PC.shuffle(items.filter(sc => !progress.scenes[sc.id]));
+  const rest = PC.shuffle(items.filter(sc => progress.scenes[sc.id] && !isWeak(sc)));
+  const pick = weak.slice(0, 3).concat(unseen, rest, weak.slice(3)).slice(0, 8);
+  beginSession({ title: 'What do you say? · 何て言う？', srs: false, kind: 'scenes',
+    queue: PC.shuffle(pick).map(sc => sceneItem(sc)) });
+}
+function renderScene(it) {
+  const sc = it.s;
+  const hideLine = it.listen && !session.answered;
+  const prompt = `<div class="q-tag">What do you say? · ${escapeHtml(sc.topic)}</div>
+    <div class="scene-setting">${escapeHtml(sc.setting)}</div>
+    <div class="scene-line">
+      <button class="btn-speak-sm" id="btnListen" onclick="speakJa(currentItem().s.them, 0.85, this)" aria-label="Hear it">🔊</button>
+      <span>${hideLine ? '<i class="scene-hidden">Listen, then reply</i>' : renderRubies(sc.them)}</span></div>
+    ${session.answered ? `<div class="q-hint">${escapeHtml(sc.themEn)}</div>` : ''}`;
+  const after = session.answered ? renderFeedback(it) + '<button class="btn-next" id="btnNext" onclick="nextItem()">Next →</button><div style="height:16px"></div>' : '';
+  return `<div class="question-area">${prompt}</div>${after}${optionsHtml(it, o => o.correct, true)}`;
+}
+function sceneFeedback(it) {
+  const rows = it.options.map(o => `<div class="scene-opt ${o.correct ? 'right' : ''}">${o.correct ? '✓' : '✗'} ${renderRubies(o.text)}<small>${escapeHtml(o.en)}</small></div>`).join('');
+  return `<div class="fb-why">${escapeHtml(it.s.why)}</div>${rows}`;
+}
+
+// ── Role-play lines practised from the notebook ──
+function renderRpLine(it) {
+  const rp = it.rp, line = rp.lines[it.idx], prev = rp.lines[it.idx - 1];
+  const revealed = it.revealed || session.answered;
+  const ctx = prev ? `<div class="rp-line them">${renderRubies(prev.jp)}<small>${escapeHtml(prev.en)}</small></div>` : '';
+  const body = revealed
+    ? `<div class="rp-line you">${renderRubies(line.jp)}
+         <button class="btn-speak-sm" onclick="speakJa(${jsArg(line.jp)})" aria-label="Hear it">🔊</button></div>
+       ${it.heard ? `<div class="rp-heard">Heard: ${escapeHtml(it.heard)}</div>` : ''}`
+    : `<div class="rp-line you hidden">••••••</div>`;
+  const prompt = `<div class="q-tag">Role-play · ${escapeHtml(rp.title)}</div>
+    <div class="scene-setting">${escapeHtml(rp.setting)}</div>${ctx}
+    <div class="rp-cue">Say: <b>${escapeHtml(line.en)}</b></div>${body}`;
+  let controls = '';
+  if (!session.answered) {
+    controls = revealed
+      ? `<div class="rp-grade"><button class="btn-results" onclick="gradeRpLine(true)">✓ I said it</button>
+           <button class="btn-results" onclick="gradeRpLine(false)">✗ I missed it</button></div>`
+      : `<div class="rp-grade">${canRecognise() ? '<button class="btn-results" id="btnMic" onclick="micForRpLine()">🎤 Say it</button>' : ''}
+           <button class="btn-results" onclick="revealRpLine()">Show my line</button></div>`;
+  }
+  const after = session.answered ? renderFeedback(it) + '<button class="btn-next" id="btnNext" onclick="nextItem()">Next →</button><div style="height:16px"></div>' : '';
+  return `<div class="question-area">${prompt}</div>${after}${controls}`;
+}
+function rpLineFeedback(it) { return `<div class="fb-mean">${escapeHtml(it.rp.lines[it.idx].en)}</div>`; }
+function revealRpLine(heard) {
+  const it = currentItem(); if (!it || it.kind !== 'rpline') return;
+  it.revealed = true; if (heard) it.heard = heard;
+  render();
+}
+function gradeRpLine(ok) { if (session && !session.answered) settleAnswer(ok, { chosen: ok ? null : -1 }); }
+function micForRpLine() {
+  const it = currentItem(); if (!it) return;
+  listenOnce(document.getElementById('btnMic'), heard => {
+    if (heard == null) return;
+    const ok = EC.speechScore(heard, it.rp.lines[it.idx].jp) >= EC.SPEECH_OK;
+    it.revealed = true; it.heard = heard;
+    if (ok) settleAnswer(true, { heardOk: true }); else render();
+  });
+}
+
+// ── Speech recognition (where the browser has it) ──
+let recog = null;
+function canRecognise() { return !!(window.SpeechRecognition || window.webkitSpeechRecognition); }
+function stopListening() { try { if (recog) recog.abort(); } catch (e) {} recog = null; }
+// cb(text) with what was heard, or cb(null) if nothing usable.
+function listenOnce(btn, cb) {
+  const R = window.SpeechRecognition || window.webkitSpeechRecognition;
+  if (!R) { cb(null); return; }
+  stopListening();
+  if ('speechSynthesis' in window) speechSynthesis.cancel();
+  const r = new R();
+  recog = r;
+  r.lang = 'ja-JP'; r.interimResults = false; r.continuous = false; r.maxAlternatives = 3;
+  let done = false;
+  const finish = text => { if (done) return; done = true; recog = null; if (btn) btn.classList.remove('listening'); cb(text); };
+  r.onresult = e => {
+    const alts = Array.from(e.results[0] || []).map(a => a.transcript);
+    finish(alts[0] || null);
+  };
+  r.onerror = e => {
+    if (e.error === 'not-allowed' || e.error === 'service-not-allowed') showToast('The microphone is blocked here. Say it out loud, then tap "Show my line".');
+    else if (e.error === 'no-speech') showToast("I didn't catch anything. Try again, or tap \"Show my line\".");
+    finish(null);
+  };
+  r.onend = () => finish(null);
+  try { r.start(); if (btn) btn.classList.add('listening'); }
+  catch (e) { finish(null); }
+}
+
+// ── Coach ("Ask the coach why") ──
+const LS_APIKEY_SHARED = 'jp-vocab-apikey';   // same key as Flashcards and Call Assistant
+const COACH_MODEL = 'claude-opus-5-5';
+const coachCtx = {};      // id -> { item, msgs, answer, loading, error }
+let coachSeq = 0;
+
+function optionText(o) { return typeof o === 'string' ? o : (o && o.text) || ''; }
+function coachItem(it, fb) {
+  if (!it) return null;
+  const chosen = fb && typeof fb.chosen === 'number' && fb.chosen >= 0 && it.options ? optionText(it.options[fb.chosen]) : '';
+  if (it.kind === 'trap') {
+    return { kind: 'grammar fill-in-the-blank', prompt: it.g.q, promptEn: it.g.en, options: it.options,
+      correct: it.g.ok, chosen, note: it.g.why };
+  }
+  if (it.kind === 'scene') {
+    return { kind: 'choose the natural reply', setting: it.s.setting, prompt: it.s.them, promptEn: it.s.themEn,
+      options: it.options.map(optionText), correct: it.s.ok.jp, chosen, note: it.s.why };
+  }
+  if (it.kind === 'rpline') {
+    const line = it.rp.lines[it.idx], prev = it.rp.lines[it.idx - 1];
+    return { kind: 'role-play: say your line', setting: `${it.rp.setting}${prev ? ' The other person just said: ' + PC.stripRuby(prev.jp) : ''}`,
+      prompt: `What to say: ${line.en}`, correct: line.jp, heard: it.heard || '',
+      note: fb && fb.ok === false ? 'They could not produce this line.' : '' };
+  }
+  const w = it.w;
+  const desc = {
+    meaning: [`What does ${w.w} mean?`, cleanMeaning(w.m)],
+    listen: [`(Heard aloud) ${w.w}: what does it mean?`, cleanMeaning(w.m)],
+    reading: [`How is ${w.w} read?`, w.r],
+    kanji: [`Which word is read ${w.r} and means "${w.m}"?`, w.w],
+    cloze: [it.cloze ? `Fill the blank: ${it.cloze.before}＿＿${it.cloze.after} (${it.cloze.en})` : `Use ${w.w}`, w.w],
+    type: [`Type the reading of ${w.w}`, w.r],
+  }[it.qtype] || [`${w.w}`, w.m];
+  return { kind: `vocabulary (${it.qtype})`, prompt: desc[0], options: (it.options || []).map(optionText),
+    correct: desc[1], chosen: chosen || (fb && fb.typed) || '', note: `${w.w} (${w.r}) = ${w.m}` };
+}
+function coachBox(item) {
+  if (!item) return '';
+  const id = 'c' + (++coachSeq);
+  coachCtx[id] = { item, msgs: [], answer: '', loading: false, error: '' };
+  return `<div class="coach" id="coach-${id}">${coachInner(id)}</div>`;
+}
+function coachInner(id) {
+  const c = coachCtx[id];
+  if (!c) return '';
+  if (c.needKey) {
+    return `<div class="coach-key"><p>The coach is Claude. Paste your Anthropic API key once. It stays on this device, and Flashcards uses the same key.</p>
+      <input id="coachKey-${id}" type="password" placeholder="sk-ant-..." autocomplete="off">
+      <button class="btn-small" onclick="saveCoachKey('${id}')">Save and ask</button></div>`;
+  }
+  if (c.loading) return '<div class="coach-ans coach-wait">💬 Coach is thinking…</div>';
+  let html = '';
+  for (let i = 0; i < c.msgs.length; i++) {
+    const m = c.msgs[i];
+    if (m.role === 'assistant') html += `<div class="coach-ans">${coachFormat(m.content)}</div>`;
+    else if (i > 0) html += `<div class="coach-q">You: ${escapeHtml(m.shown || '')}</div>`;
+  }
+  if (c.error) html += `<div class="coach-err">${escapeHtml(c.error)} <button class="btn-link" onclick="askCoach('${id}')">Try again</button></div>`;
+  if (!c.msgs.length && !c.error) return `<button class="btn-coach" onclick="askCoach('${id}')">💬 Ask the coach why</button>`;
+  if (c.msgs.length && !c.error) {
+    html += `<div class="coach-follow"><input id="coachFollow-${id}" type="text" placeholder="Ask a follow-up…" autocomplete="off"
+      onkeydown="if(event.key==='Enter'&&!event.isComposing){event.preventDefault();askCoach('${id}', true)}">
+      <button class="btn-small" onclick="askCoach('${id}', true)">Ask</button></div>`;
+  }
+  return html;
+}
+function coachFormat(text) {
+  return escapeHtml(text).replace(/\*\*([^*]+)\*\*/g, '<b>$1</b>').replace(/\n{2,}/g, '<br><br>').replace(/\n/g, '<br>');
+}
+function coachPaint(id) { const el = document.getElementById('coach-' + id); if (el) el.innerHTML = coachInner(id); }
+function saveCoachKey(id) {
+  const el = document.getElementById('coachKey-' + id);
+  const k = el ? el.value.trim() : '';
+  if (!k) return;
+  lsSet(LS_APIKEY_SHARED, k);
+  coachCtx[id].needKey = false;
+  askCoach(id);
+}
+async function askCoach(id, followUp) {
+  const c = coachCtx[id];
+  if (!c || c.loading) return;
+  const key = lsGet(LS_APIKEY_SHARED);
+  if (!key) { c.needKey = true; coachPaint(id); return; }
+  if (followUp) {
+    const inp = document.getElementById('coachFollow-' + id);
+    const q = inp ? inp.value.trim() : '';
+    if (!q) return;
+    c.msgs.push({ role: 'user', content: q, shown: q });
+  } else if (!c.msgs.length || c.error) {
+    if (!c.msgs.length) c.msgs.push({ role: 'user', content: EC.coachPrompt(c.item).user });
+  }
+  c.loading = true; c.error = '';
+  coachPaint(id);
+  try {
+    const text = await callCoach(key, EC.COACH_SYSTEM, c.msgs.map(m => ({ role: m.role, content: m.content })));
+    c.msgs.push({ role: 'assistant', content: text });
+  } catch (e) {
+    if (followUp) c.msgs.pop();
+    c.error = e.message || 'The coach could not answer.';
+  }
+  c.loading = false;
+  coachPaint(id);
+  const inp = document.getElementById('coachFollow-' + id);
+  if (inp && followUp) inp.focus({ preventScroll: true });
+}
+async function callCoach(key, system, messages, noFallback) {
+  const headers = { 'content-type': 'application/json', 'x-api-key': key,
+    'anthropic-version': '2023-06-01', 'anthropic-dangerous-direct-browser-access': 'true' };
+  const body = { model: COACH_MODEL, max_tokens: 2000, output_config: { effort: 'low' }, system, messages };
+  if (!noFallback) { headers['anthropic-beta'] = 'server-side-fallback-2026-07-01'; body.fallbacks = 'default'; }
+  let res;
+  try { res = await fetch('https://api.anthropic.com/v1/messages', { method: 'POST', headers, body: JSON.stringify(body) }); }
+  catch (e) { throw new Error("Can't reach the coach. Check your connection."); }
+  if (!res.ok) {
+    let msg = '';
+    try { msg = (await res.json())?.error?.message || ''; } catch (e) {}
+    if (!noFallback && res.status === 400 && /fallback|beta/i.test(msg)) return callCoach(key, system, messages, true);
+    if (res.status === 401 || /api key|x-api-key|authentication/i.test(msg)) throw new Error('Your API key was refused. Update it in Flashcards → Settings.');
+    if (/credit balance|billing/i.test(msg)) throw new Error('Your Anthropic credit balance is empty. Top it up at console.anthropic.com.');
+    if (res.status === 429) throw new Error('The coach is busy. Wait a minute and try again.');
+    throw new Error(msg || `Coach error ${res.status}`);
+  }
+  const data = await res.json();
+  if (data.stop_reason === 'refusal') throw new Error('The coach could not answer that one.');
+  const text = (data.content || []).filter(b => b.type === 'text').map(b => b.text).join('\n').trim();
+  if (!text) throw new Error('The coach sent an empty answer.');
+  return text;
+}
+
+// ── Mock tests ──
+let mock = null;
+function stopMockTimer() { if (mock && mock.timer) { clearInterval(mock.timer); mock.timer = null; } }
+function buildMock(kind) {
+  const all = playWords();
+  const quiet = !canListen() || isQuiet();
+  const seen = all.filter(w => stageOf(w) > 0);
+  const vocabPool = PC.shuffle(seen.length >= 20 ? seen : all);
+  const clozePool = PC.shuffle(all.filter(w => clozeFor(w)));
+  const traps = PC.shuffle((window.GRAMMAR_TRAPS || []).slice());
+  const scenes = PC.shuffle(scenesList().slice());
+  const plan = EC.mockPlan(kind, {
+    vocab: vocabPool.length, grammar: traps.length, reading: clozePool.length,
+    listening: quiet ? 0 : Math.min(vocabPool.length, 20) + Math.floor(scenes.length / 2),
+    replies: Math.ceil(scenes.length / 2),
+  }, quiet);
+  const used = new Set();
+  const items = [];
+  const takeWord = (pool, fn) => { const w = pool.find(x => !used.has(x.id)); if (w) { used.add(w.id); return fn(w); } return null; };
+  for (let i = 0; i < plan.vocab; i++) {
+    const it = takeWord(vocabPool, w => {
+      const types = PC.hasKanji(w.w) ? ['meaning', 'reading', 'kanji'] : ['meaning'];
+      return makeQuestion(w, types[Math.floor(Math.random() * types.length)], all, 1);
+    });
+    if (it) items.push(Object.assign(it, { skill: 'vocab', topic: topicOfWord(it.w) }));
+  }
+  for (let i = 0; i < plan.grammar && i < traps.length; i++) items.push(Object.assign(trapItem(traps[i]), { skill: 'grammar', topic: 'Grammar: ' + traps[i].tag }));
+  for (let i = 0; i < plan.reading; i++) {
+    const it = takeWord(clozePool, w => makeQuestion(w, 'cloze', all, 1));
+    if (it) items.push(Object.assign(it, { skill: 'reading', topic: topicOfWord(it.w) }));
+  }
+  let si = 0;
+  for (let i = 0; i < plan.listening; i++) {
+    let it = null;
+    if (i % 2 === 1 && si < scenes.length) { const sc = scenes[si++]; it = Object.assign(sceneItem(sc, true), { topic: sc.topic }); }
+    else { it = takeWord(vocabPool, w => makeQuestion(w, 'listen', all, 1)); if (it) it.topic = topicOfWord(it.w); }
+    if (it) items.push(Object.assign(it, { skill: 'listening' }));
+  }
+  for (let i = 0; i < plan.replies && si < scenes.length; i++) {
+    const sc = scenes[si++];
+    items.push(Object.assign(sceneItem(sc), { skill: 'replies', topic: sc.topic }));
+  }
+  return items;
+}
+function startMock(kind) {
+  if (playWords().length < 4) { showToast('Add at least 4 words first'); return; }
+  stopMockTimer();
+  const spec = EC.MOCKS[kind];
+  const items = buildMock(kind);
+  mock = { kind, spec, items, idx: 0, answers: items.map(() => null), startAt: Date.now(),
+           endAt: Date.now() + spec.minutes * 60000, timer: null, done: false };
+  mock.timer = setInterval(tickMock, 1000);
+  state.screen = 'mock';
+  render();
+  window.scrollTo(0, 0);
+}
+function tickMock() {
+  if (!mock || mock.done) return;
+  const left = mock.endAt - Date.now();
+  const el = document.getElementById('mockClock');
+  if (el) { el.textContent = EC.clock(left); el.classList.toggle('low', left < 60000); }
+  if (left <= 0) { showToast("⏰ Time's up"); finishMock(); }
+}
+function mockSkillName(k) { const s = EC.SKILLS.find(x => x.key === k); return s ? `${s.en} · ${s.jp}` : k; }
+function mockPromptHtml(it) {
+  if (it.kind === 'trap') {
+    const parts = it.g.q.split(/＿+/);
+    return `<div class="cloze-line">${renderRubies(parts[0])}<span class="cloze-blank">？</span>${renderRubies(parts[1] || '')}</div>
+      <div class="q-hint">${escapeHtml(it.g.en)}</div>`;
+  }
+  if (it.kind === 'scene') {
+    return `<div class="scene-setting">${escapeHtml(it.s.setting)}</div>
+      <div class="scene-line"><button class="btn-speak-sm" id="btnListen" onclick="speakJa(${jsArg(it.s.them)}, 0.85, this)" aria-label="Hear it">🔊</button>
+      <span>${it.listen ? '<i class="scene-hidden">Listen, then reply</i>' : renderRubies(it.s.them)}</span></div>`;
+  }
+  const w = it.w;
+  switch (it.qtype) {
+    case 'meaning': return `<div class="q-tag">What does it mean?</div><div class="q-kanji">${escapeHtml(w.w)}</div>`;
+    case 'reading': return `<div class="q-tag">How is it read?</div><div class="q-kanji">${escapeHtml(w.w)}</div>`;
+    case 'kanji': return `<div class="q-tag">Which word is it?</div><div class="q-reading">${escapeHtml(w.r)}</div><div class="q-meaning">${escapeHtml(w.m)}</div>`;
+    case 'listen': return `<div class="q-tag">Listen · what does it mean?</div><div class="listen-row">
+        <button class="btn-listen" id="btnListen" onclick="speakJa(${jsArg(w.w)}, 0.85, this)" aria-label="Play the word">🔊</button>
+        <button class="btn-slow" onclick="speakJa(${jsArg(w.w)}, 0.55, document.getElementById('btnListen'))" aria-label="Play slowly">🐢</button></div>`;
+    case 'cloze': return `<div class="q-tag">Fill the blank${it.cloze.partial ? ' · the word is conjugated' : ''}</div>
+        <div class="cloze-line">${renderRubies(it.cloze.before)}<span class="cloze-blank">？</span>${renderRubies(it.cloze.after)}</div>
+        <div class="q-hint">${escapeHtml(it.cloze.en)}</div>`;
+  }
+  return '';
+}
+function renderMock() {
+  const it = mock.items[mock.idx];
+  if (!it) return '';
+  const n = mock.items.length;
+  const pct = Math.round((mock.idx / n) * 100);
+  const keys = ['A', 'B', 'C', 'D'];
+  const isJp = it.kind !== 'q' || it.field !== 'm';
+  const opts = it.options.map((o, i) => {
+    const text = optionText(o);
+    const label = (o && o.ruby) ? renderRubies(text) : isJp ? escapeHtml(text)
+      : `<span style="font-family:'Crimson Pro',Georgia,serif;font-size:16px">${escapeHtml(text)}</span>`;
+    return `<li><button class="btn-option" onclick="mockAnswer(${i})"><span class="option-key">${keys[i]}</span><span class="option-text"><span>${label}</span></span></button></li>`;
+  }).join('');
+  return `<div class="play-card card">
+    <div class="card-header">
+      <span class="card-drill-name"><button class="btn-link" style="padding:0 8px 0 0;min-height:0;text-decoration:none" onclick="quitMock()" aria-label="Stop">✕</button>${escapeHtml(mock.spec.en)} · ${escapeHtml(mock.spec.jp)}</span>
+      <span class="mock-clock" id="mockClock">${EC.clock(mock.endAt - Date.now())}</span>
+      <span class="card-progress-text">${mock.idx + 1} / ${n}</span></div>
+    <div class="progress-bar-wrap"><div class="progress-bar-fill" style="width:${pct}%"></div></div>
+    <div class="question-area"><div class="mock-section">${escapeHtml(mockSkillName(it.skill))}</div>${mockPromptHtml(it)}</div>
+    <ul class="options-list">${opts}</ul>
+    <div class="mock-skip"><button class="btn-link" onclick="mockAnswer(-1)">Skip</button></div>
+  </div>`;
+}
+function afterMockRender() {
+  const it = mock && mock.items[mock.idx];
+  if (!it || isQuiet()) return;
+  if (it.kind === 'q' && it.qtype === 'listen') speakJa(it.w.w, 0.85, document.getElementById('btnListen'));
+  if (it.kind === 'scene' && it.listen) speakJa(it.s.them, 0.85, document.getElementById('btnListen'));
+}
+function mockAnswer(i) {
+  if (!mock || mock.done) return;
+  const it = mock.items[mock.idx];
+  let ok = false;
+  if (i >= 0) ok = it.kind === 'trap' ? it.options[i] === it.g.ok : !!it.options[i].correct;
+  mock.answers[mock.idx] = { chosen: i, ok };
+  if (i >= 0) Sfx.tap();
+  mock.idx++;
+  if (mock.idx >= mock.items.length) { finishMock(); return; }
+  render();
+  window.scrollTo(0, 0);
+}
+function quitMock() { stopMockTimer(); mock = null; goHub(); }
+function finishMock() {
+  if (!mock || mock.done) return;
+  stopMockTimer();
+  mock.done = true;
+  if ('speechSynthesis' in window) speechSynthesis.cancel();
+  const rows = mock.items.map((it, i) => {
+    const a = mock.answers[i];
+    return { skill: it.skill, topic: it.topic || 'Other', ok: !!(a && a.ok), unanswered: !a || a.chosen < 0 };
+  });
+  mock.result = EC.scoreMock(rows);
+  mock.usedMs = Math.min(Date.now(), mock.endAt) - mock.startAt;
+  // Every miss goes to the notebook; right answers count toward clearing.
+  mock.items.forEach((it, i) => {
+    if (it.kind === 'scene') {
+      const st = progress.scenes[it.s.id] || { ok: 0, miss: 0 };
+      if (rows[i].ok) st.ok++; else st.miss++;
+      progress.scenes[it.s.id] = st;
+    }
+    notebookRecord(nbKey(it), rows[i].ok);
+  });
+  const r = mock.result;
+  progress.mocks = (progress.mocks || []).concat({ at: Date.now(), kind: mock.kind, pct: r.pct, ok: r.ok, n: r.n,
+    skills: Object.fromEntries(r.skills.map(s => [s.key, s.pct])) }).slice(-30);
+  mock.xp = r.ok * 3 + (r.pass ? 20 : 0);
+  const ev = addXp(mock.xp);
+  progress.sessions = (progress.sessions || 0) + 1;
+  saveProgress();
+  lastStreakResult = recordActivity();
+  renderStreakChip();
+  (r.pass ? Sfx.level : Sfx.tap)();
+  announceXpEvents(ev);
+  state.screen = 'mock-results';
+  render();
+  window.scrollTo(0, 0);
+}
+const SKILL_DRILL = {
+  vocab: ['startDaily()', 'Daily session'], reading: ['startDaily()', 'Daily session'],
+  grammar: ['startTraps()', 'Grammar traps'], listening: ["startArcade('listen')", 'Listening'],
+  replies: ['startScenes()', 'What do you say?'],
+};
+function mockReviewRow(it, a) {
+  const chosen = a && a.chosen >= 0 ? optionText(it.options[a.chosen]) : '';
+  const right = it.kind === 'trap' ? it.g.ok : optionText(it.options.find(o => o.correct));
+  const isRuby = it.kind === 'scene';
+  const show = t => isRuby ? renderRubies(t) : escapeHtml(t);
+  let q, why = '';
+  if (it.kind === 'trap') { q = renderRubies(it.g.q); why = it.g.why; }
+  else if (it.kind === 'scene') { q = `${escapeHtml(it.s.setting)}<br>${renderRubies(it.s.them)} <small>(${escapeHtml(it.s.themEn)})</small>`; why = it.s.why; }
+  else {
+    q = it.qtype === 'cloze' ? `${renderRubies(it.cloze.before)}＿＿${renderRubies(it.cloze.after)}` : escapeHtml(it.w.w);
+    why = `${it.w.w}（${it.w.r}）${it.w.m}`;
+  }
+  const fb = { ok: false, chosen: a ? a.chosen : -1 };
+  return `<div class="review-row">
+    <div class="review-q"><span class="review-skill">${escapeHtml(mockSkillName(it.skill))}</span>${q}</div>
+    <div class="review-a no">✗ ${chosen ? show(chosen) : '<i>No answer</i>'}</div>
+    <div class="review-a ok">✓ ${show(right)}</div>
+    <div class="fb-why">${escapeHtml(why)}</div>
+    ${coachBox(Object.assign(coachItem(it, fb), a ? {} : { unanswered: true }))}
+  </div>`;
+}
+function renderMockResults() {
+  const m = mock, r = m.result;
+  const bar = x => `<div class="mbar"><div style="width:${x.pct}%" class="${x.pct >= EC.PASS_PCT ? 'ok' : 'no'}"></div></div>`;
+  const skills = r.skills.map(s => `<div class="mrow"><span>${escapeHtml(s.en)} <small>${escapeHtml(s.jp)}</small></span>${bar(s)}<b>${s.ok}/${s.n}</b></div>`).join('');
+  const topics = r.topics.slice(0, 8).map(t => `<div class="mrow"><span>${escapeHtml(t.topic)}</span>${bar(t)}<b>${t.ok}/${t.n}</b></div>`).join('');
+  const misses = m.items.map((it, i) => m.answers[i] && m.answers[i].ok ? '' : mockReviewRow(it, m.answers[i])).join('');
+  const prev = (progress.mocks || []).filter(x => x.kind === m.kind).slice(-6, -1);
+  const trend = prev.length ? `<p class="res-note">Earlier ${escapeHtml(m.spec.en.toLowerCase())}s: ${prev.map(x => x.pct + '%').join(' · ')}</p>` : '';
+  const focus = r.weakest && SKILL_DRILL[r.weakest.key]
+    ? `<button class="btn-results" onclick="${SKILL_DRILL[r.weakest.key][0]}">Practise ${escapeHtml(r.weakest.en.toLowerCase())}: ${escapeHtml(SKILL_DRILL[r.weakest.key][1])}</button>` : '';
+  const nb = notebookCount();
+  return `<div class="results-card mock-results">
+    <p class="results-label">${escapeHtml(m.spec.en)} · ${escapeHtml(m.spec.jp)}</p>
+    <div class="res-xp">${r.pct}<small>%</small></div>
+    <p class="mock-verdict ${r.pass ? 'ok' : 'no'}">${r.pass ? '合格 Pass' : '不合格 Not yet'} · pass line ${EC.PASS_PCT}%</p>
+    <div class="res-stats"><div><b>${r.ok}/${r.n}</b>correct</div><div><b>${EC.clock(m.usedMs)}</b>time used</div><div><b>+${m.xp}</b>XP</div></div>
+    ${trend}
+    <h3 class="hub-h">By skill</h3><div class="mtable">${skills}</div>
+    <h3 class="hub-h">By topic · weakest first</h3><div class="mtable">${topics}</div>
+    ${r.weakest ? `<p class="res-note">Weakest skill: <b>${escapeHtml(r.weakest.en)}</b> (${r.weakest.pct}%).</p>` : ''}
+    <div class="results-btns" style="margin-top:14px">
+      ${focus}
+      ${nb ? `<button class="btn-results" onclick="startNotebook()">📓 Mistake notebook (${nb})</button>` : ''}
+      <button class="btn-results" onclick="startMock(${jsArg(m.kind)})">New ${escapeHtml(m.spec.en.toLowerCase())}</button>
+      <button class="btn-results" onclick="goHub()">Back to the dojo</button>
+    </div>
+    ${misses ? `<h3 class="hub-h">Review your misses</h3>${misses}` : '<p class="res-note">Full marks. 満点！</p>'}
+  </div>`;
+}
+
+// ── Role-play ──
+let rpState = null;
+function openRoleplays() { stopListening(); state.screen = 'rp-list'; render(); window.scrollTo(0, 0); }
+function renderRpList() {
+  const cards = roleplayList().map(r => {
+    const st = progress.roleplays[r.id];
+    const n = r.lines.filter(l => l.who === 'you').length;
+    return `<button class="rp-card" onclick="startRoleplay(${jsArg(r.id)})">
+      <span class="rp-title">${escapeHtml(r.titleJp || '')} <b>${escapeHtml(r.title)}</b></span>
+      <span class="rp-meta">${escapeHtml(r.topic)} · ${n} lines to say${st ? ` · best ${st.best}/${n}` : ''}</span></button>`;
+  }).join('');
+  return `<div class="hub">
+    <div class="card-header"><span class="card-drill-name"><button class="btn-link" style="padding:0 8px 0 0;min-height:0;text-decoration:none" onclick="goHub()" aria-label="Back">✕</button>Role-play · ロールプレイ</span></div>
+    <p class="q-hint" style="margin:12px 0 16px">Your lines stay hidden. Read the English cue, say the Japanese out loud${canRecognise() ? ' (tap 🎤 so I can listen)' : ''}, then check yourself. Lines you miss go to your mistake notebook.</p>
+    ${cards}</div>`;
+}
+function startRoleplay(id) {
+  const r = roleplayList().find(x => x.id === id);
+  if (!r) return;
+  rpState = { r, idx: 0, revealed: false, heard: '', results: {}, xp: 0 };
+  advanceRp();
+  state.screen = 'rp';
+  render();
+  window.scrollTo(0, 0);
+}
+// Move past the other person's lines to the next line you have to say.
+function advanceRp() {
+  const lines = rpState.r.lines;
+  while (rpState.idx < lines.length && lines[rpState.idx].who === 'them') rpState.idx++;
+  rpState.revealed = false; rpState.heard = ''; rpState.spokenUpTo = rpState.spokenUpTo || 0;
+}
+function renderRp() {
+  const { r, idx } = rpState;
+  const done = idx >= r.lines.length;
+  const youN = r.lines.filter(l => l.who === 'you').length;
+  const said = Object.values(rpState.results).filter(Boolean).length;
+  const shown = r.lines.slice(0, done ? r.lines.length : idx).map((l, i) => {
+    const mark = l.who === 'you' ? (rpState.results[i] ? '<span class="rp-mark ok">✓</span>' : '<span class="rp-mark no">✗</span>') : '';
+    return `<div class="rp-line ${l.who}">${mark}${renderRubies(l.jp)}
+      <button class="btn-speak-sm" onclick="speakJa(${jsArg(l.jp)})" aria-label="Hear it">🔊</button><small>${escapeHtml(l.en)}</small></div>`;
+  }).join('');
+  let current = '';
+  if (!done) {
+    const line = r.lines[idx];
+    current = `<div class="rp-now">
+      <div class="rp-cue">Your turn. Say: <b>${escapeHtml(line.en)}</b></div>
+      ${rpState.revealed
+        ? `<div class="rp-line you">${renderRubies(line.jp)} <button class="btn-speak-sm" onclick="speakJa(${jsArg(line.jp)})" aria-label="Hear it">🔊</button></div>
+           ${rpState.heard ? `<div class="rp-heard">Heard: ${escapeHtml(rpState.heard)}${rpState.match ? ' · sounds right ✓' : ' · not quite'}</div>` : ''}
+           <div class="rp-grade"><button class="btn-results ${rpState.heard && rpState.match ? 'suggest' : ''}" onclick="gradeRp(true)">✓ I said it</button>
+             <button class="btn-results ${rpState.heard && !rpState.match ? 'suggest' : ''}" onclick="gradeRp(false)">✗ I missed it</button></div>
+           ${coachBox(coachItem({ kind: 'rpline', rp: r, idx, heard: rpState.heard }, { ok: rpState.match }))}`
+        : `<div class="rp-line you hidden">••••••</div>
+           <div class="rp-grade">${canRecognise() ? '<button class="btn-results" id="btnMic" onclick="micForRp()">🎤 Say it</button>' : ''}
+             <button class="btn-results" onclick="revealRp()">Show my line</button></div>`}
+    </div>`;
+  } else {
+    current = `<div class="results-card" style="padding-top:8px">
+      <div class="res-xp">${said}<small>/ ${youN}</small></div><p class="res-note">lines said · +${rpState.xp} XP</p>
+      ${said < youN ? '<p class="res-note">📓 The lines you missed are in your mistake notebook.</p>' : '<p class="res-note">完璧！ Every line.</p>'}
+      <div class="results-btns" style="margin-top:14px">
+        <button class="btn-results" onclick="startRoleplay(${jsArg(r.id)})">Again</button>
+        <button class="btn-results" onclick="openRoleplays()">Other role-plays</button>
+        <button class="btn-results" onclick="goHub()">Back to the dojo</button></div></div>`;
+  }
+  return `<div class="play-card card rp-card-play">
+    <div class="card-header"><span class="card-drill-name"><button class="btn-link" style="padding:0 8px 0 0;min-height:0;text-decoration:none" onclick="openRoleplays()" aria-label="Back">✕</button>${escapeHtml(r.title)}</span>
+      <span class="card-progress-text">${Math.min(Object.keys(rpState.results).length + (done ? 0 : 1), youN)} / ${youN}</span></div>
+    <div class="question-area" style="text-align:left">
+      <div class="scene-setting">${escapeHtml(r.setting)}</div>
+      ${shown}${current}</div></div>`;
+}
+function afterRpRender() {
+  // Read out the other person's lines that have just appeared, once.
+  if (!rpState || isQuiet() || !progress.sound) return;
+  const upTo = Math.min(rpState.idx, rpState.r.lines.length);
+  const fresh = rpState.r.lines.slice(rpState.spokenUpTo || 0, upTo).filter(l => l.who === 'them');
+  rpState.spokenUpTo = upTo;
+  if (fresh.length) speakJa(fresh[fresh.length - 1].jp, 0.85);
+}
+function revealRp() { rpState.revealed = true; render(); }
+function micForRp() {
+  listenOnce(document.getElementById('btnMic'), heard => {
+    if (heard == null || !rpState) return;
+    rpState.heard = heard;
+    rpState.match = EC.speechScore(heard, rpState.r.lines[rpState.idx].jp) >= EC.SPEECH_OK;
+    rpState.revealed = true;
+    (rpState.match ? Sfx.correct : Sfx.wrong)(1);
+    render();
+  });
+}
+function gradeRp(ok) {
+  const { r, idx } = rpState;
+  rpState.results[idx] = ok;
+  notebookRecord(`r:${r.id}:${idx}`, ok);
+  if (ok) { rpState.xp += 8; announceXpEvents(addXp(8)); Sfx.correct(1); } else Sfx.wrong();
+  rpState.idx++;
+  rpState.match = false;
+  advanceRp();
+  if (rpState.idx >= r.lines.length) {
+    const youN = r.lines.filter(l => l.who === 'you').length;
+    const said = Object.values(rpState.results).filter(Boolean).length;
+    const st = progress.roleplays[r.id] || { best: 0, plays: 0 };
+    st.best = Math.max(st.best, said); st.plays++;
+    progress.roleplays[r.id] = st;
+    progress.sessions = (progress.sessions || 0) + 1;
+    lastStreakResult = recordActivity();
+    renderStreakChip();
+    if (said === youN) Sfx.level();
+  }
+  saveProgress();
+  render();
+}
+
+// ── Hub section ──
+function renderExamHub(words) {
+  const last = k => { const m = (progress.mocks || []).filter(x => x.kind === k).slice(-1)[0]; return m ? ` · last ${m.pct}%` : ''; };
+  const nb = notebookCount();
+  const enough = words.length >= 4;
+  return `<h3 class="hub-h">Exam prep · 試験対策</h3>
+    <div class="arcade-grid">
+      <button class="arcade-btn" onclick="startMock('mini')" ${enough ? '' : 'disabled'}><span class="arcade-icon">⏱️</span>
+        <span class="arcade-name">Mini mock</span><span class="arcade-desc">${EC.MOCKS.mini.minutes} min · 12 questions${last('mini')}</span></button>
+      <button class="arcade-btn" onclick="startMock('full')" ${enough ? '' : 'disabled'}><span class="arcade-icon">📝</span>
+        <span class="arcade-name">Full mock</span><span class="arcade-desc">${EC.MOCKS.full.minutes} min · 40 questions${last('full')}</span></button>
+      <button class="arcade-btn" onclick="startNotebook()" ${nb ? '' : 'disabled'}><span class="arcade-icon">📓</span>
+        <span class="arcade-name">Mistake notebook</span><span class="arcade-desc">${nb ? `${nb} to clear · 2 right in a row` : 'Empty. Misses land here'}</span></button>
+      <button class="arcade-btn" onclick="startScenes()"><span class="arcade-icon">💬</span>
+        <span class="arcade-name">What do you say?</span><span class="arcade-desc">Pick the right reply in a real scene</span></button>
+      <button class="arcade-btn" onclick="openRoleplays()" style="grid-column:1/-1"><span class="arcade-icon">🎭</span>
+        <span class="arcade-name">Role-play</span><span class="arcade-desc">Konbini, izakaya, clinic and more. Your lines stay hidden until you say them</span></button>
+    </div>`;
+}
 
 // ═══════════════════════════════════════════════════════════════
 //  INIT
