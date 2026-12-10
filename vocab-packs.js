@@ -826,6 +826,14 @@
           ex: [
             { jp: '「[青空|あおぞら]」は[連濁|れんだく]の[例|れい]だ。', en: '「青空」 is an example of rendaku.' },
             { jp: '[連濁|れんだく]で「そら」が「ぞら」になる。', en: 'Through rendaku, そら becomes ぞら.' } ] },
+        { id: 'pk_notes_17', w: '自然', r: 'しぜん', pos: 'n.', m: 'nature; natural (自然な = natural, 不自然 = unnatural, awkward; 自然に = naturally, on its own)',
+          ex: [
+            { jp: '[日本語|にほんご]を[自然|しぜん]に[話|はな]せるようになりたい。', en: 'I want to be able to speak Japanese naturally.' },
+            { jp: '[田舎|いなか]は[自然|しぜん]が[多|おお]くて[気持|きも]ちいい。', en: "The countryside has lots of nature and feels great." } ] },
+        { id: 'pk_notes_18', w: 'おいくつですか', r: 'おいくつですか', pos: 'expr.', m: 'How old are you? (polite, for adults). 何歳ですか is plainer: fine for kids, can sound blunt to an adult',
+          ex: [
+            { jp: '[失礼|しつれい]ですが、おいくつですか。', en: 'If you don\'t mind my asking, how old are you?' },
+            { jp: 'お[子|こ]さんはおいくつですか。', en: 'How old is your child?' } ] },
       ],
     },
   ];
