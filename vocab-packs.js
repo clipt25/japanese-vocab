@@ -834,6 +834,10 @@
           ex: [
             { jp: '[失礼|しつれい]ですが、おいくつですか。', en: 'If you don\'t mind my asking, how old are you?' },
             { jp: 'お[子|こ]さんはおいくつですか。', en: 'How old is your child?' } ] },
+        { id: 'pk_notes_19', w: '初心者', r: 'しょしんしゃ', pos: 'n.', m: 'beginner, novice (初心者マーク = the green-and-yellow new-driver sticker)',
+          ex: [
+            { jp: '[日本語|にほんご]はまだ[初心者|しょしんしゃ]です。', en: "I'm still a beginner at Japanese." },
+            { jp: 'このクラスは[初心者|しょしんしゃ]でも[大丈夫|だいじょうぶ]ですか。', en: 'Is this class okay for beginners?' } ] },
       ],
     },
   ];
