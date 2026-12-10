@@ -643,6 +643,119 @@
       ],
     },
     {
+      id: 'aonohako',
+      title: 'アオのハコ',
+      artist: 'Blue Box (anime)',
+      source: 'アオのハコ',
+      createdAt: Date.UTC(2026, 10, 22, 16, 0, 0),
+      words: [
+        { id: 'pk_ao_01', w: '付き合う', r: 'つきあう', pos: 'v.', m: 'to go out with, to date; to keep someone company (付き合って = go out with me)',
+          ex: [
+            { jp: '[二人|ふたり]は[去年|きょねん]から[付|つ]き[合|あ]っている。', en: 'The two of them have been going out since last year.' },
+            { jp: '[買|か]い[物|もの]に[付|つ]き[合|あ]ってくれる？', en: 'Will you come shopping with me?' } ] },
+        { id: 'pk_ao_02', w: 'ってこと', r: 'ってこと', pos: 'expr.', m: '"so you mean…?", "it means that…". Casual という こと, often as a question',
+          ex: [
+            { jp: 'つまり、[明日|あした]は[来|こ]ないってこと？', en: "So you mean you're not coming tomorrow?" },
+            { jp: '[付|つ]き[合|あ]うってことでいいんだよね？', en: "So that means we're going out, right?" } ] },
+        { id: 'pk_ao_03', w: 'のことが好き', r: 'のことがすき', pos: 'expr.', m: 'to like (someone). のこと = "about you", everything about the person; softer than just ～が好き',
+          ex: [
+            { jp: 'ずっと[前|まえ]から[君|きみ]のことが[好|す]きだった。', en: "I've liked you for a long time." },
+            { jp: '[彼|かれ]のことが[好|す]きなの？', en: 'Do you like him?' } ] },
+        { id: 'pk_ao_04', w: 'ふわふわ', r: 'ふわふわ', pos: 'adv.', m: 'fluffy, soft; (feeling) floaty, dreamy, on cloud nine (ふわふわする)',
+          ex: [
+            { jp: 'このパンケーキはふわふわだ。', en: 'This pancake is so fluffy.' },
+            { jp: '[告白|こくはく]されて、[一日中|いちにちじゅう]ふわふわしていた。', en: 'After being confessed to, I was floating all day.' } ] },
+        { id: 'pk_ao_05', w: '恋をする', r: 'こいをする', pos: 'expr.', m: 'to fall in love, to be in love',
+          ex: [
+            { jp: '[高校生|こうこうせい]のとき、[初|はじ]めて[恋|こい]をした。', en: 'I fell in love for the first time in high school.' },
+            { jp: '[恋|こい]をすると、[毎日|まいにち]が[楽|たの]しくなる。', en: 'When you fall in love, every day becomes fun.' } ] },
+        { id: 'pk_ao_06', w: 'うまくいく', r: 'うまくいく', pos: 'expr.', m: 'to go well, to work out (うまくいった = it worked out)',
+          ex: [
+            { jp: '[心配|しんぱい]しないで。きっとうまくいくよ。', en: "Don't worry. I'm sure it'll work out." },
+            { jp: '[試合|しあい]はうまくいった？', en: 'Did the match go well?' } ] },
+        { id: 'pk_ao_07', w: '平均', r: 'へいきん', pos: 'n.', m: 'average (平均点 = average score)',
+          ex: [
+            { jp: '[今回|こんかい]のテストは[平均|へいきん]より[上|うえ]だった。', en: 'I was above average on this test.' },
+            { jp: '[一日|いちにち][平均|へいきん][二時間|にじかん][練習|れんしゅう]している。', en: 'I practice two hours a day on average.' } ] },
+        { id: 'pk_ao_08', w: '秘密にする', r: 'ひみつにする', pos: 'expr.', m: 'to keep (something) secret (秘密 = a secret)',
+          ex: [
+            { jp: 'このことは[秘密|ひみつ]にするって[約束|やくそく]して。', en: 'Promise you\'ll keep this a secret.' },
+            { jp: '[二人|ふたり]は[付|つ]き[合|あ]っていることを[秘密|ひみつ]にしている。', en: "They're keeping it secret that they're dating." } ] },
+        { id: 'pk_ao_09', w: '内緒', r: 'ないしょ', pos: 'n.', m: 'secret, between us (casual, spoken; 内緒にしてね = keep it between us)',
+          ex: [
+            { jp: 'お[母|かあ]さんには[内緒|ないしょ]だよ。', en: "Don't tell Mom, it's a secret." },
+            { jp: 'それは[内緒|ないしょ]。', en: "That's a secret." } ] },
+        { id: 'pk_ao_10', w: '握手', r: 'あくしゅ', pos: 'n.', m: 'handshake (握手する = to shake hands)',
+          ex: [
+            { jp: '[試合|しあい]の[後|あと]、[相手|あいて]と[握手|あくしゅ]した。', en: 'After the match, I shook hands with my opponent.' },
+            { jp: '[握手|あくしゅ]してもいいですか。', en: 'May I shake your hand?' } ] },
+        { id: 'pk_ao_11', w: '出ていく', r: 'でていく', pos: 'v.', m: 'to go out, to leave (a room or home). Casual past 出てった = 出ていった',
+          ex: [
+            { jp: '[彼|かれ]は[何|なに]も[言|い]わずに[部屋|へや]を[出|で]ていった。', en: 'He left the room without saying anything.' },
+            { jp: '[姉|あね]はもう[家|いえ]を[出|で]てった。', en: 'My older sister already left home.' } ] },
+        { id: 'pk_ao_12', w: 'てしまう', r: 'てしまう', pos: 'expr.', m: '~ completely, or ~ by accident / with regret. Casual ちゃう (でしまう → じゃう): 言っちゃった = I went and said it',
+          ex: [
+            { jp: '[夜|よる]になると、つい[食|た]べてしまう。', en: 'At night I end up eating without meaning to.' },
+            { jp: 'ごめん、[全部|ぜんぶ][飲|の]んじゃった。', en: 'Sorry, I drank it all.' } ] },
+        { id: 'pk_ao_13', w: '今度から', r: 'こんどから', pos: 'expr.', m: 'from now on, starting next time',
+          ex: [
+            { jp: '[今度|こんど]から[気|き]をつけます。', en: "I'll be careful from now on." },
+            { jp: '[今度|こんど]から[遅|おく]れるときは[連絡|れんらく]してね。', en: "From now on, let me know when you'll be late." } ] },
+        { id: 'pk_ao_14', w: '今回', r: 'こんかい', pos: 'n.', m: 'this time, this occasion (the one happening now or just done)',
+          ex: [
+            { jp: '[今回|こんかい]は[許|ゆる]してあげる。', en: "I'll let it go this time." },
+            { jp: '[今回|こんかい]の[旅行|りょこう]はとても[楽|たの]しかった。', en: 'This trip was really fun.' } ] },
+        { id: 'pk_ao_15', w: '今度', r: 'こんど', pos: 'n.', m: 'next time, sometime soon (casual, vague); can also mean "this time". 今度ね = some other time',
+          ex: [
+            { jp: '[今度|こんど]、[一緒|いっしょ]にご[飯|はん][行|い]こうよ。', en: "Let's go eat together sometime." },
+            { jp: 'また[今度|こんど]ね。', en: 'Some other time, then.' } ] },
+        { id: 'pk_ao_16', w: '次', r: 'つぎ', pos: 'n.', m: 'next (in order: the next one, next time). 次は = next time / next up',
+          ex: [
+            { jp: '[次|つぎ]は[絶対|ぜったい]に[勝|か]つ。', en: "Next time I'll win for sure." },
+            { jp: '[次|つぎ]の[駅|えき]で[降|お]りよう。', en: "Let's get off at the next station." } ] },
+        { id: 'pk_ao_17', w: '次回', r: 'じかい', pos: 'n.', m: 'next time, next session (formal or scheduled: classes, episodes, meetings)',
+          ex: [
+            { jp: '[次回|じかい]の[授業|じゅぎょう]は[月曜日|げつようび]です。', en: 'The next class is on Monday.' },
+            { jp: '[続|つづ]きは[次回|じかい]にしましょう。', en: "Let's continue next time." } ] },
+        { id: 'pk_ao_18', w: '前回', r: 'ぜんかい', pos: 'n.', m: 'last time, the previous session (opposite of 次回)',
+          ex: [
+            { jp: '[前回|ぜんかい]の[試合|しあい]では[負|ま]けた。', en: 'I lost in the last match.' },
+            { jp: '[前回|ぜんかい]より[上手|じょうず]になったね。', en: "You've gotten better than last time." } ] },
+        { id: 'pk_ao_19', w: '意地悪', r: 'いじわる', pos: 'na-adj.', m: 'mean, nasty, teasing (意地悪しないで = stop being mean)',
+          ex: [
+            { jp: 'そんな[意地悪|いじわる]なこと[言|い]わないで。', en: "Don't say such mean things." },
+            { jp: '[兄|あに]はいつも[意地悪|いじわる]をする。', en: 'My older brother is always mean to me.' } ] },
+        { id: 'pk_ao_20', w: '笑う', r: 'わらう', pos: 'v.', m: 'to laugh, to smile (笑わないで = don\'t laugh)',
+          ex: [
+            { jp: '[彼女|かのじょ]はいつも[笑|わら]っている。', en: 'She is always smiling.' },
+            { jp: '[変|へん]な[顔|かお]を[見|み]て[笑|わら]ってしまった。', en: 'I saw a funny face and burst out laughing.' } ] },
+        { id: 'pk_ao_21', w: '寝る', r: 'ねる', pos: 'v.', m: 'to sleep, to go to bed (寝てもいい = is it okay to sleep?)',
+          ex: [
+            { jp: '[昨日|きのう]は[早|はや]く[寝|ね]た。', en: 'I went to bed early yesterday.' },
+            { jp: '[毎晩|まいばん][十一時|じゅういちじ]に[寝|ね]る。', en: 'I go to bed at eleven every night.' } ] },
+        { id: 'pk_ao_22', w: 'てもいい', r: 'てもいい', pos: 'expr.', m: 'it\'s okay to ~, may I ~? (て-form + もいい; でもいい after ん/ぐ/ぶ/む verbs)',
+          ex: [
+            { jp: '[疲|つか]れたなら、[先|さき]に[寝|ね]てもいいよ。', en: "If you're tired, it's fine to go to bed first." },
+            { jp: 'ここに[座|すわ]ってもいい？', en: 'Can I sit here?' } ] },
+        { id: 'pk_ao_23', w: '緊張する', r: 'きんちょうする', pos: 'v.', m: 'to be nervous, to feel tense (緊張 = nervousness)',
+          ex: [
+            { jp: '[試合|しあい]の[前|まえ]はいつも[緊張|きんちょう]する。', en: 'I always get nervous before a match.' },
+            { jp: '[好|す]きな[人|ひと]と[話|はな]すと[緊張|きんちょう]する。', en: 'I get nervous when I talk to someone I like.' } ] },
+        { id: 'pk_ao_24', w: 'なら', r: 'なら', pos: 'expr.', m: 'if (that\'s the case), if you\'re going to ~. Picks up a situation and gives advice: 緊張するなら = if you get nervous, then…',
+          ex: [
+            { jp: '[緊張|きんちょう]するなら、[深呼吸|しんこきゅう]してみて。', en: 'If you get nervous, try taking a deep breath.' },
+            { jp: 'コンビニに[行|い]くなら、[水|みず][買|か]ってきて。', en: "If you're going to the convenience store, get me some water." } ] },
+        { id: 'pk_ao_25', w: 'もしかして', r: 'もしかして', pos: 'adv.', m: '"could it be…?", "by any chance…?". Opens a guess, usually a question. ～って、もしかして…？ = is that maybe…?',
+          ex: [
+            { jp: 'もしかして、[田中|たなか]さんですか。', en: 'Excuse me, are you Mr. Tanaka by any chance?' },
+            { jp: 'あの[人|ひと]って、もしかして[先輩|せんぱい]の[弟|おとうと]？', en: "That guy, could he be your senpai's little brother?" } ] },
+        { id: 'pk_ao_26', w: 'かもしれない', r: 'かもしれない', pos: 'expr.', m: 'might, maybe (ends the sentence; casual かも). もしかして starts a guess, かもしれない ends one: もしかしたら雨かもしれない',
+          ex: [
+            { jp: '[明日|あした]は[雨|あめ]が[降|ふ]るかもしれない。', en: 'It might rain tomorrow.' },
+            { jp: 'もう[間|ま]に[合|あ]わないかもしれない。', en: "We might not make it in time anymore." } ] },
+      ],
+    },
+    {
       id: 'notes',
       title: 'Study notes',
       artist: 'words met along the way',
