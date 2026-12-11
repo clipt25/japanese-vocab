@@ -2,7 +2,7 @@
 # user sees is loaded from GitHub Pages, so a web deploy reaches the phone
 # without a rebuild. The Swift only adds what Safari cannot.
 #   CallAssistant - call-assistant.html + Apple's speech recogniser (SpeechBridge)
-#   Nihongo (日本語) - the vocab app (Play + Flashcards) + reminders, haptics,
+#   Nihongo (Keiko) - the vocab app (Play + Flashcards) + reminders, haptics,
 #                      native Japanese voice, offline via the service worker
 # Regenerate after adding files:  xcodegen generate
 # Icon source for Nihongo: art/nihongo-icon.svg (rsvg-convert -w 1024 -b '#0e0d0b').
@@ -51,7 +51,7 @@ targets:
     info:
       path: Nihongo/Info.plist
       properties:
-        CFBundleDisplayName: 日本語
+        CFBundleDisplayName: Keiko
         CFBundleShortVersionString: $(MARKETING_VERSION)
         CFBundleVersion: $(CURRENT_PROJECT_VERSION)
         UILaunchScreen:
@@ -79,7 +79,7 @@ targets:
         PRODUCT_BUNDLE_IDENTIFIER: uk.clipt.nihongo
         PRODUCT_NAME: Nihongo
         MARKETING_VERSION: "1.0"
-        CURRENT_PROJECT_VERSION: "4"
+        CURRENT_PROJECT_VERSION: "5"
         SWIFT_VERSION: "5.0"
         TARGETED_DEVICE_FAMILY: "1"
         GENERATE_INFOPLIST_FILE: NO

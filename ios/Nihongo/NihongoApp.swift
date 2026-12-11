@@ -2,7 +2,7 @@ import SwiftUI
 import UserNotifications
 import WebKit
 
-// 日本語 - the vocab app (Play + Flashcards) in one web view on the hosted pages.
+// Keiko - the vocab app (Play + Flashcards) in one web view on the hosted pages.
 // Everything you see is japanese-quiz.html / japanese-vocab.html from GitHub
 // Pages, so a web push reaches the phone without a rebuild. Swift adds only
 // what Safari can't: reminders + badge, haptics, a native Japanese voice that
@@ -242,7 +242,7 @@ final class ShellController: UIViewController, WKNavigationDelegate, WKUIDelegat
         let html = """
         <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
         <body style="font:17px -apple-system;padding:72px 24px;background:#0e0d0b;color:#c8b99a">
-        <h2 style="font-weight:400">日本語 can't load right now</h2><p style="color:#8a7f6c">\(error.localizedDescription)</p>
+        <h2 style="font-weight:400">Keiko can't load right now</h2><p style="color:#8a7f6c">\(error.localizedDescription)</p>
         <p><a href="\(Shell.startURL.absoluteString)" style="color:#f2b8c6;font-size:19px">Try again</a></p></body>
         """
         webView.loadHTMLString(html, baseURL: Shell.base)

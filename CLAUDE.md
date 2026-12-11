@@ -44,7 +44,7 @@ Each restaurant is one profile in `RESTAURANTS` in `call/restaurants.js`. The pi
 - **Exam prep** (hub section 試験対策): timed mini (12 Q, 8 min) and full (40 Q, 30 min) mock tests scored by skill and topic, a mistake notebook (every first-try miss anywhere in Play goes in, two first-try rights in a row take it out; `progress.notebook`), "What do you say?" scenes, role-plays with hidden learner lines (Web Speech recognition where the browser has it, otherwise reveal + self-grade), and "Ask the coach why" (Claude via the shared `jp-vocab-apikey`). Logic in `exam-core.js`, content in `scenes.js` (original Japanese, full furigana), tests in `test/exam.test.js`. In the Nihongo app (build 4+), `NativeBridge.script` shims `SpeechRecognition` onto `Listener.swift` (SFSpeechRecognizer, one line per start); older builds fall back to reveal + self-grade.
 - Commit messages: `feat(play): ...` / `fix(play): ...`.
 
-## iPhone app 日本語 (`ios/Nihongo`)
+## iPhone app Keiko (`ios/Nihongo`)
 
 - A WKWebView shell on the hosted vocab pages (opens on Play, remembers Flashcards), like Call Assistant. Web changes ship by pushing to `main`; only Swift changes need a build. Bundle `uk.clipt.nihongo`, second target in `ios/project.yml` (project `JapaneseReview`; `cd ios && xcodegen generate`, then build **both** schemes).
 - Native extras, all feature-detected by the pages (`window.nativeApp`), so Safari is unchanged:
