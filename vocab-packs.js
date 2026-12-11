@@ -367,6 +367,30 @@
           ex: [
             { jp: '[君|きみ]が[笑|わら]ってくれる、それだけでいい。', en: 'You smiling for me. That alone is enough.' },
             { jp: '[元気|げんき]でいてくれたら、それだけで[十分|じゅうぶん]だ。', en: "If you're well, that alone is plenty." } ] },
+        { id: 'pk_haruka_31', w: 'いられる', r: 'いられる', pos: 'v.', m: 'can be, can stay (potential of いる). そばにいられる = to be able to stay by someone\'s side',
+          ex: [
+            { jp: 'あなたと[一緒|いっしょ]にいられるだけで[嬉|うれ]しい。', en: "Just being able to be with you makes me happy." },
+            { jp: '[来年|らいねん]も[日本|にほん]にいられるかな。', en: "I wonder if I'll be able to stay in Japan next year too." } ] },
+        { id: 'pk_haruka_32', w: 'てくる', r: 'てくる', pos: 'expr.', m: '(て-form + くる) something comes toward you, or a change starts and grows: 込み上げてくる = wells up in me, 溢れ出してくる = comes pouring out',
+          ex: [
+            { jp: '[話|はな]しているうちに[涙|なみだ]が[出|で]てきた。', en: 'While I was talking, tears started to come.' },
+            { jp: 'だんだん[寒|さむ]くなってきたね。', en: "It's gradually getting colder, isn't it." } ] },
+        { id: 'pk_haruka_33', w: 'ば', r: 'ば', pos: 'expr.', m: 'if, when (ば-form: change the final -u to -e + ば). 振り返る → 振り返れば = when I look back',
+          ex: [
+            { jp: '[駅|えき]まで[歩|ある]けば[十分|じゅっぷん]です。', en: "If you walk to the station, it's ten minutes." },
+            { jp: '[分|わ]からなければ、[聞|き]いてください。', en: "If you don't understand, please ask." } ] },
+        { id: 'pk_haruka_34', w: '連れ出す', r: 'つれだす', pos: 'v.', m: 'to take someone out (with you), to lead someone out of a place (連れる = to take along + 出す = out)',
+          ex: [
+            { jp: '[元気|げんき]のない[友達|ともだち]を[散歩|さんぽ]に[連|つ]れ[出|だ]した。', en: 'I took my down-hearted friend out for a walk.' },
+            { jp: '[週末|しゅうまつ]は[子供|こども]たちを[公園|こうえん]に[連|つ]れ[出|だ]そう。', en: "Let's take the kids out to the park this weekend." } ] },
+        { id: 'pk_haruka_35', w: '寂しそう', r: 'さみしそう', pos: 'na-adj.', m: 'looks lonely, seems sad (寂しい: drop い + そう = looks ~). 寂しそうな顔 = a lonely-looking face',
+          ex: [
+            { jp: '[猫|ねこ]が[窓|まど]の[外|そと]を[寂|さみ]しそうに[見|み]ている。', en: 'The cat is looking out of the window, looking lonely.' },
+            { jp: '[彼|かれ]は[駅|えき]で[寂|さみ]しそうな[顔|かお]をしていた。', en: 'He had a lonely look on his face at the station.' } ] },
+        { id: 'pk_haruka_36', w: 'ついてる', r: 'ついてる', pos: 'expr.', m: '(付いている, casual) to be with someone, to stand by them: 私がついてるよ = I\'m right here with you. Also: to be lucky (今日はついてる = lucky day)',
+          ex: [
+            { jp: '[大丈夫|だいじょうぶ]、[私|わたし]がついてるから。', en: "It's okay, I'm here with you." },
+            { jp: '[今日|きょう]は[本当|ほんとう]についてるな。', en: "I'm really lucky today." } ] },
       ],
     },
     {
