@@ -862,6 +862,14 @@
           ex: [
             { jp: '[日本語|にほんご]はまだ[初心者|しょしんしゃ]です。', en: "I'm still a beginner at Japanese." },
             { jp: 'このクラスは[初心者|しょしんしゃ]でも[大丈夫|だいじょうぶ]ですか。', en: 'Is this class okay for beginners?' } ] },
+        { id: 'pk_notes_20', w: 'べき', r: 'べき', pos: 'expr.', m: 'should, ought to (dictionary form + べき). やるべき = should do; やるべきこと = what I need to do. する → すべき (or するべき); べきじゃない = shouldn\'t',
+          ex: [
+            { jp: '[今日|きょう]やるべきことを[先|さき]に[終|お]わらせよう。', en: "Let's finish the things I need to do today first." },
+            { jp: 'もっと[早|はや]く[言|い]うべきだった。', en: 'I should have said it sooner.' } ] },
+        { id: 'pk_notes_21', w: 'した方がいい', r: 'したほうがいい', pos: 'expr.', m: "you'd better ~, it's better to ~ (past た-form + 方がいい). Friendly advice, softer than べき. Don't: ない-form + 方がいい (行かない方がいい = better not go)",
+          ex: [
+            { jp: '[熱|ねつ]があるなら、[病院|びょういん]に[行|い]った[方|ほう]がいいよ。', en: "If you have a fever, you'd better go to the hospital." },
+            { jp: '[予約|よやく]した[方|ほう]がいいですか。', en: 'Should I make a reservation?' } ] },
       ],
     },
   ];
