@@ -870,6 +870,14 @@
           ex: [
             { jp: '[熱|ねつ]があるなら、[病院|びょういん]に[行|い]った[方|ほう]がいいよ。', en: "If you have a fever, you'd better go to the hospital." },
             { jp: '[予約|よやく]した[方|ほう]がいいですか。', en: 'Should I make a reservation?' } ] },
+        { id: 'pk_notes_22', w: 'とにかく', r: 'とにかく', pos: 'adv.', m: "anyway, in any case, at any rate; (before a verb/adj.) just, really. Brushes aside details to get to the point",
+          ex: [
+            { jp: '[細|こま]かいことはいいから、とにかく[行|い]ってみよう。', en: "Never mind the details, let's just go and see." },
+            { jp: '[昨日|きのう]はとにかく[忙|いそが]しかった。', en: 'Yesterday was just crazy busy.' } ] },
+        { id: 'pk_notes_23', w: 'とりあえず', r: 'とりあえず', pos: 'adv.', m: "for now, to start with, first of all (とりあえずビール = beer to start, please). A placeholder choice you may change later",
+          ex: [
+            { jp: 'とりあえず[生|なま]ビールを[二|ふた]つお[願|ねが]いします。', en: 'Two draft beers to start, please.' },
+            { jp: '[分|わ]からないけど、とりあえずやってみる。', en: "I'm not sure, but I'll give it a try for now." } ] },
       ],
     },
   ];
