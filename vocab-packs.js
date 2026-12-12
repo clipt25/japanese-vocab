@@ -878,6 +878,18 @@
           ex: [
             { jp: 'とりあえず[生|なま]ビールを[二|ふた]つお[願|ねが]いします。', en: 'Two draft beers to start, please.' },
             { jp: '[分|わ]からないけど、とりあえずやってみる。', en: "I'm not sure, but I'll give it a try for now." } ] },
+        { id: 'pk_notes_24', w: 'なんか', r: 'なんか', pos: 'expr.', m: "casual: something (= 何か); kind of, somehow (a soft filler). 私なんか = someone like me (humble, a bit self-deprecating)",
+          ex: [
+            { jp: 'お[腹|なか]すいた。なんか[食|た]べたい。', en: "I'm hungry. I want to eat something." },
+            { jp: 'なんか[今日|きょう]、[変|へん]だね。', en: 'Something feels kind of off today.' } ] },
+        { id: 'pk_notes_25', w: 'なんて', r: 'なんて', pos: 'expr.', m: "strong feeling. (1) What a ~! / How ~! (なんてきれい！) (2) things like ~, looking down on it (勉強なんて嫌い). 私なんて ≈ 私なんか, but stronger",
+          ex: [
+            { jp: 'なんてきれいな[夕日|ゆうひ]だろう！', en: 'What a beautiful sunset!' },
+            { jp: '[勉強|べんきょう]なんて[大嫌|だいきら]い。', en: 'I hate stuff like studying.' } ] },
+        { id: 'pk_notes_26', w: 'いい感じ', r: 'いいかんじ', pos: 'expr.', m: "good vibe, going well, looking good (いい感じだね！ = that's looking good!). Also: two people hitting it off",
+          ex: [
+            { jp: 'この[写真|しゃしん]、いい[感|かん]じだね！', en: 'This photo looks really nice!' },
+            { jp: 'あの[二人|ふたり]、[最近|さいきん]いい[感|かん]じだよ。', en: "Those two have been hitting it off lately." } ] },
       ],
     },
   ];
