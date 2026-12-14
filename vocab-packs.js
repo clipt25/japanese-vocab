@@ -892,6 +892,98 @@
             { jp: 'あの[二人|ふたり]、[最近|さいきん]いい[感|かん]じだよ。', en: "Those two have been hitting it off lately." } ] },
       ],
     },
+    {
+      id: 'kaiwa',
+      title: '会話練習',
+      source: '会話練習',
+      createdAt: Date.UTC(2026, 10, 22, 17, 0, 0),
+      words: [
+        { id: 'pk_kaiwa_01', w: '彗星', r: 'すいせい', pos: 'n.', m: 'comet. Look-alike: 水星 (also すいせい) = Mercury. Memory trick: 彗 means broom, like a comet\'s tail',
+          ex: [
+            { jp: '[夜|よる]の[空|そら]に[彗星|すいせい]が[見|み]えた。', en: 'A comet was visible in the night sky.' },
+            { jp: '[彗星|すいせい]は[何年|なんねん]かに[一回|いっかい][来|く]る。', en: 'A comet comes once every few years.' } ] },
+        { id: 'pk_kaiwa_02', w: '水星', r: 'すいせい', pos: 'n.', m: 'Mercury (the planet). Same sound as 彗星 (comet). 水 = water, 星 = star',
+          ex: [
+            { jp: '[水星|すいせい]は[太陽|たいよう]にいちばん[近|ちか]い。', en: 'Mercury is the closest planet to the sun.' },
+            { jp: '[水星|すいせい]はとても[小|ちい]さい[星|ほし]です。', en: 'Mercury is a very small planet.' } ] },
+        { id: 'pk_kaiwa_03', w: '一週間に', r: 'いっしゅうかんに', pos: 'expr.', m: 'per week (一週間に3回 = 3 times a week; shorter: 週に3回). For habits use ます (行きます), not ました. Don\'t mix up with 一緒に (together)',
+          ex: [
+            { jp: '[一週間|いっしゅうかん]に3[回|かい]くらいジムに[行|い]きます。', en: 'I go to the gym about 3 times a week.' },
+            { jp: '[一週間|いっしゅうかん]に[一回|いっかい]、[日本語|にほんご]のレッスンがあります。', en: 'I have a Japanese lesson once a week.' } ] },
+        { id: 'pk_kaiwa_04', w: '一緒に', r: 'いっしょに', pos: 'adv.', m: 'together (一緒に行こう = let\'s go together). Sounds a bit like 一週間に (per week)',
+          ex: [
+            { jp: '[友達|ともだち]と[一緒|いっしょ]に[晩|ばん]ご[飯|はん]を[食|た]べました。', en: 'I had dinner together with a friend.' },
+            { jp: '[一緒|いっしょ]に[写真|しゃしん]を[撮|と]りませんか。', en: 'Shall we take a photo together?' } ] },
+        { id: 'pk_kaiwa_05', w: 'くらい', r: 'くらい', pos: 'part.', m: 'about, around (amounts and times): 3回くらい = about 3 times, 10分くらい = about 10 minutes. ぐらい means the same. 〜くらいできます = I can do about ~',
+          ex: [
+            { jp: '[駅|えき]まで10[分|ぷん]くらいです。', en: "It's about 10 minutes to the station." },
+            { jp: '[腕|うで][立|た]て[伏|ふ]せは20[回|かい]くらいできます。', en: 'I can do about 20 push-ups.' } ] },
+        { id: 'pk_kaiwa_06', w: '毎日', r: 'まいにち', pos: 'n.', m: 'every day. A habit takes ます: 毎日走ります = I run every day (not 走りました)',
+          ex: [
+            { jp: '[毎日|まいにち][朝|あさ]ご[飯|はん]を[食|た]べます。', en: 'I eat breakfast every day.' },
+            { jp: '[毎日|まいにち]30[分|ぷん]くらい[歩|ある]きます。', en: 'I walk for about 30 minutes every day.' } ] },
+        { id: 'pk_kaiwa_07', w: '炒め物', r: 'いためもの', pos: 'n.', m: 'stir-fry, stir-fried dish (炒める = to stir-fry). Not 焼き物 (grilled food / pottery)',
+          ex: [
+            { jp: '[野菜|やさい]の[炒め物|いためもの]が[好|す]きです。', en: 'I like stir-fried vegetables.' },
+            { jp: '[今日|きょう]の[晩|ばん]ご[飯|はん]は[肉|にく]の[炒め物|いためもの]です。', en: "Tonight's dinner is a meat stir-fry." } ] },
+        { id: 'pk_kaiwa_08', w: '焼き物', r: 'やきもの', pos: 'n.', m: 'grilled or broiled food (焼く = to grill, bake); also pottery, ceramics. Not 炒め物 (stir-fry)',
+          ex: [
+            { jp: 'この[店|みせ]は[焼き物|やきもの]がおいしいです。', en: 'The grilled dishes at this restaurant are good.' },
+            { jp: '[京都|きょうと]で[焼き物|やきもの]のお[皿|さら]を[買|か]いました。', en: 'I bought a ceramic plate in Kyoto.' } ] },
+        { id: 'pk_kaiwa_09', w: '背中', r: 'せなか', pos: 'n.', m: 'back (of the body). Back workout = 背中のトレーニング; locals may not get バックトレーニング',
+          ex: [
+            { jp: '[今日|きょう]は[背中|せなか]のトレーニングをしました。', en: 'I trained my back today.' },
+            { jp: '[背中|せなか]が[少|すこ]し[痛|いた]いです。', en: 'My back hurts a little.' } ] },
+        { id: 'pk_kaiwa_10', w: '胸', r: 'むね', pos: 'n.', m: 'chest (胸のトレーニング = chest workout). Also heart, feelings: 胸がいっぱい = my heart is full',
+          ex: [
+            { jp: '[月曜日|げつようび]は[胸|むね]のトレーニングをします。', en: 'I train chest on Mondays.' },
+            { jp: '[胸|むね]が[痛|いた]いので、[病院|びょういん]に[行|い]きます。', en: "My chest hurts, so I'm going to the hospital." } ] },
+        { id: 'pk_kaiwa_11', w: '懸垂', r: 'けんすい', pos: 'n.', m: 'pull-up, chin-up (懸垂をする). Use this word, not プルアップ',
+          ex: [
+            { jp: '[懸垂|けんすい]は5[回|かい]くらいできます。', en: 'I can do about 5 pull-ups.' },
+            { jp: '[公園|こうえん]で[懸垂|けんすい]をしている[人|ひと]がいた。', en: 'There was someone doing pull-ups in the park.' } ] },
+        { id: 'pk_kaiwa_12', w: '筋トレ', r: 'きんとれ', pos: 'n.', m: 'strength training, working out (short for 筋肉トレーニング). 筋トレする = to work out',
+          ex: [
+            { jp: '[週|しゅう]に3[回|かい][筋|きん]トレをしています。', en: 'I do strength training 3 times a week.' },
+            { jp: '[筋|きん]トレの[後|あと]はお[腹|なか]がすきます。', en: 'I get hungry after working out.' } ] },
+        { id: 'pk_kaiwa_13', w: '筋肉ムキムキ', r: 'きんにくむきむき', pos: 'expr.', m: 'super muscly, ripped. ムキムキ alone works too: ムキムキな人 = a muscly person',
+          ex: [
+            { jp: 'あの[人|ひと]は[筋肉|きんにく]ムキムキですね。', en: 'That person is really ripped.' },
+            { jp: 'ムキムキな[女|おんな]の[人|ひと]、どう[思|おも]いますか。', en: 'What do you think of muscly women?' } ] },
+        { id: 'pk_kaiwa_14', w: 'お手伝いさん', r: 'おてつだいさん', pos: 'n.', m: 'housekeeper, domestic helper (手伝う = to help)',
+          ex: [
+            { jp: 'この[料理|りょうり]はお[手伝|てつだ]いさんが[作|つく]りました。', en: 'Our helper made this dish.' },
+            { jp: 'お[手伝|てつだ]いさんは[毎朝|まいあさ][来|き]ます。', en: 'The housekeeper comes every morning.' } ] },
+        { id: 'pk_kaiwa_15', w: '泣く', r: 'なく', pos: 'v.', m: 'to cry. 泣いてしまいました / 泣いちゃった = I ended up crying (てしまう: couldn\'t help it)',
+          ex: [
+            { jp: '[最後|さいご]のシーンで[泣|な]いてしまいました。', en: 'I ended up crying at the last scene.' },
+            { jp: '[赤|あか]ちゃんが[泣|な]いています。', en: 'The baby is crying.' } ] },
+        { id: 'pk_kaiwa_16', w: '涙が出る', r: 'なみだがでる', pos: 'expr.', m: 'tears come out, to tear up. 涙が出ました is softer than 泣きました (I cried)',
+          ex: [
+            { jp: '[映画|えいが]を[見|み]て、[涙|なみだ]が[出|で]ました。', en: 'I teared up watching the movie.' },
+            { jp: 'うれしくて[涙|なみだ]が[出|で]た。', en: 'I was so happy I teared up.' } ] },
+        { id: 'pk_kaiwa_17', w: 'そう思います', r: 'そうおもいます', pos: 'expr.', m: 'I think so, I agree. Casual: そう思う or たしかに. Not そうと思います',
+          ex: [
+            { jp: '「この[店|みせ]、おいしいね。」「うん、そう[思|おも]う。」', en: '"This place is good, huh." "Yeah, I think so."' },
+            { jp: 'わたしもそう[思|おも]います。', en: 'I think so too.' } ] },
+        { id: 'pk_kaiwa_18', w: 'かたわれ時', r: 'かたわれどき', pos: 'n.', m: 'twilight, the moment between day and night (made famous by the film 君の名は). Everyday words: 夕方, 夕暮れ',
+          ex: [
+            { jp: 'かたわれ[時|どき]の[空|そら]はとてもきれいです。', en: 'The twilight sky is really beautiful.' },
+            { jp: 'かたわれ[時|どき]に[湖|みずうみ]を[見|み]に[行|い]きたい。', en: 'I want to go see the lake at twilight.' } ] },
+        { id: 'pk_kaiwa_19', w: '元気', r: 'げんき', pos: 'na-adj.', m: 'well, energetic, in good spirits. "I feel good today" = 今日は元気です. 今日はいいです sounds like "no thanks, I\'m fine today"',
+          ex: [
+            { jp: '[今日|きょう]はとても[元気|げんき]です。', en: "I'm feeling great today." },
+            { jp: 'お[元気|げんき]ですか。', en: 'How are you? (Are you well?)' } ] },
+        { id: 'pk_kaiwa_20', w: 'いい日', r: 'いいひ', pos: 'n.', m: 'a good day. 今日はいい日でした = today was a good day',
+          ex: [
+            { jp: '[今日|きょう]はいい[日|ひ]でした。', en: 'Today was a good day.' },
+            { jp: '[明日|あした]もいい[日|ひ]になるといいですね。', en: 'I hope tomorrow is a good day too.' } ] },
+        { id: 'pk_kaiwa_21', w: 'えーと', r: 'えーと', pos: 'interj.', m: 'um, let me see (filler while you think; えっと is the same). Say it once, then go: stacking あ、えっと… sounds unsure',
+          ex: [
+            { jp: 'えーと、[駅|えき]はどこですか。', en: 'Um, where is the station?' },
+            { jp: 'えーと、[少|すこ]し[待|ま]ってください。', en: 'Let me see, please wait a moment.' } ] },
+      ],
+    },
   ];
 
   // Merge pack words into a deck object in place. Returns how many were added.
