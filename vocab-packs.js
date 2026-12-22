@@ -930,6 +930,14 @@
           ex: [
             { jp: '[今|いま]から[行|い]くね。', en: "I'm heading over now." },
             { jp: '[今|いま]から[晩|ばん]ご[飯|はん]を[食|た]べます。', en: "I'm about to have dinner." } ] },
+        { id: 'pk_notes_37', w: 'しょうがない', r: 'しょうがない', pos: 'expr.', m: "it can't be helped, oh well. The casual everyday one, said with friends; 仕方がない means the same but is a little more formal",
+          ex: [
+            { jp: '[雨|あめ]だから、しょうがないね。', en: "It's raining, so oh well." },
+            { jp: 'しょうがない、[次|つぎ]の[電車|でんしゃ]に[乗|の]ろう。', en: "Oh well, let's take the next train." } ] },
+        { id: 'pk_notes_38', w: '仕方がない', r: 'しかたがない', pos: 'expr.', m: "it can't be helped, there's no other way (仕方 = way of doing). A little more formal than しょうがない. Often 仕方ない; polite: 仕方がありません",
+          ex: [
+            { jp: '[仕事|しごと]だから、[仕方|しかた]がないです。', en: "It's work, so it can't be helped." },
+            { jp: '[時間|じかん]がないから、[仕方|しかた]がない。', en: "There's no time, so we have no choice." } ] },
       ],
     },
     {
