@@ -938,6 +938,22 @@
           ex: [
             { jp: '[仕事|しごと]だから、[仕方|しかた]がないです。', en: "It's work, so it can't be helped." },
             { jp: '[時間|じかん]がないから、[仕方|しかた]がない。', en: "There's no time, so we have no choice." } ] },
+        { id: 'pk_notes_39', w: '真面目', r: 'まじめ', pos: 'na-adj.', m: 'serious, earnest, hard-working (a person who does things properly). 真面目な人 = a serious person, 真面目に = seriously. Often written まじめ',
+          ex: [
+            { jp: '[彼|かれ]はとても[真面目|まじめ]な[人|ひと]です。', en: 'He is a very earnest person.' },
+            { jp: '[毎日|まいにち][真面目|まじめ]に[勉強|べんきょう]しています。', en: 'I study seriously every day.' } ] },
+        { id: 'pk_notes_40', w: '店内', r: 'てんない', pos: 'n.', m: 'inside the shop; at the counter: eating in (店内で = for here). Opposite: 持ち帰り (to go)',
+          ex: [
+            { jp: '[店内|てんない]で[食|た]べます。', en: "I'll eat in." },
+            { jp: '[店内|てんない]でお[願|ねが]いします。', en: 'For here, please.' } ] },
+        { id: 'pk_notes_41', w: '持ち帰り', r: 'もちかえり', pos: 'n.', m: 'takeaway, to go (持つ hold + 帰る go home). Staff say お持ち帰りですか; テイクアウト means the same. Opposite: 店内 (eating in)',
+          ex: [
+            { jp: '[持|も]ち[帰|かえ]りでお[願|ねが]いします。', en: 'To go, please.' },
+            { jp: '[店内|てんない]ですか、お[持|も]ち[帰|かえ]りですか。', en: 'For here or to go?' } ] },
+        { id: 'pk_notes_42', w: '返して', r: 'かえして', pos: 'expr.', m: 'give it back (て-form of 返す, to return a thing). Casual and direct; polite: 返してください / 返してもらえますか. Not 帰って (go home)',
+          ex: [
+            { jp: 'それ、わたしのだよ。[返|かえ]して！', en: "That's mine. Give it back!" },
+            { jp: '[来週|らいしゅう]までに[本|ほん]を[返|かえ]してください。', en: 'Please return the book by next week.' } ] },
       ],
     },
     {
