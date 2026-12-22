@@ -954,6 +954,14 @@
           ex: [
             { jp: 'それ、わたしのだよ。[返|かえ]して！', en: "That's mine. Give it back!" },
             { jp: '[来週|らいしゅう]までに[本|ほん]を[返|かえ]してください。', en: 'Please return the book by next week.' } ] },
+        { id: 'pk_notes_43', w: 'お返し', r: 'おかえし', pos: 'n.', m: 'something given back: a return gift, or the change as staff say it when handing it over (500円のお返しです). As a customer, call your change お釣り',
+          ex: [
+            { jp: '[五百円|ごひゃくえん]のお[返|かえ]しです。', en: "Here's your 500 yen change. (staff)" },
+            { jp: 'プレゼントのお[返|かえ]しに、お[菓子|かし]をあげました。', en: 'I gave sweets in return for the present.' } ] },
+        { id: 'pk_notes_44', w: 'お釣り', r: 'おつり', pos: 'n.', m: 'change (money left over when you pay). The normal word for anyone; only money, never a gift. Staff often say お返し instead. Often written おつり',
+          ex: [
+            { jp: 'お[釣|つ]りはいりません。', en: 'Keep the change.' },
+            { jp: 'すみません、お[釣|つ]りが[違|ちが]います。', en: 'Excuse me, the change is wrong.' } ] },
       ],
     },
     {
