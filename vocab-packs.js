@@ -894,6 +894,22 @@
           ex: [
             { jp: 'ところで、[週末|しゅうまつ]は[何|なに]をしていましたか。', en: 'By the way, what did you do on the weekend?' },
             { jp: 'ところで、この[近|ちか]くにいいラーメン[屋|や]ある？', en: 'By the way, is there a good ramen place around here?' } ] },
+        { id: 'pk_notes_28', w: 'てみる', r: 'てみる', pos: 'expr.', m: "to try doing ~ and see how it is (て-form + みる). You really do it; tried but couldn't = ようとした. Past: てみた",
+          ex: [
+            { jp: 'これ、[食|た]べてみる。', en: "I'll try eating this." },
+            { jp: '[駅|えき]の[人|ひと]に[聞|き]いてみる。', en: "I'll try asking the station staff." } ] },
+        { id: 'pk_notes_29', w: 'てみたい', r: 'てみたい', pos: 'expr.', m: "I'd like to try ~, I want to ~ and see what it's like. Often for a first time; 行きたい is just \"I want to go\". Polite: てみたいです",
+          ex: [
+            { jp: '[富山|とやま]に[行|い]ってみたいです。', en: "I'd like to go to Toyama and see what it's like." },
+            { jp: '[一度|いちど][着物|きもの]を[着|き]てみたい。', en: "I'd like to try wearing a kimono once." } ] },
+        { id: 'pk_notes_30', w: 'てみて', r: 'てみて', pos: 'expr.', m: 'try ~!, give ~ a go (telling someone else to try it). Casual; polite: てみてください',
+          ex: [
+            { jp: 'このアニメ、[見|み]てみて！', en: 'Try watching this anime!' },
+            { jp: 'おいしいから、[食|た]べてみて。', en: "It's good, so try some." } ] },
+        { id: 'pk_notes_31', w: 'ほとんど', r: 'ほとんど', pos: 'adv.', m: 'almost all, mostly; with a negative verb: hardly, almost never. Before a noun add の: ほとんどの人 = most people',
+          ex: [
+            { jp: '[宿題|しゅくだい]はほとんど[終|お]わりました。', en: 'My homework is almost all done.' },
+            { jp: '[朝|あさ]ご[飯|はん]はほとんど[食|た]べない。', en: 'I hardly ever eat breakfast.' } ] },
       ],
     },
     {
