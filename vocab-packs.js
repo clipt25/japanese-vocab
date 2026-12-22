@@ -890,6 +890,10 @@
           ex: [
             { jp: 'この[写真|しゃしん]、いい[感|かん]じだね！', en: 'This photo looks really nice!' },
             { jp: 'あの[二人|ふたり]、[最近|さいきん]いい[感|かん]じだよ。', en: "Those two have been hitting it off lately." } ] },
+        { id: 'pk_notes_27', w: 'ところで', r: 'ところで', pos: 'conj.', m: "by the way, incidentally. Starts a new topic (not the た+ところ grammar). Softer than それより; さて is more formal",
+          ex: [
+            { jp: 'ところで、[週末|しゅうまつ]は[何|なに]をしていましたか。', en: 'By the way, what did you do on the weekend?' },
+            { jp: 'ところで、この[近|ちか]くにいいラーメン[屋|や]ある？', en: 'By the way, is there a good ramen place around here?' } ] },
       ],
     },
     {
