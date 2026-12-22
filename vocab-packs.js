@@ -910,6 +910,26 @@
           ex: [
             { jp: '[宿題|しゅくだい]はほとんど[終|お]わりました。', en: 'My homework is almost all done.' },
             { jp: '[朝|あさ]ご[飯|はん]はほとんど[食|た]べない。', en: 'I hardly ever eat breakfast.' } ] },
+        { id: 'pk_notes_32', w: 'てさ', r: 'てさ', pos: 'expr.', m: 'I did ~ and, like, ... (て-form + さ). Keeps the listener with you mid-story. Casual, friends only; polite: 〜てですね or just 〜て',
+          ex: [
+            { jp: '[昨日|きのう]ラーメンを[食|た]べてさ、すごくおいしかった。', en: 'So I had ramen yesterday, and it was so good.' },
+            { jp: '[電車|でんしゃ]が[遅|おく]れてさ、[大変|たいへん]だったよ。', en: 'The train was late, and, man, it was rough.' } ] },
+        { id: 'pk_notes_33', w: 'あのさ', r: 'あのさ', pos: 'interj.', m: 'hey, listen; you know what (gets attention before you say something). Casual, friends only; polite: あの、すみません / あのですね',
+          ex: [
+            { jp: 'あのさ、[明日|あした][暇|ひま]？', en: 'Hey, are you free tomorrow?' },
+            { jp: 'あのさ、ちょっと[聞|き]いてもいい？', en: 'Hey, can I ask you something?' } ] },
+        { id: 'pk_notes_34', w: 'それでさ', r: 'それでさ', pos: 'conj.', m: 'and so, and then (moves your story on to the next part). Casual, friends only; polite: それで / それでですね',
+          ex: [
+            { jp: 'それでさ、[結局|けっきょく][行|い]かなかったんだ。', en: "And so, in the end I didn't go." },
+            { jp: 'それでさ、[友達|ともだち]に[電話|でんわ]したの。', en: 'And then I called my friend.' } ] },
+        { id: 'pk_notes_35', w: '着いた', r: 'ついた', pos: 'expr.', m: "I'm here, I've arrived (past of 着く; what you say or text on arrival). Place takes に: 駅に着いた. Polite: 着きました",
+          ex: [
+            { jp: '[今|いま]、[駅|えき]に[着|つ]いたよ。', en: 'I just got to the station.' },
+            { jp: 'もうホテルに[着|つ]いた？', en: 'Did you get to the hotel yet?' } ] },
+        { id: 'pk_notes_36', w: '今から', r: 'いまから', pos: 'adv.', m: "from now, (starting) right now; about to ~. これから is close but can also mean 'from now on, in the future'",
+          ex: [
+            { jp: '[今|いま]から[行|い]くね。', en: "I'm heading over now." },
+            { jp: '[今|いま]から[晩|ばん]ご[飯|はん]を[食|た]べます。', en: "I'm about to have dinner." } ] },
       ],
     },
     {
