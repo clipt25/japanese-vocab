@@ -966,6 +966,10 @@
           ex: [
             { jp: 'いつの[間|ま]にか[寝|ね]ていた。', en: 'I fell asleep before I knew it.' },
             { jp: 'いつの[間|ま]にか[外|そと]が[暗|くら]くなりました。', en: 'It got dark outside without my noticing.' } ] },
+        { id: 'pk_notes_46', w: '紹介する', r: 'しょうかいする', pos: 'v. (suru)', m: "to introduce (a person); to recommend (a shop or place). Don't drop the い: しょうかい, not しょうか. 自己紹介 = introducing yourself",
+          ex: [
+            { jp: '[友達|ともだち]を[紹介|しょうかい]するね。', en: 'Let me introduce my friend.' },
+            { jp: 'いいお[店|みせ]を[紹介|しょうかい]してください。', en: 'Please recommend a good place.' } ] },
       ],
     },
     {
