@@ -970,6 +970,14 @@
           ex: [
             { jp: '[友達|ともだち]を[紹介|しょうかい]するね。', en: 'Let me introduce my friend.' },
             { jp: 'いいお[店|みせ]を[紹介|しょうかい]してください。', en: 'Please recommend a good place.' } ] },
+        { id: 'pk_notes_47', w: 'どきどきする', r: 'どきどきする', pos: 'v. (suru)', m: "heart pounding, from nerves, excitement, a crush or fear. Often written ドキドキする. ワクワクする is only happy excitement; どきどき can be nervous too",
+          ex: [
+            { jp: '[発表|はっぴょう]の[前|まえ]は、いつもどきどきする。', en: 'My heart always pounds before a presentation.' },
+            { jp: '[好|す]きな[人|ひと]と[話|はな]すと、どきどきする。', en: 'My heart races when I talk to the person I like.' } ] },
+        { id: 'pk_notes_48', w: 'そろそろ', r: 'そろそろ', pos: 'adv.', m: "it's about time to ~, soon (the right moment has nearly come). そろそろ帰ります is a soft, polite way to say you're leaving",
+          ex: [
+            { jp: 'そろそろ[帰|かえ]りましょうか。', en: 'Shall we head home soon?' },
+            { jp: 'そろそろ[電車|でんしゃ]が[来|く]るよ。', en: 'The train should be here any minute.' } ] },
       ],
     },
     {
