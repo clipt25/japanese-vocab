@@ -962,6 +962,10 @@
           ex: [
             { jp: 'お[釣|つ]りはいりません。', en: 'Keep the change.' },
             { jp: 'すみません、お[釣|つ]りが[違|ちが]います。', en: 'Excuse me, the change is wrong.' } ] },
+        { id: 'pk_notes_45', w: 'いつの間にか', r: 'いつのまにか', pos: 'adv.', m: "before I knew it, without my noticing (間 is ま here, not あいだ). Without か, いつの間に is a surprised question: when did that happen?!",
+          ex: [
+            { jp: 'いつの[間|ま]にか[寝|ね]ていた。', en: 'I fell asleep before I knew it.' },
+            { jp: 'いつの[間|ま]にか[外|そと]が[暗|くら]くなりました。', en: 'It got dark outside without my noticing.' } ] },
       ],
     },
     {
